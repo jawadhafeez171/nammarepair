@@ -1,0 +1,96 @@
+import { Icon, type IconName } from '@/components/Icon';
+import { Photo } from '@/components/Photo';
+import { site } from '@/config/site';
+import { waUrl } from '@/lib/appliances';
+import { pageMeta } from '@/lib/meta';
+
+export const metadata = pageMeta({
+  path: '/privacy-policy/',
+  title: 'Privacy policy',
+  description:
+    'How NammaRepair.com handles the details you share when you request a callback, message us on WhatsApp or call.',
+});
+
+function Item({ icon, title, children }: { icon: IconName; title: string; children: React.ReactNode }) {
+  return (
+    <div className="policy-item">
+      <span className="policy-item__icon">
+        <Icon name={icon} />
+      </span>
+      <div>
+        <h2 className="h3">{title}</h2>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <section className="wrap">
+        <div className="privacy-hero">
+          <h1 className="h1">Privacy policy</h1>
+          <Photo name="ac-alternate" alt="" sizes="(min-width: 860px) 40vw, 50vw" eager />
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="wrap prose">
+          <p>
+            This policy explains how NammaRepair.com handles the information you share with us when you request a
+            callback, message us on WhatsApp or call us. Last updated {site.privacyUpdated}.
+          </p>
+
+          <Item icon="callback" title="Callback requests">
+            <p>
+              When you request a callback we collect your mobile number and, if you choose to share them, your appliance
+              and locality. Our website passes these details to our team so we can call you back and arrange your repair.
+              We don’t use them for anything else.
+            </p>
+          </Item>
+
+          <Item icon="whatsapp" title="WhatsApp">
+            <p>
+              The Request a Visit and Service Coverage pages don’t send anything to us directly. They open WhatsApp with a
+              message you can review and edit before sending. When you message us, we see your WhatsApp number, name and
+              what you send, and use them to understand your repair need, confirm coverage and schedule a visit. WhatsApp
+              handles your messages under its own terms and privacy policy.
+            </p>
+          </Item>
+
+          <Item icon="phone" title="Phone calls and visits">
+            <p>
+              When you call us or book a visit, we use your number, address and appliance details to arrange and carry out
+              the repair and to follow up on it.
+            </p>
+          </Item>
+
+          <Item icon="shield" title="Analytics, advertising and cookies">
+            <p>
+              This website does not use analytics, advertising tags, tracking pixels or cookies. Fonts and images are
+              served from our own site. Our hosting provider processes standard technical information, such as your IP
+              address and browser type, to deliver the site and keep it secure. If we add analytics or advertising tools,
+              we will update this policy first.
+            </p>
+          </Item>
+
+          <Item icon="check" title="Sharing and keeping your details">
+            <p>
+              We do not sell your details or share them for marketing. We keep them only as long as we need them to
+              provide and follow up on your repair. You can ask us to delete them at any time.
+            </p>
+          </Item>
+
+          <Item icon="dots" title="Privacy questions">
+            <p>
+              To ask about your information or to have it deleted, call{' '}
+              <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a> or message us on{' '}
+              <a href={waUrl('Hi NammaRepair, I have a privacy question.')}>WhatsApp</a>.
+            </p>
+          </Item>
+        </div>
+      </section>
+    </>
+  );
+}

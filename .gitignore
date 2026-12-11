@@ -1,5 +1,9 @@
-# Build output (recreate with `npm run build`)
-dist/
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
 
 # Dependencies
 node_modules/
@@ -26,3 +30,6 @@ desktop.ini
 !.vscode/extensions.json
 .idea/
 *.swp
+
+# Impeccable: personal overrides stay local (its runtime folders ignore themselves)
+.impeccable/config.local.json

@@ -1,14 +1,14 @@
-"""Convert the source PNGs in public/images into web-sized WebP files.
+"""Convert the source PNGs in design/source-images into web-sized WebP files.
 
 Run once after changing a source image:  npm run images
-Output goes to src/assets/img and is copied into dist/ by the build.
+Output goes to public/img, which Next.js serves as /img/...
 """
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "public" / "images"
-OUT = ROOT / "src" / "assets" / "img"
+SRC = ROOT / "design" / "source-images"
+OUT = ROOT / "public" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # name -> widths to generate

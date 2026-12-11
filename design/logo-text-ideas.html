@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NammaRepair logo text options</title>
 <style>
-  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(../src/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations'); }
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations'); }
   :root { --ivory: #faf7f0; --petrol: #073b31; --muted: #4b635e; --green: #1d8a5f; --line: rgba(16,46,43,.14); }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 32px 20px 64px; background: #f1ede3; color: #102e2b; font: 16px/1.5 'Instrument Sans', system-ui, sans-serif; }
@@ -86,7 +86,7 @@ const opts = [
   ['s4', 'D. Uppercase trade style', 'van-sticker', 'Spaced capitals, like a service van or uniform. Sturdy and professional, but less warm.'],
   ['s5', 'E. Stacked', 'compact', 'Small green “NAMMA” above a big “Repair.com”. Takes less width, leaving room for a header button.'],
 ];
-const brand = (s) => `<span class="brand ${s}"><img src="../src/assets/img/logo.svg" alt="">
+const brand = (s) => `<span class="brand ${s}"><img src="../public/img/logo.svg" alt="">
   <span class="name"><span class="word"><span class="a">Namma</span><span class="b">Repair</span><span class="c">.com</span></span>
   <span class="tagline">Doorstep appliance repair · Bengaluru</span></span></span>`;
 document.getElementById('grid').innerHTML = opts.map(([s, n, t, d]) => `

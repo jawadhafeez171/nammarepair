@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NammaRepair logo ideas</title>
 <style>
-  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(../src/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations'); }
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations'); }
   :root { --ivory: #faf7f0; --petrol: #073b31; --ink: #102e2b; --mint: #b6f5d7; --signal: #2fc48a; --line: rgba(16,46,43,.14); }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 32px 20px 64px; background: #f1ede3; color: var(--ink); font: 16px/1.5 'Instrument Sans', system-ui, sans-serif; }
@@ -97,7 +97,7 @@ const concepts = [
 ];
 
 const svg = (id, cls = '') => id === 'current'
-  ? `<img class="${cls}" src="../public/images/logo-icon.png" alt="">`
+  ? `<img class="${cls}" src="source-images/logo-icon.png" alt="">`
   : `<svg class="m ${cls}" viewBox="0 0 48 48" aria-hidden="true">${marks[id]}</svg>`;
 
 const name = `<span>NammaRepair<span class="dom">.com</span></span>`;
