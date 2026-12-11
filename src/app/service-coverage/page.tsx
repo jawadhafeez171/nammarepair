@@ -23,18 +23,15 @@ export default function CoveragePage() {
           <p className="city-pill">
             <Icon name="pin" /> Bengaluru
           </p>
-        </div>
-      </section>
-
-      <section className="section section--tight">
-        <div className="wrap wrap--form">
-          <CoverageForm />
-          <noscript>
-            <p className="panel">
-              This form needs JavaScript. You can{' '}
-              <a href={waUrl('Hi NammaRepair, do you cover my area?')}>message us on WhatsApp</a>.
-            </p>
-          </noscript>
+          <div className="form-card">
+            <CoverageForm />
+            <noscript>
+              <p className="panel">
+                This form needs JavaScript. You can{' '}
+                <a href={waUrl('Hi NammaRepair, do you cover my area?')}>message us on WhatsApp</a>.
+              </p>
+            </noscript>
+          </div>
         </div>
       </section>
     </>

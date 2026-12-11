@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ApplianceTiles } from '@/components/ApplianceTiles';
+import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
 import { Offer } from '@/components/Offer';
@@ -36,7 +37,7 @@ export default function Home() {
       <section className="section section--tight" aria-labelledby="tiles-h">
         <div className="wrap">
           <h2 id="tiles-h" className="h2">
-            Repair &amp; service for your home appliances
+            What needs fixing?
           </h2>
           <ApplianceTiles />
         </div>
@@ -44,16 +45,20 @@ export default function Home() {
 
       <HowItWorks />
 
+      <Faq />
+
       <section className="section" aria-labelledby="next-h">
         <div className="wrap">
-          <div className="panel">
-            <h2 id="next-h" className="h2">
-              Tell us what’s wrong
-            </h2>
-            <p>
-              Pick your appliance and the issue, add your locality, and continue on WhatsApp. We’ll confirm the visit in
-              chat.
-            </p>
+          <div className="panel panel--cta">
+            <div>
+              <h2 id="next-h" className="h2">
+                Tell us what’s wrong
+              </h2>
+              <p>
+                Pick your appliance and the issue, add your locality, and continue on WhatsApp. We’ll confirm the visit in
+                chat.
+              </p>
+            </div>
             <div className="btn-row">
               <Link className="btn" href="/request-a-visit/">
                 Request a visit <Icon name="arrow" className="icon icon--sm" />

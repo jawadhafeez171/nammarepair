@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { NAV } from '@/lib/nav';
+import { site } from '@/config/site';
+import { DESK_NAV, NAV } from '@/lib/nav';
+import { CallbackLink, WhatsAppLink } from './ContactLinks';
 import { Icon } from './Icon';
 
 export function Header() {
@@ -28,6 +30,31 @@ export function Header() {
 
   return (
     <header className="site-header">
+      {/* Desktop only: on phones the floating contact bar does this job. */}
+      <div className="topbar">
+        <div className="wrap topbar__inner">
+          <p className="topbar__note">
+            Independent doorstep repair · ₹199 inspection, credited toward the repair
+          </p>
+          <ul className="topbar__links">
+            <li>
+              <a href={`tel:${site.phone.tel}`}>
+                <Icon name="phone" className="icon icon--sm icon--filled" /> {site.phone.display}
+              </a>
+            </li>
+            <li>
+              <WhatsAppLink>
+                <Icon name="whatsapp" className="icon icon--sm" /> WhatsApp
+              </WhatsAppLink>
+            </li>
+            <li>
+              <CallbackLink>
+                <Icon name="callback" className="icon icon--sm" /> Request a callback
+              </CallbackLink>
+            </li>
+          </ul>
+        </div>
+      </div>
       <div className="wrap site-header__inner">
         <Link className="brand" href="/" aria-label="NammaRepair.com, home">
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny pre-sized WebP, nothing to optimise */}
@@ -41,6 +68,17 @@ export function Header() {
             </span>
           </span>
         </Link>
+        <nav className="desk-nav" aria-label="Primary">
+          <ul>
+            {DESK_NAV.map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} aria-current={href === pathname ? 'page' : undefined}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <Link className="btn btn--small header-cta" href="/request-a-visit/">
           Request a visit
         </Link>

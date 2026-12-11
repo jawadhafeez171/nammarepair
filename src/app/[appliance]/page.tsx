@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ApplianceTiles } from '@/components/ApplianceTiles';
+import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
 import { Offer } from '@/components/Offer';
@@ -64,13 +65,17 @@ export default async function AppliancePage({ params }: Props) {
 
       <HowItWorks />
 
+      <Faq />
+
       <section className="section" aria-labelledby="book-h">
         <div className="wrap">
-          <div className="panel">
-            <h2 id="book-h" className="h2">
-              Book a visit for your {a.phrase}
-            </h2>
-            <p>Tell us the issue and your locality or PIN code. We’ll confirm on WhatsApp whether we can visit, and when.</p>
+          <div className="panel panel--cta">
+            <div>
+              <h2 id="book-h" className="h2">
+                Book a visit for your {a.phrase}
+              </h2>
+              <p>Tell us the issue and your locality or PIN code. We’ll confirm on WhatsApp whether we can visit, and when.</p>
+            </div>
             <div className="btn-row">
               <Link className="btn" href={visitHref(a.id)}>
                 Request a visit <Icon name="arrow" className="icon icon--sm" />

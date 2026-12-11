@@ -29,21 +29,18 @@ export default function RequestVisitPage() {
           <h1 className="h1">Request a visit</h1>
           <p className="lede">Tell us about your appliance and issue. We’ll take it from there.</p>
           <Offer variant="offer--inline" />
-        </div>
-      </section>
-
-      <section className="section section--tight">
-        <div className="wrap wrap--form">
-          {/* The form reads ?appliance=…&issue=… on the client, so the page itself stays static. */}
-          <Suspense>
-            <VisitForm />
-          </Suspense>
-          <noscript>
-            <p className="panel">
-              This form needs JavaScript. You can <a href={waUrl(waText())}>message us on WhatsApp</a> or{' '}
-              <a href={`tel:${site.phone.tel}`}>call {site.phone.display}</a>.
-            </p>
-          </noscript>
+          <div className="form-card">
+            {/* The form reads ?appliance=…&issue=… on the client, so the page itself stays static. */}
+            <Suspense>
+              <VisitForm />
+            </Suspense>
+            <noscript>
+              <p className="panel">
+                This form needs JavaScript. You can <a href={waUrl(waText())}>message us on WhatsApp</a> or{' '}
+                <a href={`tel:${site.phone.tel}`}>call {site.phone.display}</a>.
+              </p>
+            </noscript>
+          </div>
         </div>
       </section>
     </>

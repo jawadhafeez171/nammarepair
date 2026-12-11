@@ -1,0 +1,107 @@
+import Link from 'next/link';
+import { Icon } from './Icon';
+
+// Every answer restates something already promised elsewhere on the site.
+// Don't add timings, prices, brands, areas or warranties here until they're confirmed.
+type Item = { q: string; a: React.ReactNode; text: string };
+
+const ITEMS: Item[] = [
+  {
+    q: 'What does the ₹199 inspection cover?',
+    text: 'The ₹199 covers the doorstep visit and the diagnosis of your appliance.',
+    a: <>The ₹199 covers the doorstep visit and the diagnosis of your appliance.</>,
+  },
+  {
+    q: 'Will I know the repair cost before any work starts?',
+    text: 'Yes. We share the repair estimate first, and no work starts until you decide.',
+    a: <>Yes. We share the repair estimate first, and no work starts until you decide.</>,
+  },
+  {
+    q: 'Do I pay the ₹199 on top of the repair?',
+    text: 'No. If you go ahead with the repair, the ₹199 is deducted from your repair bill.',
+    a: <>No. If you go ahead with the repair, the ₹199 is deducted from your repair bill.</>,
+  },
+  {
+    q: 'What if I decide not to repair?',
+    text: 'You pay only the ₹199 inspection.',
+    a: <>You pay only the ₹199 inspection.</>,
+  },
+  {
+    q: 'Which appliances do you repair?',
+    text: 'Washing machines, refrigerators and ACs, including split and window ACs.',
+    a: (
+      <>
+        <Link href="/washing-machine-repair/">Washing machines</Link>, <Link href="/refrigerator-repair/">refrigerators</Link>{' '}
+        and <Link href="/ac-repair/">ACs</Link>, including split and window ACs.
+      </>
+    ),
+  },
+  {
+    q: 'Do you come to my area?',
+    text: 'We work in Bengaluru. Share your locality or PIN code on the service coverage page and we will confirm on WhatsApp whether we can visit.',
+    a: (
+      <>
+        We work in Bengaluru. Share your locality or PIN code on the{' '}
+        <Link href="/service-coverage/">service coverage page</Link> and we’ll confirm on WhatsApp whether we can visit.
+      </>
+    ),
+  },
+  {
+    q: 'Are you an authorised service centre?',
+    text: 'No. NammaRepair.com is an independent repair service, not an authorised service centre for any appliance brand. If your appliance is still under the manufacturer’s warranty, check with the brand first, as a third-party repair may affect the warranty.',
+    a: (
+      <>
+        No. NammaRepair.com is an independent repair service, not an authorised service centre for any appliance brand.
+        If your appliance is still under the manufacturer’s warranty, check with the brand first, as a third-party repair
+        may affect the warranty.
+      </>
+    ),
+  },
+  {
+    q: 'How do I book a visit?',
+    text: 'Fill in the request a visit form with your appliance, the issue and your locality, then continue on WhatsApp. You can also call us or request a callback.',
+    a: (
+      <>
+        Fill in the <Link href="/request-a-visit/">request a visit form</Link> with your appliance, the issue and your
+        locality, then continue on WhatsApp. You can also call us or request a callback.
+      </>
+    ),
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: ITEMS.map(({ q, text }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text },
+  })),
+};
+
+export function Faq() {
+  return (
+    <section className="section" aria-labelledby="faq-h">
+      <div className="wrap faq">
+        <div className="faq__intro">
+          <h2 id="faq-h" className="h2">
+            Questions people ask
+          </h2>
+          <p className="muted">About the ₹199 inspection, the estimate and booking a visit.</p>
+        </div>
+        <div className="faq__list">
+          {ITEMS.map(({ q, a }) => (
+            <details key={q} className="faq__item">
+              <summary>
+                {q}
+                <Icon name="chevron" className="icon icon--sm faq__chev" />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </section>
+  );
+}
