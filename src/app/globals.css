@@ -62,7 +62,8 @@ p:last-child { margin-bottom: 0; }
 .icon--filled { fill: currentColor; stroke: none; }
 
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
-.wrap--form { max-width: 560px; }
+/* Forms keep a comfortable width but line up with the page's left edge. */
+.wrap--form > * { max-width: 520px; }
 
 /* ---------- Type ---------- */
 .h1, .h2, .h3 { color: var(--petrol); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 0.4em; }
@@ -72,7 +73,8 @@ p:last-child { margin-bottom: 0; }
 .lede { font-size: clamp(1.06rem, 4.2vw, 1.25rem); line-height: 1.4; color: var(--ink); }
 .muted { color: var(--muted); }
 .center { text-align: center; }
-.prose { max-width: 68ch; }
+.prose > * { max-width: 68ch; }
+.prose > .policy-item { max-width: 76ch; }
 .underline {
   background: linear-gradient(var(--marigold-soft), var(--marigold-soft)) 0 88% / 100% 0.32em no-repeat;
   padding-inline: 0.04em;
@@ -494,6 +496,11 @@ p:last-child { margin-bottom: 0; }
 /* ---------- Wide screens: split layouts ---------- */
 @media (min-width: 860px) {
   .header-cta { display: inline-flex; }
+  .site-header__inner { min-height: 80px; }
+  .brand { gap: 10px; }
+  .brand img { width: 44px; height: 44px; }
+  .brand__name { font-size: 1.7rem; }
+  .brand__tagline { font-size: 0.8rem; }
   .section { padding-top: 64px; }
   .section--tight { padding-top: 40px; }
   .panel { padding: 36px; }

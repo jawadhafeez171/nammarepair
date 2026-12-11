@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead.',
   icons: {
     icon: [
-      { url: '/img/logo.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
       { url: '/img/favicon-32.png', sizes: '32x32', type: 'image/png' },
     ],
     apple: '/img/apple-touch-icon.png',

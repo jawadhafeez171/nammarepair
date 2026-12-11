@@ -30,8 +30,8 @@ export function Header() {
     <header className="site-header">
       <div className="wrap site-header__inner">
         <Link className="brand" href="/" aria-label="NammaRepair.com, home">
-          {/* eslint-disable-next-line @next/next/no-img-element -- tiny SVG, nothing to optimise */}
-          <img src="/img/logo.svg" width={36} height={36} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny pre-sized WebP, nothing to optimise */}
+          <img src="/img/logo.webp" width={36} height={36} alt="" />
           <span className="brand__text">
             <span className="brand__name">
               <span className="brand__namma">Namma</span>Repair

@@ -86,7 +86,7 @@ const opts = [
   ['s4', 'D. Uppercase trade style', 'van-sticker', 'Spaced capitals, like a service van or uniform. Sturdy and professional, but less warm.'],
   ['s5', 'E. Stacked', 'compact', 'Small green “NAMMA” above a big “Repair.com”. Takes less width, leaving room for a header button.'],
 ];
-const brand = (s) => `<span class="brand ${s}"><img src="../public/img/logo.svg" alt="">
+const brand = (s) => `<span class="brand ${s}"><img src="logo-doorstep.svg" alt="">
   <span class="name"><span class="word"><span class="a">Namma</span><span class="b">Repair</span><span class="c">.com</span></span>
   <span class="tagline">Doorstep appliance repair · Bengaluru</span></span></span>`;
 document.getElementById('grid').innerHTML = opts.map(([s, n, t, d]) => `
