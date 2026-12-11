@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 7.5 38 38">
+  <title>NammaRepair.com</title>
+  <defs>
+    <!-- Spanner is cut out of the door, so it shows whatever is behind the logo. -->
+    <mask id="spanner-cut">
+      <rect x="0" y="0" width="48" height="48" fill="#fff"/>
+      <g transform="rotate(-45 24 26)">
+        <rect x="22.3" y="25" width="3.4" height="10" rx="1.7" fill="#000"/>
+        <circle cx="24" cy="22" r="4.6" fill="#000"/>
+        <rect x="22.5" y="16.6" width="3" height="5" rx=".8" fill="#fff"/>
+      </g>
+    </mask>
+  </defs>
+  <path d="M13 39V20.5a11 11 0 0 1 22 0V39z" fill="#073b31" mask="url(#spanner-cut)"/>
+  <rect x="7" y="39.5" width="34" height="4.5" rx="2.25" fill="#f4b400"/>
+</svg>

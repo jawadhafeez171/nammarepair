@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NammaRepair logo text options</title>
+<style>
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(../src/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations'); }
+  :root { --ivory: #faf7f0; --petrol: #073b31; --muted: #4b635e; --green: #1d8a5f; --line: rgba(16,46,43,.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px 64px; background: #f1ede3; color: #102e2b; font: 16px/1.5 'Instrument Sans', system-ui, sans-serif; }
+  h1 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 4px; color: var(--petrol); }
+  .intro { max-width: 720px; margin: 0 0 24px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; max-width: 1280px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .phone { background: var(--ivory); padding: 14px 20px; display: flex; align-items: center; border-bottom: 1px solid var(--line); width: 390px; max-width: 100%; }
+  .wide { background: var(--ivory); padding: 26px 24px; display: flex; justify-content: center; }
+  .wide .brand { transform: scale(1.6); transform-origin: center; }
+  .wide .brand.s4 { transform: scale(1.25); }
+  h2.section { font-size: 22px; color: var(--petrol); margin: 40px 0 4px; letter-spacing: -.01em; }
+  .swatches { display: flex; gap: 8px; margin-top: 10px; }
+  .swatches span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .swatches i { width: 18px; height: 18px; border-radius: 6px; border: 1px solid var(--line); }
+  .brand svg { width: 36px; height: 36px; }
+  .x .word { font-size: 23px; font-weight: 700; letter-spacing: -.03em; }
+  .x .a { color: var(--green); }
+  .x .c { display: none; }
+  .x .tagline b { font-weight: 650; color: var(--third-text); }
+  .meta { padding: 16px 20px 20px; }
+  .meta h2 { margin: 0; font-size: 18px; color: var(--petrol); }
+  .meta p { margin: 4px 0 0; font-size: 14.5px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; background: #b6f5d7; color: var(--petrol); border-radius: 99px; padding: 2px 10px; margin-left: 6px; vertical-align: 2px; }
+  .menu { margin-left: auto; width: 24px; height: 16px; border-block: 2.5px solid var(--petrol); position: relative; }
+  .menu::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2.5px; margin-top: -1.25px; background: var(--petrol); }
+
+  .brand { display: flex; align-items: center; gap: 9px; color: var(--petrol); text-decoration: none; }
+  .brand img { width: 36px; height: 36px; }
+  .name { display: flex; flex-direction: column; line-height: 1.05; }
+  .tagline { font-size: 11.5px; font-weight: 550; color: var(--muted); margin-top: 3px; letter-spacing: .01em; }
+
+  /* Current */
+  .s0 .word { font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+
+  /* A: two weights, green .com */
+  .s1 .word { font-size: 22px; letter-spacing: -.025em; }
+  .s1 .a { font-weight: 450; }
+  .s1 .b { font-weight: 700; }
+  .s1 .c { font-weight: 600; color: var(--green); }
+
+  /* B: Namma in green, no .com in the header */
+  .s2 .word { font-size: 23px; font-weight: 700; letter-spacing: -.03em; }
+  .s2 .a { color: var(--green); }
+  .s2 .c { display: none; }
+
+  /* C: lowercase, friendly */
+  .s3 .word { font-size: 24px; font-weight: 650; letter-spacing: -.035em; text-transform: lowercase; }
+  .s3 .c { color: var(--green); }
+
+  /* D: uppercase trade style */
+  .s4 .word { font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .s4 .a { font-weight: 500; }
+  .s4 .c { display: none; }
+  .s4 .tagline { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; margin-top: 4px; }
+
+  /* E: stacked, bigger name */
+  .s5 .word { font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: .98; }
+  .s5 .a { display: block; font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin-bottom: 1px; }
+  .s5 .b { font-size: 24px; }
+  .s5 .c { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .s5 .tagline { display: none; }
+</style>
+</head>
+<body>
+<h1>Logo text options</h1>
+<p class="intro">All use the doorstep logo and the site font (Instrument Sans). Top: the phone header at real size. Bottom: enlarged.</p>
+<div class="grid" id="grid"></div>
+<h2 class="section">Adding a third colour</h2>
+<p class="intro">Based on B. The third colour goes on the door step in the logo and on “Bengaluru” in the tagline. Large areas use the bright shade; text uses a darker shade so it stays readable.</p>
+<div class="grid" id="grid2"></div>
+<script>
+const opts = [
+  ['s0', 'Current', 'for comparison', 'One heavy weight for the whole name.'],
+  ['s1', 'A. Two weights', 'subtle', '“Namma” light, “Repair” bold, “.com” in green. Easier to read as two words.'],
+  ['s2', 'B. Green “Namma”', 'my pick', 'Colour splits the words and highlights “Namma” (ours/local). The “.com” is dropped in the header so the name can be bigger; it still appears in the page title and footer.'],
+  ['s3', 'C. Lowercase', 'friendly', 'All lowercase with a green “.com”. Softer and more approachable, more like an app.'],
+  ['s4', 'D. Uppercase trade style', 'van-sticker', 'Spaced capitals, like a service van or uniform. Sturdy and professional, but less warm.'],
+  ['s5', 'E. Stacked', 'compact', 'Small green “NAMMA” above a big “Repair.com”. Takes less width, leaving room for a header button.'],
+];
+const brand = (s) => `<span class="brand ${s}"><img src="../src/assets/img/logo.svg" alt="">
+  <span class="name"><span class="word"><span class="a">Namma</span><span class="b">Repair</span><span class="c">.com</span></span>
+  <span class="tagline">Doorstep appliance repair · Bengaluru</span></span></span>`;
+document.getElementById('grid').innerHTML = opts.map(([s, n, t, d]) => `
+  <section class="card">
+    <div class="phone">${brand(s)}<span class="menu"></span></div>
+    <div class="wide">${brand(s)}</div>
+    <div class="meta"><h2>${n}<span class="tag">${t}</span></h2><p>${d}</p></div>
+  </section>`).join('');
+
+const third = [
+  ['Marigold', 'auto-rickshaw yellow', '#f4b400', '#8a5a00', 'Bengaluru’s green-and-yellow autos. Pairs naturally with the greens, feels local and cheerful, and draws the eye without shouting.', 'my pick'],
+  ['Terracotta', 'Mangalore-tile roofs', '#d0633f', '#a8432a', 'Warm and earthy, like the clay tiles on older Bengaluru homes. Gives a homely, trustworthy feel.', 'warm'],
+  ['Kanakambara orange', 'jasmine-and-kanakambara garlands', '#f28c28', '#a95a0c', 'A brighter festive orange. Most energetic of the three; best if you want the brand to feel lively.', 'bold'],
+];
+const mark = (step, id) => `<svg viewBox="5 7.5 38 38" aria-hidden="true"><defs><mask id="m${id}"><rect width="48" height="48" fill="#fff"/><g transform="rotate(-45 24 26)"><rect x="22.3" y="25" width="3.4" height="10" rx="1.7" fill="#000"/><circle cx="24" cy="22" r="4.6" fill="#000"/><rect x="22.5" y="16.6" width="3" height="5" rx=".8" fill="#fff"/></g></mask></defs><path d="M13 39V20.5a11 11 0 0 1 22 0V39z" fill="#073b31" mask="url(#m${id})"/><rect x="7" y="39.5" width="34" height="4.5" rx="2.25" fill="${step}"/></svg>`;
+let n = 0;
+const brand3 = (bright, dark) => `<span class="brand x" style="--third-text:${dark}">${mark(bright, n++)}
+  <span class="name"><span class="word"><span class="a">Namma</span><span class="b">Repair</span><span class="c">.com</span></span>
+  <span class="tagline">Doorstep appliance repair · <b>Bengaluru</b></span></span></span>`;
+document.getElementById('grid2').innerHTML = third.map(([name, src, bright, dark, d, t]) => `
+  <section class="card">
+    <div class="phone">${brand3(bright, dark)}<span class="menu"></span></div>
+    <div class="wide">${brand3(bright, dark)}</div>
+    <div class="meta"><h2>${name}<span class="tag">${t}</span></h2><p><em>${src}.</em> ${d}</p>
+      <div class="swatches"><span><i style="background:#073b31"></i>Petrol</span><span><i style="background:#1d8a5f"></i>Green</span><span><i style="background:${bright}"></i>${bright}</span><span><i style="background:${dark}"></i>${dark} (text)</span></div>
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>

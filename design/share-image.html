@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Link-preview image (1200×630). Rendered to src/assets/img/og-image.jpg.
+     Keep the key content in the middle: WhatsApp sometimes crops previews to a square. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(../src/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations'); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(../src/assets/fonts/instrument-sans-latin-ext-wght-normal.woff2) format('woff2-variations'); unicode-range: U+20A0-20C0; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; background: #faf7f0; color: #102e2b;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+  }
+  .photo {
+    position: absolute; top: 0; right: 0; width: 520px; height: 630px;
+    object-fit: cover; object-position: 78% 10%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 28%);
+    mask-image: linear-gradient(to right, transparent, #000 28%);
+  }
+  .content { position: absolute; left: 72px; top: 64px; width: 700px; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 68px; height: 68px; }
+  .name { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #073b31; }
+  .name span { color: #1d8a5f; }
+  .tagline { font-size: 21px; font-weight: 550; color: #4b635e; margin-top: 6px; }
+  .tagline b { color: #8a5a00; font-weight: 650; }
+  h1 {
+    margin-top: 58px; font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; color: #073b31;
+  }
+  h1 .hl { background: linear-gradient(#ffe08a, #ffe08a) 0 88% / 100% 0.3em no-repeat; }
+  .offer {
+    display: inline-flex; align-items: center; gap: 22px; margin-top: 44px;
+    background: #b6f5d7; color: #073b31; border-radius: 22px; padding: 18px 28px;
+  }
+  .amount { font-size: 60px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; padding-right: 22px; border-right: 2px solid rgba(7,59,49,.4); }
+  .offer-text { font-size: 26px; font-weight: 650; line-height: 1.15; }
+  .offer-text small { display: block; font-size: 20px; font-weight: 500; color: #102e2b; margin-top: 4px; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #f4b400; }
+</style>
+</head>
+<body>
+  <img class="photo" src="../src/assets/img/homepage-hero-1120.webp" alt="">
+  <div class="content">
+    <div class="brand">
+      <img src="../src/assets/img/logo.svg" alt="">
+      <div>
+        <div class="name"><span>Namma</span>Repair</div>
+        <div class="tagline">Doorstep appliance repair · <b>Bengaluru</b></div>
+      </div>
+    </div>
+    <h1>Washing machine,<br>fridge &amp; <span class="hl">AC repair</span></h1>
+    <div class="offer">
+      <span class="amount">₹199</span>
+      <span class="offer-text">doorstep inspection<small>Visit fee credited toward repair</small></span>
+    </div>
+  </div>
+  <div class="bar"></div>
+</body>
+</html>

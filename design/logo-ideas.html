@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NammaRepair logo ideas</title>
+<style>
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; src: url(../src/assets/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations'); }
+  :root { --ivory: #faf7f0; --petrol: #073b31; --ink: #102e2b; --mint: #b6f5d7; --signal: #2fc48a; --line: rgba(16,46,43,.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px 64px; background: #f1ede3; color: var(--ink); font: 16px/1.5 'Instrument Sans', system-ui, sans-serif; }
+  h1 { font-size: 32px; letter-spacing: -.02em; margin: 0 0 4px; color: var(--petrol); }
+  .intro { max-width: 760px; margin: 0 0 28px; color: #4b635e; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; max-width: 1200px; }
+  .card { background: var(--ivory); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .card h2 { margin: 0; font-size: 19px; color: var(--petrol); letter-spacing: -.01em; }
+  .card .tag { display: inline-block; font-size: 12px; font-weight: 600; background: var(--mint); color: var(--petrol); border-radius: 99px; padding: 2px 10px; margin-left: 6px; vertical-align: 2px; }
+  .card p { margin: 6px 0 0; font-size: 14.5px; color: #4b635e; }
+  .meta { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+  .hero { display: grid; place-items: center; height: 170px; }
+  .hero svg, .hero img { width: 120px; height: 120px; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .row.dark { background: var(--petrol); border-color: transparent; }
+  .lockup { display: flex; align-items: center; gap: 8px; color: var(--petrol); font-weight: 700; font-size: 21px; letter-spacing: -.02em; }
+  .lockup svg, .lockup img { width: 36px; height: 36px; }
+  .lockup .dom { font-weight: 500; opacity: .6; }
+  .dark .lockup { color: var(--ivory); }
+  .tab { margin-left: auto; display: flex; align-items: center; gap: 6px; background: #dfe3e1; border-radius: 8px 8px 0 0; padding: 6px 10px; font-size: 12px; }
+  .tab svg, .tab img { width: 16px; height: 16px; }
+  .fav32 { width: 32px; height: 32px; }
+
+  /* Mark colours: change per theme */
+  .m { --fg: var(--petrol); --bg: var(--ivory); --acc: var(--signal); }
+  .dark .m { --fg: var(--ivory); --bg: var(--petrol); --acc: var(--mint); }
+</style>
+</head>
+<body>
+<h1>NammaRepair logo ideas</h1>
+<p class="intro">Each concept is shown large, in the 36px site header, as a 16px browser-tab icon and on the dark petrol colour. The current logo is first for comparison. All new marks are SVG, so they stay crisp at every size, and the name is set in Instrument Sans to match the site.</p>
+<div class="grid" id="grid"></div>
+
+<script>
+// Each mark is a 48×48 SVG drawn with CSS variables: --fg (main), --bg (knockout), --acc (accent).
+const marks = {
+  current: null,
+
+  refined: `
+    <path d="M6.5 21.5 24 6.5l17.5 15" fill="none" stroke="var(--fg)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.5 18v19.5a3 3 0 0 0 3 3h19a3 3 0 0 0 3-3V18" fill="none" stroke="var(--fg)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(-45 24 27)">
+      <rect x="21.9" y="26" width="4.2" height="12" rx="2.1" fill="var(--fg)"/>
+      <path d="M24 16.5a5.6 5.6 0 0 0-5.6 5.6 5.6 5.6 0 0 0 3.4 5.15h4.4a5.6 5.6 0 0 0 3.4-5.15 5.6 5.6 0 0 0-5.6-5.6z" fill="var(--fg)"/>
+      <rect x="22.2" y="15" width="3.6" height="5.6" rx="1" fill="var(--bg)"/>
+    </g>
+    <rect x="27.5" y="31" width="5.5" height="5.5" rx="1.4" fill="var(--acc)"/>`,
+
+  doorstep: `
+    <path d="M13 39V20.5a11 11 0 0 1 22 0V39z" fill="var(--fg)"/>
+    <rect x="7" y="39.5" width="34" height="4.5" rx="2.25" fill="var(--acc)"/>
+    <g transform="rotate(-45 24 26)">
+      <rect x="22.3" y="25" width="3.4" height="10" rx="1.7" fill="var(--bg)"/>
+      <circle cx="24" cy="22" r="4.6" fill="var(--bg)"/>
+      <rect x="22.5" y="16.6" width="3" height="5" rx=".8" fill="var(--fg)"/>
+    </g>`,
+
+  monogram: `
+    <rect x="2" y="2" width="44" height="44" rx="12" fill="var(--fg)"/>
+    <path d="M12.5 16.5 24 8l11.5 8.5" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15.5 38V21.5L32.5 38V21.5" fill="none" stroke="var(--bg)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+  pin: `
+    <path d="M24 45s-15-12.6-15-25a15 15 0 0 1 30 0c0 12.4-15 25-15 25z" fill="var(--fg)"/>
+    <path d="M15.5 21.5 24 14l8.5 7.5v8.5a1.5 1.5 0 0 1-1.5 1.5H17a1.5 1.5 0 0 1-1.5-1.5z" fill="var(--bg)"/>
+    <rect x="21" y="23.5" width="6" height="8" rx="1.2" fill="var(--acc)"/>`,
+
+  drum: `
+    <rect x="5" y="4" width="38" height="40" rx="9" fill="none" stroke="var(--fg)" stroke-width="4"/>
+    <circle cx="13" cy="11.5" r="1.9" fill="var(--acc)"/>
+    <path d="M20 11.5h15" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="24" cy="28" r="10" fill="var(--fg)"/>
+    <path d="M17.5 29.5c2.5-2.6 4.6-2.6 6.5 0s4 2.6 6.5 0" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round"/>`,
+};
+
+const concepts = [
+  { id: 'current', name: 'Current logo', tag: 'for comparison',
+    text: 'A house, a spanner and a green window. At 16px the spanner and window blur together, and the bright green is a colour the site doesn’t use anywhere else. It’s a raster PNG, so its edges soften when scaled.' },
+  { id: 'refined', name: '1. Refined house & spanner', tag: 'safest',
+    text: 'The same idea, redrawn as clean vector with even stroke widths and a simpler spanner. Customers who’ve seen the old logo will still recognise it. The window uses a deeper mint that holds up on ivory.' },
+  { id: 'doorstep', name: '2. Doorstep', tag: 'my pick',
+    text: 'An arched door with a spanner cut into it, standing on a mint step. It says “doorstep repair”, the core promise, and is less generic than a house. The door shape stays bold even as a tab icon.' },
+  { id: 'monogram', name: '3. N monogram with roof', tag: 'app-icon style',
+    text: 'An “N” under a mint roofline in a rounded square. Strongest as a favicon, WhatsApp profile picture or van sticker. It works best as an icon next to the full name rather than on its own.' },
+  { id: 'pin', name: '4. Local pin', tag: 'Namma = ours',
+    text: 'A map pin holding a house with a mint door, for local, neighbourhood service. It fits the coverage and “we come to you” story, but pins are common in delivery and maps brands.' },
+  { id: 'drum', name: '5. Appliance face', tag: 'most specific',
+    text: 'An abstract appliance front: control strip, mint indicator light and a drum with a ripple. It says “appliances”, not general home repair, though it leans towards washing machines over ACs.' },
+];
+
+const svg = (id, cls = '') => id === 'current'
+  ? `<img class="${cls}" src="../public/images/logo-icon.png" alt="">`
+  : `<svg class="m ${cls}" viewBox="0 0 48 48" aria-hidden="true">${marks[id]}</svg>`;
+
+const name = `<span>NammaRepair<span class="dom">.com</span></span>`;
+
+document.getElementById('grid').innerHTML = concepts.map((c) => `
+  <section class="card">
+    <div class="hero">${svg(c.id)}</div>
+    <div class="row"><span class="lockup">${svg(c.id)}${name}</span></div>
+    <div class="row dark"><span class="lockup">${svg(c.id)}${name}</span></div>
+    <div class="row">${svg(c.id, 'fav32')}<span class="tab">${svg(c.id)} NammaRepair.com</span></div>
+    <div class="meta"><h2>${c.name}<span class="tag">${c.tag}</span></h2><p>${c.text}</p></div>
+  </section>`).join('');
+</script>
+</body>
+</html>
