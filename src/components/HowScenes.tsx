@@ -12,6 +12,8 @@ const C = {
   ink: '#102e2b',
   muted: '#4b635e',
   green: '#1d8a5f',
+  clay: '#b5452a',
+  claySoft: '#fbe6dc',
   wall: '#f1ebdd',
   floor: '#e6dcc6',
   skin: '#c98b62',
@@ -99,7 +101,7 @@ function Tech({ x, y = 300, left = ARM_DOWN_L, right = ARM_DOWN_R, children }: {
   );
 }
 
-/** The customer: green kurta, hair in a bun. Feet at (0,0). */
+/** The customer: terracotta kurta, hair in a bun. Feet at (0,0). */
 function Customer({ x, y = 300, left, right, smile = true, children }: {
   x: number;
   y?: number;
@@ -115,12 +117,12 @@ function Customer({ x, y = 300, left, right, smile = true, children }: {
       <rect x={3} y={-70} width={14} height={66} rx={6} fill={C.muted} />
       <ellipse cx={-11} cy={-3} rx={12} ry={5} fill={C.ink} />
       <ellipse cx={11} cy={-3} rx={12} ry={5} fill={C.ink} />
-      <Limb pts={left} color={C.green} w={14} />
-      <Limb pts={right} color={C.green} w={14} />
+      <Limb pts={left} color={C.clay} w={14} />
+      <Limb pts={right} color={C.clay} w={14} />
       <Hand at={left[left.length - 1]} r={8} />
       <Hand at={right[right.length - 1]} r={8} />
-      <path d="M-28 -160 q0 -12 14 -12 h28 q14 0 14 12 l8 98 h-72 z" fill={C.green} />
-      <path d="M-8 -172 v26" stroke={C.mintSoft} strokeWidth={3} strokeLinecap="round" />
+      <path d="M-28 -160 q0 -12 14 -12 h28 q14 0 14 12 l8 98 h-72 z" fill={C.clay} />
+      <path d="M-8 -172 v26" stroke={C.claySoft} strokeWidth={3} strokeLinecap="round" />
       <rect x={-7} y={-182} width={14} height={12} fill={C.skin} />
       <circle cx={0} cy={-196} r={22} fill={C.skin} />
       <path d="M-23 -196 a23 23 0 0 1 46 -2 q-10 -14 -30 -10 q-10 2 -16 12 z" fill={C.hair} />
@@ -161,7 +163,7 @@ function Room({ children, door = 'none', window: showWindow = false }: {
     <>
       <rect width={640} height={400} fill={C.wall} />
       <circle cx={520} cy={90} r={120} fill={C.mintSoft} />
-      <circle cx={110} cy={60} r={70} fill={C.paper} opacity={0.7} />
+      <circle cx={110} cy={60} r={70} fill={C.claySoft} opacity={0.8} />
       {/* window */}
       {showWindow && (
         <g transform="translate(470 54)">

@@ -38,11 +38,6 @@ export function Header() {
           </p>
           <ul className="topbar__links">
             <li>
-              <a href={`tel:${site.phone.tel}`}>
-                <Icon name="phone" className="icon icon--sm icon--filled" /> {site.phone.display}
-              </a>
-            </li>
-            <li>
               <WhatsAppLink>
                 <Icon name="whatsapp" className="icon icon--sm" /> WhatsApp
               </WhatsAppLink>
@@ -79,6 +74,14 @@ export function Header() {
             ))}
           </ul>
         </nav>
+        <a className="header-phone" href={`tel:${site.phone.tel}`}>
+          <span className="header-phone__text">
+            <span className="header-phone__label">
+              <Icon name="phone" className="icon icon--sm icon--filled" /> Call us
+            </span>
+            <span className="header-phone__number">{site.phone.display}</span>
+          </span>
+        </a>
         <Link className="btn btn--small header-cta" href="/request-a-visit/">
           Request a visit
         </Link>

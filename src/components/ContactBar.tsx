@@ -24,6 +24,21 @@ export function ContactBar() {
     };
   }, []);
 
+  // The footer repeats these actions, so the floating buttons step aside while it's on screen.
+  useEffect(() => {
+    const footer = document.querySelector('.site-footer');
+    if (!footer) return;
+    const root = document.documentElement;
+    const io = new IntersectionObserver(([e]) => root.classList.toggle('footer-in-view', e.isIntersecting), {
+      rootMargin: '0px 0px -120px 0px',
+    });
+    io.observe(footer);
+    return () => {
+      io.disconnect();
+      root.classList.remove('footer-in-view');
+    };
+  }, []);
+
   return (
     <nav className="contact-bar" aria-label="Contact us">
       <div className="contact-bar__inner">
