@@ -29,7 +29,9 @@ The callback form is an overlay. The site has eight pages. Replace the microwave
 
 ## Contact and booking
 
-Use the same slim floating ivory bar across all pages. Account for the phone’s bottom safe area and allow content to scroll fully above the bar. Keep the two side actions quiet, with generous tap areas, and make the center Call action a raised deep-petrol circle with a white handset and a thin mint ring.
+On phones, dock a petrol bar to the bottom edge on every page, like an app tab bar, with a 2px mint top edge so it never merges with the petrol buttons and panels that scroll under it. Its colour runs behind the phone's bottom safe area, and content must scroll fully above it. Callback and WhatsApp sit either side as white labels under mint icons, with generous tap areas. The centre Call action is a raised marigold circle with a petrol handset and label, a petrol ring with a thin ivory outer edge, and a soft marigold ripple, which stops when the visitor prefers reduced motion. Hide it while a form field is focused on touch screens. On desktop (860px and wider), replace it with a petrol contact strip above the header.
+
+Marigold rule: as text, marigold marks place names only (“Bengaluru”). As a shape, it is the brand stripe, the logo accent and one filled control, the floating Call button. It never appears on any other button or fill.
 
 | Action | Behavior |
 | --- | --- |

@@ -15,7 +15,9 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap site-footer__grid">
         <div className="site-footer__about">
-          <p className="site-footer__brand">NammaRepair.com</p>
+          <p className="site-footer__brand">
+            <span>Namma</span>Repair
+          </p>
           <p>
             Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. We are not an
             authorised service centre for any appliance brand.
@@ -35,7 +37,7 @@ export function Footer() {
         </nav>
         <nav className="site-footer__col" aria-labelledby="f-company">
           <p id="f-company" className="site-footer__head">
-            NammaRepair
+            Company
           </p>
           <ul className="site-footer__links">
             {COMPANY.map(([href, label]) => (

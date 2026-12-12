@@ -1,14 +1,12 @@
-// Business details shown across the site. Replace the placeholders before going live.
+// Business details shown across the site.
 export const site = {
   url: 'https://nammarepair.com',
   name: 'NammaRepair.com',
   phone: {
-    tel: '+910000000000', // TODO: verified business number
-    display: '+91 00000 00000',
+    tel: '+919742246518',
+    display: '+91 97422 46518',
   },
-  whatsapp: '910000000000', // TODO: WhatsApp number, international format without +
+  whatsapp: '919742246518', // international format without +
   hours: '', // e.g. 'Mon–Sat, 9am–7pm'. Shown on About & Contact when set.
   privacyUpdated: '11 December 2026',
 } as const;
-
-export const isPlaceholderNumber = /^\+?91?0+$/.test(site.phone.tel) || /^9?1?0+$/.test(site.whatsapp);

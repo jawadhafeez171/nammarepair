@@ -21,9 +21,8 @@ Mobile-first Next.js site for NammaRepair.com, a doorstep appliance repair servi
 
 ## Before going live
 
-- **Phone and WhatsApp numbers:** set them in [src/config/site.ts](src/config/site.ts). They are still `+91 00000 00000` placeholders.
 - **Callback requests:** the overlay posts to `/api/callback/`, which checks the number and forwards the request to `CALLBACK_WEBHOOK_URL` as JSON. Use a Slack, Google Chat or Discord incoming webhook, a Google Apps Script web app that appends to a Sheet, or a Zapier/Make hook. Until it is set, the overlay shows an error and points people to Call/WhatsApp. It never shows a false confirmation. See [.env.example](.env.example).
-- **Hours and site URL:** also in `src/config/site.ts`.
+- **Phone, WhatsApp, hours and site URL:** in [src/config/site.ts](src/config/site.ts).
 - **Privacy policy:** check [src/app/privacy-policy/page.tsx](src/app/privacy-policy/page.tsx) against where callback requests end up and how long you keep them. Update it before adding analytics or ad conversion tags.
 
 ## Layout

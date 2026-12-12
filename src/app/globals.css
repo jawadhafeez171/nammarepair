@@ -14,13 +14,14 @@
   --marigold: #f4b400;       /* logo accent: shapes only */
   --marigold-text: #8a5a00;  /* marigold for text on ivory (5.5:1) */
   --marigold-soft: #ffe08a;  /* highlighter behind dark text */
-  /* Marigold rule: it marks “local / Bengaluru”, the brand stripe and the floating Call button. No other buttons. */
+  /* Marigold rule. Text: place names only (“Bengaluru”, “in Bengaluru”). Shapes: the brand stripe,
+     the logo accent and one filled control, the floating Call button. Never on any other button or fill. */
   --line: rgba(16, 46, 43, 0.14);
   --line-strong: rgba(16, 46, 43, 0.38);
   --error: #b42318;
   --radius: 16px;
   --radius-lg: 24px;
-  --bar-space: calc(96px + env(safe-area-inset-bottom));
+  --bar-space: calc(84px + env(safe-area-inset-bottom));
   --font: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -31,7 +32,6 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: var(--bar-space); }
 body {
   margin: 0;
-  padding-bottom: var(--bar-space);
   background: var(--ivory);
   color: var(--ink);
   font: 400 1.0625rem/1.55 var(--font);
@@ -237,17 +237,11 @@ p:last-child { margin-bottom: 0; }
   position: relative; aspect-ratio: 4 / 3; overflow: hidden;
   background: radial-gradient(120% 90% at 50% 100%, var(--mint-soft), var(--paper));
   border: 1px solid var(--line); border-radius: var(--radius-lg);
+  display: grid; place-items: center; padding: 20px;
 }
-.scene {
-  position: absolute; inset: 0; display: grid; place-items: center; padding: 18px;
-  opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s;
-}
-.scene.is-active { opacity: 1; visibility: visible; transition: opacity 0.35s; }
-.scene__svg { width: 100%; height: 100%; }
-.scene__tag {
-  position: absolute; top: 16px; left: 16px; margin: 0;
-  padding: 6px 14px; border-radius: 999px; background: var(--petrol); color: #fff;
-  font-weight: 650; font-size: 0.95rem;
+/* Phones: the stage grows with the bill; room at the top for the pause button. */
+@media (max-width: 859px) {
+  .how__scenes { aspect-ratio: auto; min-height: 330px; padding: 64px 14px 22px; align-items: start; }
 }
 .how__toggle {
   position: absolute; right: 12px; top: 12px;
@@ -256,39 +250,64 @@ p:last-child { margin-bottom: 0; }
 }
 .how__toggle .icon { fill: currentColor; stroke: currentColor; }
 
-/* Bills */
-.bill {
-  width: min(100%, 300px); padding: 18px 18px 16px;
+/* The bill: rows open and close as the steps change. */
+.ledger {
+  width: min(100%, 340px); padding: 18px 18px 16px;
   background: #fff; border: 1px solid var(--line); border-radius: 18px;
   box-shadow: 0 16px 34px rgba(16, 46, 43, 0.12);
 }
-.bill p { margin: 0; }
-.bill__title { font-weight: 700; color: var(--petrol); font-size: 1.1rem; margin-bottom: 10px !important; }
-.bill__row {
-  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 38px; border-top: 1px dashed var(--line); font-size: 0.98rem;
+.ledger p { margin: 0; }
+.ledger__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.ledger__title { font-weight: 700; color: var(--petrol); font-size: 1.05rem; }
+.ledger__status {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  background: var(--mint-soft); color: var(--petrol); font-size: 0.8rem; font-weight: 650; white-space: nowrap;
+  animation: ledger-pop 0.4s cubic-bezier(.3, 1.5, .5, 1) both;
 }
-.bill__row > span:last-child { font-weight: 650; }
-.bar { display: block; height: 9px; width: var(--w); min-width: var(--w); border-radius: 6px; background: #dfe7e3; }
-.bill__row > span:first-child:has(.bar) { flex: 1; }
-.bill__row--credit {
+.is-s2 .ledger__status { background: var(--mint); }
+.is-s3 .ledger__status { background: #f3ece4; color: var(--muted); }
+.ledger__row {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 50px; padding-block: 8px; border-top: 1px dashed var(--line); font-size: 0.98rem; line-height: 1.25;
+}
+.ledger__row > span:last-child { font-weight: 650; }
+.ledger__row small { display: block; color: var(--muted); font-size: 0.8rem; }
+.ledger__bar { width: 52px; height: 10px; border-radius: 6px; background: #dfe7e3; flex: none; }
+
+/* Collapsible slots: closed by default, opened per step. */
+.ledger__slot {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.5s cubic-bezier(.2, .8, .2, 1), opacity 0.4s;
+}
+.ledger__slot > div { min-height: 0; overflow: hidden; }
+.ledger__slot--credit > div { margin-inline: -10px; padding-inline: 10px; }
+.is-s1 .ledger__slot--est, .is-s2 .ledger__slot--est, .is-s3 .ledger__slot--est,
+.is-s2 .ledger__slot--credit { grid-template-rows: 1fr; opacity: 1; }
+
+.ledger__row--est .ledger__bar { transform-origin: left; transition: transform 0.6s 0.2s ease-out; transform: scaleX(0); }
+.is-s1 .ledger__row--est .ledger__bar, .is-s2 .ledger__row--est .ledger__bar, .is-s3 .ledger__row--est .ledger__bar { transform: none; }
+/* Declined: the estimate line is struck through. */
+.ledger__row--est::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--error);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.45s 0.15s ease-out;
+}
+.is-s3 .ledger__row--est { color: var(--muted); }
+.is-s3 .ledger__row--est::after { transform: none; }
+
+.ledger__row--credit {
   margin-inline: -10px; padding-inline: 10px; border-radius: 10px; border-top-color: transparent;
   background: var(--mint); color: var(--petrol);
+  transform: translateX(-28px); transition: transform 0.5s 0.1s cubic-bezier(.2, .8, .2, 1);
 }
-.bill__row--total {
-  margin-top: 8px; padding: 10px 12px; border: 0; border-radius: 12px;
+.is-s2 .ledger__row--credit { transform: none; }
+
+.ledger__total {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 10px; padding: 12px 14px; border-radius: 12px;
   background: var(--petrol); color: #fff; font-weight: 650;
 }
-.bill__row--declined { color: var(--muted); }
-.bill__row--declined::after {
-  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--error);
-  transform-origin: left;
-}
-.bill__chip {
-  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px !important;
-  padding: 6px 12px; border-radius: 999px; background: var(--mint); color: var(--petrol);
-  font-size: 0.88rem; font-weight: 650;
-}
+.ledger__amount { display: inline-block; animation: ledger-pop 0.45s 0.2s cubic-bezier(.3, 1.5, .5, 1) both; }
+.is-s1 .ledger__amount { color: var(--mint); font-weight: 600; }
 
 /* Steps as controls */
 .how__steps li { padding: 0; transition: border-color 0.2s, background-color 0.2s; overflow: hidden; }
@@ -304,43 +323,13 @@ p:last-child { margin-bottom: 0; }
 }
 .how__steps li.is-active .how__progress { animation: how-progress 4.6s linear forwards; }
 .how.is-paused .how__progress,
-.how.is-paused .scene * { animation-play-state: paused !important; }
-
-/* Scene animations: each runs from a hidden start to the element's normal look,
-   so with motion turned off every scene simply shows its finished state. */
-.scene.is-active .a-door { animation: door-open 0.9s 0.3s cubic-bezier(.6, 0, .3, 1) both; transform-box: fill-box; transform-origin: left; }
-.scene.is-active .a-bag { animation: slide-in 0.7s 0.9s cubic-bezier(.2, .8, .2, 1) both; }
-.scene.is-active .a-lens { animation: lens 2s 1.5s ease-in-out both; }
-.scene.is-active .a-tick { animation: pop 0.45s 3.4s cubic-bezier(.3, 1.6, .5, 1) both; transform-box: fill-box; transform-origin: center; }
-.scene.is-active .a-pop { animation: pop 0.45s 0.15s cubic-bezier(.3, 1.6, .5, 1) both; }
-.scene.is-active .bill__chip.a-pop { animation-delay: 2.4s; }
-.scene.is-active .a-rise { animation: rise 0.6s 0.1s cubic-bezier(.2, .8, .2, 1) both; }
-.scene.is-active .a-line .bar { animation: grow 0.6s 0.5s ease-out both; transform-origin: left; }
-.scene.is-active .a-line:nth-of-type(2) .bar { animation-delay: 1s; }
-.scene.is-active .a-line:nth-of-type(3) .bar { animation-delay: 1.5s; }
-.scene.is-active .a-slide { animation: slide-in 0.6s 1.2s cubic-bezier(.2, .8, .2, 1) both; }
-.scene.is-active .a-pulse { animation: pulse 0.7s 2.3s ease-out both; }
-.scene.is-active .bill__row--declined::after { animation: grow 0.5s 1s ease-out both; }
-.scene.is-active .bill__row--declined ~ .a-pulse { animation-delay: 1.8s; }
+.how.is-paused .ledger * { animation-play-state: paused !important; }
 
 @keyframes how-progress { to { transform: scaleX(1); } }
-@keyframes door-open { from { transform: scaleX(1); } to { transform: scaleX(0.18); } }
-@keyframes slide-in { from { opacity: 0; transform: translateX(-60px); } }
-@keyframes lens {
-  0% { opacity: 0; transform: translate(-70px, 30px); }
-  25% { opacity: 1; transform: translate(-30px, 12px); }
-  55% { transform: translate(8px, -6px); }
-  75% { transform: translate(-6px, 4px); }
-  100% { opacity: 1; transform: translate(0, 0); }
-}
-@keyframes pop { from { opacity: 0; transform: scale(0.4); } }
-@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
-@keyframes grow { from { transform: scaleX(0); } }
-@keyframes pulse { 0% { opacity: 0; transform: scale(0.92); } 60% { opacity: 1; transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes ledger-pop { from { opacity: 0; transform: scale(0.7); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene *, .scene *::after, .how__progress { animation: none !important; }
-  .a-door { transform: scaleX(0.18); transform-box: fill-box; transform-origin: left; }
+  .how__progress, .ledger__status, .ledger__amount { animation: none !important; }
   .how__toggle { display: none; }
 }
 
@@ -415,7 +404,6 @@ p:last-child { margin-bottom: 0; }
 /* ---------- Floating contact bar ---------- */
 .contact-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  padding: 0 12px calc(10px + env(safe-area-inset-bottom));
   pointer-events: none;
   transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
 }
@@ -425,31 +413,30 @@ p:last-child { margin-bottom: 0; }
   transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
 }
 .contact-bar a { -webkit-tap-highlight-color: transparent; }
+/* Docked to the bottom edge like an app tab bar; the petrol runs behind the iPhone home indicator.
+   The mint top edge keeps the bar distinct from petrol buttons and panels scrolling under it. */
 .contact-bar__inner {
   pointer-events: auto;
-  display: grid; grid-template-columns: 1fr 76px 1fr; align-items: center;
-  max-width: 400px; height: 54px; margin: 0 auto;
-  background: var(--petrol); border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(7, 59, 49, 0.28);
+  display: grid; grid-template-columns: 1fr 84px 1fr; align-items: start;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--petrol); border-top: 2px solid rgba(182, 245, 215, 0.5);
 }
 .contact-bar__side {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  height: 100%; padding: 0 6px;
-  color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.15;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: 58px; padding: 0 6px;
+  color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.1;
 }
-.contact-bar__side:first-child { border-radius: 999px 0 0 999px; }
-.contact-bar__side:last-child { border-radius: 0 999px 999px 0; }
 .contact-bar__side .icon { width: 20px; height: 20px; color: var(--mint); transition: transform 0.12s ease; }
 /* Pressed feedback */
 .contact-bar__side { transition: background-color 0.12s ease; }
 .contact-bar__side:active { background: var(--petrol-2); }
 .contact-bar__side:active .icon { transform: scale(0.88); }
 .contact-bar__call {
-  position: relative; justify-self: center; margin-top: -16px;
+  position: relative; justify-self: center; margin-top: -18px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
   width: 62px; height: 62px; border-radius: 50%;
   background: var(--marigold); color: var(--petrol); text-decoration: none; font-size: 0.75rem; font-weight: 700;
-  box-shadow: 0 0 0 4px var(--petrol), 0 6px 14px rgba(7, 59, 49, 0.3);
+  box-shadow: 0 0 0 4px var(--petrol), 0 0 0 6px rgba(250, 247, 240, 0.9), 0 6px 14px rgba(7, 59, 49, 0.3);
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 .contact-bar__call .icon { width: 22px; height: 22px; }
@@ -473,8 +460,12 @@ p:last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .contact-bar__call::before, .contact-bar__call::after { animation: none; }
 }
-.contact-bar :focus-visible { outline-color: var(--mint); }
-.contact-bar__call:focus-visible { outline-offset: 7px; border-radius: 50%; }
+.contact-bar__side:focus-visible { outline-color: var(--mint); outline-offset: -3px; }
+/* Layered ring so the Call focus shows on the bar and on the page behind it. */
+.contact-bar__call:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--petrol), 0 0 0 7px var(--mint), 0 0 0 9px var(--petrol);
+}
 
 /* ---------- Callback dialog ---------- */
 .dialog {
@@ -516,17 +507,42 @@ p:last-child { margin-bottom: 0; }
 .faq__item p { margin: -4px 0 18px; max-width: 62ch; }
 
 /* ---------- Footer ---------- */
-.site-footer { margin-top: 56px; padding-block: 32px; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--muted); }
-.site-footer__grid { display: grid; gap: 22px; }
-.site-footer__brand { font-weight: 700; color: var(--petrol); margin-bottom: 6px; }
-.site-footer__head { margin: 0 0 8px; font-weight: 700; color: var(--petrol); }
-.site-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.site-footer__links a { color: var(--ink); }
-.site-footer__small { font-size: 0.85rem; margin: 0; }
+/* Petrol slab with the marigold brand stripe, mirroring the header. On phones it also
+   carries the space for the docked contact bar, so no ivory gap shows below it. */
+.site-footer {
+  margin-top: 64px; padding-block: 36px calc(28px + var(--bar-space));
+  background: var(--petrol); border-top: 4px solid var(--marigold);
+  font-size: 0.95rem; color: rgba(255, 255, 255, 0.78);
+}
+.site-footer__grid { display: grid; gap: 26px; }
+.site-footer__brand { margin-bottom: 8px; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: #fff; }
+.site-footer__brand span { color: var(--mint); }
+.site-footer__head { margin: 0 0 10px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mint); }
+.site-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.site-footer__links a { color: #fff; font-weight: 550; text-decoration: none; }
+.site-footer__links a:hover { text-decoration: underline; text-decoration-color: var(--mint); }
+.site-footer :focus-visible { outline-color: var(--mint); }
+.site-footer__small { margin: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.85rem; color: rgba(255, 255, 255, 0.66); }
 
 /* ---------- Forms beside the page photo ---------- */
 .form-card { margin-top: 28px; }
 .page-hero__copy .offer--inline { display: block; max-width: 320px; }
+
+/* Phones: keep the hero compact so the next section shows sooner. */
+@media (max-width: 859px) {
+  .home-hero__copy { padding-block: 12px 16px; }
+  .home-hero__title { font-size: clamp(1.9rem, 8.2vw, 2.6rem); }
+  .home-hero .lede { font-size: 1rem; max-width: 14em; margin-bottom: 14px; }
+  .offer--hero { padding: 10px 14px 9px; max-width: 280px; border-radius: 16px; }
+  .offer--hero .offer__amount { font-size: 2.1rem; padding-right: 12px; }
+  .offer--hero .offer__label { font-size: 1.02rem; }
+  .offer--hero .offer__note { margin-top: 7px !important; padding-top: 6px; font-size: 0.9rem; }
+  .app-hero__media img, .about-hero__media img { max-height: 24vh; }
+  .page-hero__media img { max-height: 20vh; }
+  .app-hero__panel { margin-top: -24px; padding-top: 20px; }
+  .about-hero__panel { margin-top: -24px; padding-top: 22px; }
+  .page-hero__copy { padding-top: 18px; }
+}
 
 /* ---------- Wide screens: split layouts ---------- */
 @media (min-width: 860px) {
@@ -604,11 +620,11 @@ p:last-child { margin-bottom: 0; }
   .panel--cta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 40px; }
   .panel--cta .btn-row { margin-top: 0; flex-wrap: nowrap; }
 
-  .site-footer { padding-block: 48px 36px; }
+  .site-footer { padding-block: 56px 36px; }
   .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
   .site-footer__about p:last-child { max-width: 36ch; }
   .site-footer__links { flex-direction: column; gap: 10px; }
-  .site-footer__small { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--line); }
+  .site-footer__small { grid-column: 1 / -1; padding-top: 22px; }
 }
 
 /* Full inline navigation once there is room for it. */

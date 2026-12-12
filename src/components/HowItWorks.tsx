@@ -1,9 +1,9 @@
 'use client';
 
-// "How the ₹199 inspection works": four looping scenes beside the step list.
-// The active step's progress bar is a CSS animation; when it ends we show the next scene,
+// "How the ₹199 inspection works": one bill that fills in as the steps play.
+// The active step's progress bar is a CSS animation; when it ends we move to the next step,
 // so pausing it (button or off-screen) pauses the whole sequence in step.
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 
 const STEPS: [string, string][] = [
@@ -13,79 +13,62 @@ const STEPS: [string, string][] = [
   ['Decide not to repair?', 'You pay only the ₹199 inspection.'],
 ];
 
-const Bar = ({ w }: { w: string }) => <i className="bar" style={{ '--w': w } as React.CSSProperties} />;
-const Row = ({ label, value, className = '' }: { label: React.ReactNode; value: React.ReactNode; className?: string }) => (
-  <div className={`bill__row ${className}`}>
-    <span>{label}</span>
-    <span>{value}</span>
-  </div>
-);
+// What the bill shows at each step.
+const STATUS = ['Visit & diagnosis', 'Estimate shared', 'Going ahead', 'Not repairing'];
+const TOTAL = ['₹199', 'Your call', 'Repair only', '₹199'];
 
-function SceneVisit() {
+function Bill({ step }: { step: number }) {
   return (
-    <>
-      <svg className="scene__svg" viewBox="0 0 320 240">
-        <path d="M20 204h280" stroke="rgba(16,46,43,.18)" strokeWidth="2" strokeLinecap="round" />
-        <path d="M48 202V118a36 36 0 0 1 72 0v84z" fill="#073b31" />
-        <path className="a-door" d="M54 202V119a30 30 0 0 1 60 0v83z" fill="#fffdf8" stroke="#073b31" strokeWidth="2" />
-        <circle className="a-door" cx="104" cy="164" r="3" fill="#073b31" />
-        <rect x="36" y="202" width="96" height="9" rx="4.5" fill="#f4b400" />
-        <g className="a-bag">
-          <rect x="132" y="176" width="44" height="28" rx="6" fill="#073b31" />
-          <path d="M144 176v-6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6" fill="none" stroke="#073b31" strokeWidth="4" />
-          <rect x="132" y="184" width="44" height="4" fill="#2fc48a" />
-        </g>
-        <g>
-          <rect x="200" y="104" width="88" height="100" rx="10" fill="#fff" stroke="#073b31" strokeWidth="3" />
-          <path d="M200 124h88" stroke="#073b31" strokeWidth="3" />
-          <circle cx="214" cy="114" r="3" fill="#2fc48a" />
-          <path d="M232 114h44" stroke="#073b31" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="244" cy="163" r="27" fill="#e3f8ec" stroke="#073b31" strokeWidth="3" />
-        </g>
-        <g className="a-lens">
-          <circle cx="244" cy="163" r="16" fill="rgba(255,255,255,.5)" stroke="#073b31" strokeWidth="5" />
-          <path d="m256 175 14 14" stroke="#073b31" strokeWidth="7" strokeLinecap="round" />
-        </g>
-        <g className="a-tick">
-          <circle cx="284" cy="104" r="16" fill="#2fc48a" />
-          <path d="m276 104 6 6 10-11" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      </svg>
-      <p className="scene__tag a-pop">₹199 · visit + diagnosis</p>
-    </>
+    <div className={`ledger is-s${step}`}>
+      <div className="ledger__head">
+        <p className="ledger__title">Your repair bill</p>
+        <p key={step} className="ledger__status">
+          {step === 2 && <Icon name="check" className="icon icon--sm" />}
+          {STATUS[step]}
+        </p>
+      </div>
+
+      <div className="ledger__row">
+        <span>
+          Doorstep inspection<small>Visit + diagnosis</small>
+        </span>
+        <span>₹199</span>
+      </div>
+
+      <div className="ledger__slot ledger__slot--est">
+        <div>
+          <div className="ledger__row ledger__row--est">
+            <span>
+              Repair estimate<small>Shared before any work starts</small>
+            </span>
+            <i className="ledger__bar" />
+          </div>
+        </div>
+      </div>
+
+      <div className="ledger__slot ledger__slot--credit">
+        <div>
+          <div className="ledger__row ledger__row--credit">
+            <span>Inspection credit</span>
+            <span>−₹199</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="ledger__total">
+        <span>You pay</span>
+        <span key={step} className="ledger__amount">
+          {TOTAL[step]}
+        </span>
+      </div>
+    </div>
   );
 }
-
-const SCENES = [
-  <SceneVisit key="visit" />,
-  <div key="estimate" className="bill a-rise">
-    <p className="bill__title">Repair estimate</p>
-    <Row className="a-line" label={<Bar w="70%" />} value={<Bar w="40px" />} />
-    <Row className="a-line" label={<Bar w="52%" />} value={<Bar w="34px" />} />
-    <Row className="a-line" label={<Bar w="62%" />} value={<Bar w="44px" />} />
-    <p className="bill__chip a-pop">
-      <Icon name="check" className="icon icon--sm" /> Shared before any work starts
-    </p>
-  </div>,
-  <div key="credit" className="bill a-rise">
-    <p className="bill__title">Your repair bill</p>
-    <Row label="Repair" value={<Bar w="48px" />} />
-    <Row label="Inspection" value="₹199" />
-    <Row className="bill__row--credit a-slide" label="Inspection credit" value="−₹199" />
-    <Row className="bill__row--total a-pulse" label="You pay" value="Repair only" />
-  </div>,
-  <div key="decline" className="bill a-rise">
-    <p className="bill__title">Not going ahead?</p>
-    <Row className="bill__row--declined" label="Repair" value={<Bar w="48px" />} />
-    <Row label="Inspection" value="₹199" />
-    <Row className="bill__row--total a-pulse" label="You pay" value="₹199" />
-  </div>,
-];
 
 export function HowItWorks({ heading = 'How the ₹199 inspection works' }: { heading?: string }) {
   const section = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(0);
-  const [cycle, setCycle] = useState(0); // remounts the active scene so its animations replay
+  const [cycle, setCycle] = useState(0); // restarts the progress bar when a step is picked
   const [userPaused, setUserPaused] = useState(false);
   const [offscreen, setOffscreen] = useState(false);
   const [canAnimate, setCanAnimate] = useState(false);
@@ -98,7 +81,7 @@ export function HowItWorks({ heading = 'How the ₹199 inspection works' }: { he
   }, []);
 
   const show = (i: number) => {
-    setCurrent((i + SCENES.length) % SCENES.length);
+    setCurrent((i + STEPS.length) % STEPS.length);
     setCycle((c) => c + 1);
   };
   const paused = userPaused || offscreen;
@@ -112,11 +95,7 @@ export function HowItWorks({ heading = 'How the ₹199 inspection works' }: { he
         <div className="how__grid">
           <div className="how__stage">
             <div className="how__scenes" aria-hidden="true">
-              {SCENES.map((scene, i) => (
-                <div key={i} className={`scene${i === current ? ' is-active' : ''}`}>
-                  <Fragment key={i === current ? cycle : 'idle'}>{scene}</Fragment>
-                </div>
-              ))}
+              <Bill step={current} />
             </div>
             {canAnimate && (
               <button
