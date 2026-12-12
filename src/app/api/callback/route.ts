@@ -1,5 +1,8 @@
-// Receives callback requests from the overlay and forwards them to CALLBACK_WEBHOOK_URL.
-// The webhook can be Slack, Google Chat, Discord, a Google Apps Script (Sheet), Zapier, Make, etc.
+// Receives callback requests from the overlay and forwards them to the team.
+// Destinations (set one or both):
+//   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID: a message from your Telegram bot.
+//   CALLBACK_WEBHOOK_URL: JSON POST to Slack, Google Chat, Discord, Apps Script, Zapier, Make, etc.
+// The request counts as delivered if at least one destination accepts it.
 import { byId } from '@/lib/appliances';
 
 const MOBILE = /^\+91[6-9]\d{9}$/;
@@ -29,11 +32,9 @@ export async function POST(request: Request) {
   const locality = typeof body.locality === 'string' ? body.locality.trim().slice(0, 100) || null : null;
   const page = typeof body.page === 'string' ? body.page.slice(0, 200) : null;
 
+  const telegramToken = process.env.TELEGRAM_BOT_TOKEN;
+  const telegramChat = process.env.TELEGRAM_CHAT_ID;
   const webhook = process.env.CALLBACK_WEBHOOK_URL;
-  if (!webhook) {
-    console.error('Callback request received but CALLBACK_WEBHOOK_URL is not set.');
-    return json(503, { error: 'not_configured' });
-  }
 
   const text = [
     '📞 New callback request',
@@ -43,19 +44,48 @@ export async function POST(request: Request) {
     `From page: ${page ?? '–'}`,
   ].join('\n');
 
-  try {
-    const res = await fetch(webhook, {
+  const post = async (url: string, payload: object) => {
+    const res = await fetch(url, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      // `text` suits Slack and Google Chat, `content` suits Discord; the fields suit Sheets/Zapier.
-      body: JSON.stringify({ text, content: text, mobile, appliance, locality, page, receivedAt: new Date().toISOString() }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-  } catch (err) {
-    console.error('Callback webhook failed:', err);
-    return json(502, { error: 'delivery_failed' });
+    if (!res.ok) throw new Error(`responded ${res.status}`);
+  };
+
+  const deliveries: Promise<void>[] = [];
+  if (telegramToken && telegramChat) {
+    // Plain text (no parse_mode), so nothing the visitor typed can be read as formatting.
+    deliveries.push(
+      post(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+        chat_id: telegramChat,
+        text,
+        disable_web_page_preview: true,
+      }).catch((err) => {
+        throw new Error(`Telegram ${err instanceof Error ? err.message : err}`);
+      })
+    );
   }
+  if (webhook) {
+    // `text` suits Slack and Google Chat, `content` suits Discord; the fields suit Sheets/Zapier.
+    deliveries.push(
+      post(webhook, { text, content: text, mobile, appliance, locality, page, receivedAt: new Date().toISOString() }).catch(
+        (err) => {
+          throw new Error(`Webhook ${err instanceof Error ? err.message : err}`);
+        }
+      )
+    );
+  }
+
+  if (deliveries.length === 0) {
+    console.error('Callback request received but no destination is set (TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID or CALLBACK_WEBHOOK_URL).');
+    return json(503, { error: 'not_configured' });
+  }
+
+  const results = await Promise.allSettled(deliveries);
+  for (const r of results) if (r.status === 'rejected') console.error('Callback delivery failed:', r.reason);
+  if (!results.some((r) => r.status === 'fulfilled')) return json(502, { error: 'delivery_failed' });
 
   return json(200, { ok: true });
 }

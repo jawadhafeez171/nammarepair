@@ -45,8 +45,8 @@ export default function PrivacyPage() {
           <Item icon="callback" title="Callback requests">
             <p>
               When you request a callback we collect your mobile number and, if you choose to share them, your appliance
-              and locality. Our website passes these details to our team so we can call you back and arrange your repair.
-              We don’t use them for anything else.
+              and locality. Our website sends these details to our team as a Telegram message, so they are also processed
+              by Telegram. We use them only to call you back and arrange your repair.
             </p>
           </Item>
 

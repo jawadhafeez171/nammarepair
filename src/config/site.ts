@@ -8,5 +8,5 @@ export const site = {
   },
   whatsapp: '919742246518', // international format without +
   hours: '', // e.g. 'Mon–Sat, 9am–7pm'. Shown on About & Contact when set.
-  privacyUpdated: '11 December 2026',
+  privacyUpdated: '12 December 2026',
 } as const;
