@@ -21,7 +21,7 @@ type ContactState = {
 const ContactContext = createContext<ContactState | null>(null);
 
 // The timed callback prompt: once per browser session, after this long on the site.
-const PROMPT_DELAY_MS = 3_000;
+const PROMPT_DELAY_MS = 6_000;
 const PROMPT_KEY = 'nr-callback-prompted';
 // Pages that already show the callback form, or where a prompt would get in the way.
 const NO_PROMPT = ['/request-a-visit/', '/service-coverage/', '/privacy-policy/'];
