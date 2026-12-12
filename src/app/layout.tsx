@@ -19,8 +19,8 @@ const instrument = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Doorstep appliance repair in Bengaluru · ₹199 inspection | NammaRepair.com',
-    template: '%s | NammaRepair.com',
+    default: 'Doorstep appliance repair in Bengaluru · ₹199 | NammaRepair',
+    template: '%s | NammaRepair',
   },
   description:
     'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead.',

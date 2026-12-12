@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 // Next.js replaces (doesn't merge) openGraph per page, so every page repeats the shared fields.
 export const OG_BASE = {
   type: 'website',
-  siteName: 'NammaRepair.com',
+  siteName: 'NammaRepair',
   locale: 'en_IN',
   images: [
     {
@@ -21,6 +21,6 @@ export function pageMeta({ path, title, description }: { path: string; title?: s
     ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
-    openGraph: { ...OG_BASE, url: path, description, ...(title ? { title: `${title} | NammaRepair.com` } : {}) },
+    openGraph: { ...OG_BASE, url: path, description, ...(title ? { title: `${title} | NammaRepair` } : {}) },
   };
 }

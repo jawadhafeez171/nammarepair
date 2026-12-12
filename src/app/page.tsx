@@ -13,9 +13,19 @@ export const metadata = pageMeta({
     'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead.',
 });
 
+// Tells Google the site's name, so results show "NammaRepair" above the title instead of the domain.
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'NammaRepair',
+  alternateName: ['NammaRepair.com', 'Namma Repair'],
+  url: 'https://nammarepair.com/',
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       <section className="home-hero">
         <div className="home-hero__media">
           <Photo
