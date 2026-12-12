@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   },
   openGraph: OG_BASE,
   twitter: { card: 'summary_large_image' },
+  // Google Search Console ownership check.
+  verification: { google: '8imnoO8G4PmW-i-myDTnXLms_Bw_6eQ-LE_mP6R9NRI' },
 };
 
 export const viewport: Viewport = {
