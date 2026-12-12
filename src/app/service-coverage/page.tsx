@@ -2,12 +2,14 @@ import { CoverageForm } from '@/components/CoverageForm';
 import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { waUrl } from '@/lib/appliances';
+import { AREAS } from '@/lib/areas';
 import { pageMeta } from '@/lib/meta';
 
 export const metadata = pageMeta({
   path: '/service-coverage/',
   title: 'Check service coverage in Bengaluru',
-  description: 'Share your Bengaluru locality or PIN code and check on WhatsApp whether NammaRepair can visit you.',
+  description:
+    'Doorstep appliance repair across Bengaluru: Koramangala, Whitefield, Jayanagar, Hebbal, Malleshwaram and more. Share your locality or PIN code to check on WhatsApp.',
 });
 
 export default function CoveragePage() {
@@ -31,6 +33,29 @@ export default function CoveragePage() {
                 <a href={waUrl('Hi NammaRepair, do you cover my area?')}>message us on WhatsApp</a>.
               </p>
             </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="areas-h">
+        <div className="wrap">
+          <h2 id="areas-h" className="h2">
+            Areas we serve in Bengaluru
+          </h2>
+          <p className="muted areas__intro">
+            Don’t see your area? Share your locality or PIN code above and we’ll confirm on WhatsApp.
+          </p>
+          <div className="areas">
+            {AREAS.map(({ zone, places }) => (
+              <div key={zone} className="areas__zone">
+                <h3 className="areas__head">{zone}</h3>
+                <ul className="areas__list">
+                  {places.map((place) => (
+                    <li key={place}>{place}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

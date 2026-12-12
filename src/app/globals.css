@@ -230,25 +230,45 @@ p:last-child { margin-bottom: 0; }
 .steps strong { display: block; color: var(--petrol); }
 
 /* ---------- How it works: motion graphic ---------- */
-.how__grid { display: grid; gap: 16px; margin-top: 18px; }
-.how__steps { margin-top: 0; }
+.how__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
 .how__stage { position: relative; }
-.how__scenes {
-  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 100%, var(--mint-soft), var(--paper));
-  border: 1px solid var(--line); border-radius: var(--radius-lg);
-  display: grid; place-items: center; padding: 20px;
+.how__scenes { position: relative; display: grid; }
+/* Photos: stacked, crossfading; the bill floats over the bottom edge. */
+.how__photos {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: var(--radius-lg); background: var(--mint-soft);
 }
-/* Phones: the stage grows with the bill; room at the top for the pause button. */
-@media (max-width: 859px) {
-  .how__scenes { aspect-ratio: auto; min-height: 330px; padding: 64px 14px 22px; align-items: start; }
-}
+.how__photo { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+.how__photo.is-active { opacity: 1; }
+.how__photo svg { display: block; width: 100%; height: 100%; }
+/* Scene life: props bob, badges pop in, sparkles twinkle, the drum turns. Only on the active scene. */
+.how__photo .scene-bob, .how__photo .scene-pop, .how__photo .scene-twinkle, .how__photo .scene-spin { transform-box: fill-box; transform-origin: center; }
+.how__photo.is-active .scene-bob { animation: scene-bob 2.4s ease-in-out infinite; }
+.how__photo.is-active .scene-pop { animation: scene-pop 0.5s cubic-bezier(.2,.9,.3,1.3) 0.35s both; }
+.how__photo.is-active .scene-twinkle { animation: scene-twinkle 1.6s ease-in-out infinite; }
+.how__photo.is-active .scene-spin { animation: scene-spin 2.2s linear infinite; }
+.how.is-paused .how__photo :is(.scene-bob, .scene-twinkle, .scene-spin) { animation-play-state: paused; }
+@keyframes scene-bob { 50% { transform: translateY(-5px); } }
+@keyframes scene-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes scene-twinkle { 50% { opacity: 0.35; transform: scale(0.75); } }
+@keyframes scene-spin { to { transform: rotate(360deg); } }
+/* Room for the fullest bill, so nothing below jumps between steps. */
+.how__bill { position: relative; z-index: 1; display: grid; justify-items: center; align-items: start; min-height: 290px; margin: -56px 12px 0; }
 .how__toggle {
   position: absolute; right: 12px; top: 12px;
   display: grid; place-items: center; width: 44px; height: 44px;
   border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--petrol); cursor: pointer;
 }
 .how__toggle .icon { fill: currentColor; stroke: currentColor; }
+.how__toggle:hover { border-color: var(--line-strong); }
+
+/* One progress bar along the top of the photo drives autoplay. */
+.how__progress {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 1; height: 4px;
+  background: var(--petrol); transform: scaleX(0); transform-origin: left;
+}
+.how.is-ready .how__progress { animation: how-progress 4.6s linear forwards; }
+.how.is-paused .how__progress { animation-play-state: paused; }
 
 /* The bill: rows open and close as the steps change. */
 .ledger {
@@ -262,7 +282,7 @@ p:last-child { margin-bottom: 0; }
 .ledger__status {
   display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
   background: var(--mint-soft); color: var(--petrol); font-size: 0.8rem; font-weight: 650; white-space: nowrap;
-  animation: ledger-pop 0.4s cubic-bezier(.3, 1.5, .5, 1) both;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 .is-s2 .ledger__status { background: var(--mint); }
 .is-s3 .ledger__status { background: #f3ece4; color: var(--muted); }
@@ -270,67 +290,85 @@ p:last-child { margin-bottom: 0; }
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 50px; padding-block: 8px; border-top: 1px dashed var(--line); font-size: 0.98rem; line-height: 1.25;
 }
-.ledger__row > span:last-child { font-weight: 650; }
+.ledger__row > span:last-child { font-weight: 650; text-align: right; }
 .ledger__row small { display: block; color: var(--muted); font-size: 0.8rem; }
-.ledger__bar { width: 52px; height: 10px; border-radius: 6px; background: #dfe7e3; flex: none; }
+.ledger__quote { color: var(--muted); font-weight: 600 !important; }
 
-/* Collapsible slots: closed by default, opened per step. */
+/* Collapsible slots: closed by default, opened per step (height and fade, no sideways slide). */
 .ledger__slot {
   display: grid; grid-template-rows: 0fr; opacity: 0;
-  transition: grid-template-rows 0.5s cubic-bezier(.2, .8, .2, 1), opacity 0.4s;
+  transition: grid-template-rows 0.45s cubic-bezier(.2, .8, .2, 1), opacity 0.35s ease-out;
 }
 .ledger__slot > div { min-height: 0; overflow: hidden; }
 .ledger__slot--credit > div { margin-inline: -10px; padding-inline: 10px; }
 .is-s1 .ledger__slot--est, .is-s2 .ledger__slot--est, .is-s3 .ledger__slot--est,
 .is-s2 .ledger__slot--credit { grid-template-rows: 1fr; opacity: 1; }
 
-.ledger__row--est .ledger__bar { transform-origin: left; transition: transform 0.6s 0.2s ease-out; transform: scaleX(0); }
-.is-s1 .ledger__row--est .ledger__bar, .is-s2 .ledger__row--est .ledger__bar, .is-s3 .ledger__row--est .ledger__bar { transform: none; }
-/* Declined: the estimate line is struck through. */
-.ledger__row--est::after {
-  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--error);
-  transform: scaleX(0); transform-origin: left; transition: transform 0.45s 0.15s ease-out;
+/* Declined: a quiet strike through the estimate title only (not an error). */
+.ledger__strike {
+  background: linear-gradient(var(--muted), var(--muted)) no-repeat 0 58% / 0% 1.5px;
+  transition: background-size 0.4s 0.1s ease-out, color 0.3s ease;
 }
-.is-s3 .ledger__row--est { color: var(--muted); }
-.is-s3 .ledger__row--est::after { transform: none; }
+.is-s3 .ledger__strike { background-size: 100% 1.5px; color: var(--muted); }
 
 .ledger__row--credit {
   margin-inline: -10px; padding-inline: 10px; border-radius: 10px; border-top-color: transparent;
   background: var(--mint); color: var(--petrol);
-  transform: translateX(-28px); transition: transform 0.5s 0.1s cubic-bezier(.2, .8, .2, 1);
 }
-.is-s2 .ledger__row--credit { transform: none; }
 
 .ledger__total {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   margin-top: 10px; padding: 12px 14px; border-radius: 12px;
   background: var(--petrol); color: #fff; font-weight: 650;
 }
-.ledger__amount { display: inline-block; animation: ledger-pop 0.45s 0.2s cubic-bezier(.3, 1.5, .5, 1) both; }
-.is-s1 .ledger__amount { color: var(--mint); font-weight: 600; }
+
+/* Value swaps: old and new share one cell and crossfade, so a figure is never blank. */
+.swap { display: inline-grid; }
+.swap > span { grid-area: 1 / 1; }
+.swap__in { animation: swap-in 0.22s ease-out both; }
+.swap__out { animation: swap-out 0.18s ease-in both; }
+.swap { justify-items: end; }
+.ledger__status .swap { justify-items: start; }
+@keyframes swap-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes swap-out { to { opacity: 0; transform: translateY(-5px); } }
+
+/* Phone controls under the bill. */
+.how__pills { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+.how__pill {
+  flex: 1 1 auto; min-height: 40px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  font: 600 0.86rem var(--font); cursor: pointer; white-space: nowrap;
+}
+.how__pill.is-active { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.how__caption { margin: 10px 2px 0; min-height: 4.65em; font-size: 0.98rem; }
+.how__caption strong { display: block; color: var(--petrol); }
+.how__hint { display: none; margin: 10px 2px 0; font-size: 0.9rem; color: var(--muted); }
 
 /* Steps as controls */
+.how__list .steps { margin-top: 0; }
 .how__steps li { padding: 0; transition: border-color 0.2s, background-color 0.2s; overflow: hidden; }
 .how__step {
   position: relative; display: block; width: 100%; padding: 16px 18px 16px 64px;
   background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer;
 }
+.how__step:focus-visible { outline-offset: -4px; border-radius: var(--radius); }
+.how__steps li:hover { border-color: var(--line-strong); }
 .how__steps li.is-active { border-color: var(--petrol); background: #fff; }
 .how__steps li.is-active::before { background: var(--petrol); color: #fff; }
-.how__progress {
-  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
-  background: var(--petrol); transform: scaleX(0); transform-origin: left;
-}
-.how__steps li.is-active .how__progress { animation: how-progress 4.6s linear forwards; }
-.how.is-paused .how__progress,
-.how.is-paused .ledger * { animation-play-state: paused !important; }
+/* The fork: two outcomes side by side, not numbered as a sequence. */
+.how__fork { margin: 16px 0 10px; font-weight: 700; color: var(--petrol); }
+.how__branches li::before { content: none; }
+.how__branches .how__step { padding-left: 18px; }
+.how__branches li.is-active:first-child { background: var(--mint-soft); }
 
 @keyframes how-progress { to { transform: scaleX(1); } }
-@keyframes ledger-pop { from { opacity: 0; transform: scale(0.7); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .how__progress, .ledger__status, .ledger__amount { animation: none !important; }
-  .how__toggle { display: none; }
+  .how__progress, .how__toggle { display: none; }
+  .how__photo * { animation: none !important; }
+  .how__hint { display: block; }
+  .swap__in, .swap__out { animation: none; }
+  .swap__out { display: none; }
 }
 
 /* ---------- Page hero (visit, coverage) ---------- */
@@ -342,6 +380,22 @@ p:last-child { margin-bottom: 0; }
   background: var(--marigold-soft); color: var(--petrol); border-radius: 999px; font-size: 1.2rem; font-weight: 700;
 }
 .city-pill .icon { color: var(--marigold-text); }
+
+/* ---------- Areas we serve ---------- */
+.areas__intro { max-width: 60ch; }
+.areas { display: grid; gap: 22px; margin-top: 22px; }
+.areas__head {
+  margin: 0 0 10px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--marigold-text);
+}
+.areas__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.areas__list li {
+  padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line);
+  font-size: 0.94rem; color: var(--ink);
+}
+@media (min-width: 860px) {
+  .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 28px; }
+}
 
 /* ---------- About ---------- */
 .about-hero__media img { width: 100%; aspect-ratio: 16 / 10; max-height: 34vh; object-fit: cover; object-position: 45% 30%; }
@@ -584,8 +638,11 @@ p:last-child { margin-bottom: 0; }
   .tile img { aspect-ratio: 4 / 3; }
   .tile__label { padding: 14px 16px; font-size: 1.05rem; }
   .steps { grid-template-columns: repeat(2, 1fr); }
-  .how__grid { grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+  .how__grid { grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
   .how__steps { grid-template-columns: 1fr; }
+  .how__branches { grid-template-columns: 1fr 1fr; }
+  .how__bill { margin-top: -80px; min-height: 296px; }
+  .how__pills, .how__caption { display: none; }
 
   .app-hero, .page-hero, .about-hero {
     display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px;
@@ -647,5 +704,6 @@ p:last-child { margin-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+.dialog:focus { outline: none; }
