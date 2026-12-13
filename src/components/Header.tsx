@@ -34,7 +34,7 @@ export function Header() {
       <div className="topbar">
         <div className="wrap topbar__inner">
           <p className="topbar__note">
-            Independent doorstep repair · ₹199 inspection, credited toward the repair
+            ₹199 inspection · ₹150 off your first repair · 365-day warranty on parts
           </p>
           <ul className="topbar__links">
             <li>

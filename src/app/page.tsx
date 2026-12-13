@@ -4,6 +4,7 @@ import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
 import { Offer } from '@/components/Offer';
+import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
 import { pageMeta } from '@/lib/meta';
 
@@ -43,6 +44,8 @@ export default function Home() {
           <Offer variant="offer--hero" />
         </div>
       </section>
+
+      <Perks />
 
       <section className="section section--tight" aria-labelledby="tiles-h">
         <div className="wrap">

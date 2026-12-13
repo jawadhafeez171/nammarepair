@@ -257,7 +257,7 @@ p:last-child { margin-bottom: 0; }
 @keyframes scene-twinkle { 50% { opacity: 0.35; transform: scale(0.75); } }
 @keyframes scene-spin { to { transform: rotate(360deg); } }
 /* Room for the fullest bill, so nothing below jumps between steps. */
-.how__bill { position: relative; z-index: 1; display: grid; justify-items: center; align-items: start; min-height: 290px; margin: -56px 12px 0; }
+.how__bill { position: relative; z-index: 1; display: grid; justify-items: center; align-items: start; min-height: 350px; margin: -56px 12px 0; }
 .how__toggle {
   position: absolute; right: 12px; top: 12px;
   display: grid; place-items: center; width: 44px; height: 44px;
@@ -318,6 +318,38 @@ p:last-child { margin-bottom: 0; }
 .ledger__row--credit {
   margin-inline: -10px; padding-inline: 10px; border-radius: 10px; border-top-color: transparent;
   background: var(--mint); color: var(--petrol);
+}
+
+.ledger__row--perk { margin-top: 6px; background: var(--clay-soft); color: var(--clay-2); }
+.ledger__row--perk small { color: var(--clay-2); opacity: 0.85; }
+
+/* ---------- Offers ticker ---------- */
+.perks-section { padding-top: 16px; }
+.ticker {
+  overflow: hidden; background: var(--clay-soft); color: var(--clay-2);
+  border-block: 1px solid rgba(154, 57, 32, 0.14);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+.ticker__track { display: flex; width: max-content; animation: ticker 24s linear infinite; }
+.ticker:hover .ticker__track, .ticker:active .ticker__track { animation-play-state: paused; }
+.ticker__group { list-style: none; margin: 0; padding: 0; display: flex; }
+.ticker__item {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 0 11px 22px;
+  font-size: 0.92rem; font-weight: 650; white-space: nowrap;
+}
+.ticker__item::after { content: '•'; margin-left: 22px; opacity: 0.45; }
+.ticker__item .icon { width: 16px; height: 16px; }
+@keyframes ticker { to { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ticker__track { animation: none; }
+  .ticker__group[aria-hidden] { display: none; }
+  .ticker__track { margin-inline: auto; }
+}
+.dialog__perks {
+  margin: -4px 0 14px; padding: 8px 12px; border-radius: 10px;
+  background: var(--clay-soft); color: var(--clay-2); font-size: 0.9rem; font-weight: 650;
 }
 
 .ledger__total {
@@ -654,6 +686,11 @@ p:last-child { margin-bottom: 0; }
   .topbar__links a:hover { text-decoration: underline; }
   .topbar :focus-visible { outline-color: var(--mint); }
 
+  .perks-section { padding-top: 28px; }
+  .ticker__item { padding-block: 13px; padding-left: 32px; font-size: 1rem; }
+  .ticker__item::after { margin-left: 32px; }
+  .ticker__item .icon { width: 18px; height: 18px; }
+  .ticker__track { animation-duration: 30s; }
   .header-cta { display: inline-flex; white-space: nowrap; }
   .brand__tagline { white-space: nowrap; }
   .site-header__inner { min-height: 80px; }
@@ -680,7 +717,7 @@ p:last-child { margin-bottom: 0; }
   .how__grid { grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
   .how__steps { grid-template-columns: 1fr; }
   .how__branches { grid-template-columns: 1fr 1fr; }
-  .how__bill { margin-top: -80px; min-height: 296px; }
+  .how__bill { margin-top: -80px; min-height: 356px; }
   .how__pills, .how__caption { display: none; }
 
   .app-hero, .page-hero, .about-hero {

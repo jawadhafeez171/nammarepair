@@ -25,9 +25,9 @@ const STEPS: Step[] = [
   },
   {
     title: 'If you go ahead',
-    text: 'The ₹199 is credited. We deduct it from your repair bill.',
+    text: 'The ₹199 is credited, and your first repair is ₹150 off.',
     pill: 'Go ahead',
-    summary: 'If you go ahead: inspection ₹199, inspection credit minus ₹199. You pay the repair only.',
+    summary: 'If you go ahead: inspection ₹199, inspection credit minus ₹199, and on your first booking minus ₹150 more. You pay the repair only, less ₹150.',
   },
   {
     title: 'If you don’t',
@@ -40,7 +40,7 @@ const STEPS: Step[] = [
 // What the bill shows at each step.
 const STATUS = ['Visit & diagnosis', 'Estimate shared', 'Going ahead', 'Not repairing'];
 const ESTIMATE = ['', 'As quoted', 'As quoted', 'Declined'];
-const TOTAL = ['₹199', '₹199 so far', 'Repair only', '₹199'];
+const TOTAL = ['₹199', '₹199 so far', 'Repair − ₹150', '₹199'];
 
 /** Crossfades from the previous value to the new one, so the figure is never blank. */
 function Swap({ value }: { value: string }) {
@@ -100,6 +100,12 @@ function Bill({ step }: { step: number }) {
           <div className="ledger__row ledger__row--credit">
             <span>Inspection credit</span>
             <span>−₹199</span>
+          </div>
+          <div className="ledger__row ledger__row--credit ledger__row--perk">
+            <span>
+              First-repair discount<small>On your first booking</small>
+            </span>
+            <span>−₹150</span>
           </div>
         </div>
       </div>

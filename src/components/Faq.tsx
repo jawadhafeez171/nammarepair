@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { Icon } from './Icon';
 
 // Every answer restates something already promised elsewhere on the site.
-// Don't add timings, prices, brands, areas or warranties here until they're confirmed.
+// Don't add timings, prices, brands or areas here until they're confirmed.
+// The offer terms below were confirmed by the owner on 13 December 2026; keep them in step with Perks.tsx.
 type Item = { q: string; a: React.ReactNode; text: string };
 
 const ITEMS: Item[] = [
@@ -25,6 +26,37 @@ const ITEMS: Item[] = [
     q: 'What if I decide not to repair?',
     text: 'You pay only the ₹199 inspection.',
     a: <>You pay only the ₹199 inspection.</>,
+  },
+  {
+    q: 'How does the ₹150 discount work?',
+    text: 'On your first booking with us, we take ₹150 off the repair bill. It applies to the repair, not the ₹199 inspection, and it is in addition to the ₹199 credit.',
+    a: (
+      <>
+        On your first booking with us, we take ₹150 off the repair bill. It applies to the repair, not the ₹199
+        inspection, and it’s in addition to the ₹199 credit.
+      </>
+    ),
+  },
+  {
+    q: 'What is the free general service?',
+    text: 'After your first booking, your next general service is free for any appliance we service: washing machine, refrigerator or AC. Book it within 6 months. Any parts or gas top-up needed are charged.',
+    a: (
+      <>
+        After your first booking, your next general service is free for any appliance we service: washing machine,
+        refrigerator or AC. Book it within 6 months. Any parts or gas top-up needed are charged.
+      </>
+    ),
+  },
+  {
+    q: 'What does the 365-day warranty cover?',
+    text: 'Parts we replace carry a 365-day NammaRepair warranty. If a part we fitted fails within 365 days, we replace it free, including the labour to fit it. Keep your repair bill to claim. This warranty is from NammaRepair, not from the appliance brand.',
+    a: (
+      <>
+        Parts we replace carry a 365-day NammaRepair warranty. If a part we fitted fails within 365 days, we replace it
+        free, including the labour to fit it. Keep your repair bill to claim. This warranty is from NammaRepair, not
+        from the appliance brand.
+      </>
+    ),
   },
   {
     q: 'Which appliances do you repair?',

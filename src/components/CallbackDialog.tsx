@@ -112,6 +112,7 @@ export function CallbackDialog() {
               Request a callback
             </h2>
             <p className="muted">Share your number and we’ll call you back to discuss the repair.</p>
+            <p className="dialog__perks">₹150 off your first repair · 365-day warranty on parts</p>
             <form className="form" noValidate onSubmit={onSubmit}>
               <div className="field">
                 <label htmlFor="cb-mobile">

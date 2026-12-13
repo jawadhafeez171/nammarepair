@@ -7,6 +7,7 @@ import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
 import { Offer } from '@/components/Offer';
+import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
 import { appliances, bySlug, issuesFor, visitHref } from '@/lib/appliances';
 import { pageMeta } from '@/lib/meta';
@@ -43,6 +44,8 @@ export default async function AppliancePage({ params }: Props) {
           <Offer variant="offer--overlap" />
         </div>
       </section>
+
+      <Perks />
 
       <section className="section section--tight" aria-labelledby="issues-h">
         <div className="wrap">
