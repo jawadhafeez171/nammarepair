@@ -46,7 +46,8 @@ export function VisitForm() {
 
     const issueLabel = issuesFor(current).find((i) => i.id === issue)?.label;
     openWhatsApp(
-      `Hi NammaRepair, I’d like to book a doorstep visit.\nAppliance: ${current.name}\nIssue: ${issueLabel}\nLocality / PIN: ${locality}`
+      `Hi NammaRepair, I’d like to book a doorstep visit.\nAppliance: ${current.name}\nIssue: ${issueLabel}\nLocality / PIN: ${locality}`,
+      'visit_form'
     );
   }
 

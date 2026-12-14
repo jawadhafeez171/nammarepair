@@ -3,6 +3,7 @@
 //   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID: a message from your Telegram bot.
 //   CALLBACK_WEBHOOK_URL: JSON POST to Slack, Google Chat, Discord, Apps Script, Zapier, Make, etc.
 // The request counts as delivered if at least one destination accepts it.
+import { site } from '@/config/site';
 import { byId } from '@/lib/appliances';
 
 const MOBILE = /^\+91[6-9]\d{9}$/;
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
   const webhook = process.env.CALLBACK_WEBHOOK_URL;
 
   const text = [
-    '📞 New callback request',
+    `${site.name} · 📞 New callback request`,
     `Mobile: ${mobile}`,
     `Appliance: ${appliance ?? '–'}`,
     `Locality: ${locality ?? '–'}`,

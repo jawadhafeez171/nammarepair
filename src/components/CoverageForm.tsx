@@ -13,7 +13,7 @@ export function CoverageForm() {
     const locality = input.current?.value.trim() ?? '';
     setError(!locality);
     if (!locality) return input.current?.focus();
-    openWhatsApp(`Hi NammaRepair, do you provide service in my area?\nLocality / PIN: ${locality}`);
+    openWhatsApp(`Hi NammaRepair, do you provide service in my area?\nLocality / PIN: ${locality}`, 'coverage_form');
   }
 
   return (

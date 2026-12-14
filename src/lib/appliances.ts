@@ -1,6 +1,7 @@
 // Appliances, their pages and the issues customers can pick.
 import { site } from '@/config/site';
 import type { IconName } from '@/components/Icon';
+import { trackContact } from './track';
 
 export type Issue = { id: string; label: string; icon: IconName };
 export type Appliance = {
@@ -93,7 +94,9 @@ export function waText(applianceId?: string, issueId?: string) {
 }
 
 /** Opens WhatsApp in a new tab (the app on phones), falling back to this tab if blocked. */
-export function openWhatsApp(text: string) {
+/** Opens WhatsApp from a form submit; `from` names the form for click tracking. */
+export function openWhatsApp(text: string, from: string) {
+  trackContact('whatsapp', from);
   const url = waUrl(text);
   const win = window.open(url, '_blank');
   if (win) win.opener = null;

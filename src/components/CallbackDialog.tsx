@@ -13,7 +13,7 @@ const UNAVAILABLE = 'Callback requests aren’t available right now. Please call
 const FAILED = 'We couldn’t send your request. Please try again, or call us or message us on WhatsApp.';
 
 export function CallbackDialog() {
-  const { callbackOpen, callbackAuto, closeCallback, callbackOpener, appliance } = useContact();
+  const { callbackOpen, closeCallback, callbackOpener, appliance } = useContact();
   const dialog = useRef<HTMLDialogElement>(null);
   const mobileRef = useRef<HTMLInputElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
@@ -33,13 +33,11 @@ export function CallbackDialog() {
       setMobileError(false);
       setApplianceValue(appliance ?? '');
       el.showModal();
-      // A timed prompt shouldn't pop the phone keyboard: focus the dialog, not the field.
-      if (callbackAuto) el.focus();
-      else mobileRef.current?.focus();
+      mobileRef.current?.focus();
     } else if (!callbackOpen && el.open) {
       el.close();
     }
-  }, [callbackOpen, callbackAuto, appliance]);
+  }, [callbackOpen, appliance]);
 
   useEffect(() => {
     if (status === 'done') doneRef.current?.focus();
