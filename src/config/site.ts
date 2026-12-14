@@ -11,5 +11,5 @@ export const site = {
   privacyUpdated: '14 December 2026',
   // Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty = Analytics not loaded.
   // Don't also add a Google Analytics tag in GTM, or every visit is counted twice.
-  gaId: '',
+  gaId: 'G-7X1J16HMRB',
 } as const;
