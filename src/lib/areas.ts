@@ -26,6 +26,7 @@ export const AREAS: { zone: string; places: string[] }[] = [
       'Vidyaranyapura',
       'Jakkur',
       'Thanisandra',
+      'Hegde Nagar',
       'Hennur',
       'Kalyan Nagar',
       'HBR Layout',

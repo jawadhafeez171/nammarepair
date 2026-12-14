@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { CoverageForm } from '@/components/CoverageForm';
 import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { waUrl } from '@/lib/appliances';
 import { AREAS } from '@/lib/areas';
+import { localityByName } from '@/lib/localities';
 import { pageMeta } from '@/lib/meta';
 
 export const metadata = pageMeta({
@@ -50,9 +52,14 @@ export default function CoveragePage() {
               <div key={zone} className="areas__zone">
                 <h3 className="areas__head">{zone}</h3>
                 <ul className="areas__list">
-                  {places.map((place) => (
-                    <li key={place}>{place}</li>
-                  ))}
+                  {places.map((place) => {
+                    const page = localityByName[place];
+                    return (
+                      <li key={place} className={page ? 'has-page' : undefined}>
+                        {page ? <Link href={`/${page.slug}/`}>{place}</Link> : place}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

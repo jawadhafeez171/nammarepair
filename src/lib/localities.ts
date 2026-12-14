@@ -1,0 +1,126 @@
+// Locality landing pages: /appliance-repair-thanisandra/ etc.
+// Each page has its own copy, photo, local notes, nearby areas and FAQs, so they aren't near-duplicates.
+// Keep claims general and true: no office addresses, response times or reviews unless the owner confirms them.
+import type { IconName } from '@/components/Icon';
+
+export type LocalNote = { icon: IconName; appliance: string; title: string; text: string };
+export type LocalFaq = { q: string; text: string };
+
+export type Locality = {
+  id: string;
+  slug: string;
+  name: string;
+  metaTitle: string;
+  metaDescription: string;
+  lede: string;
+  photo: string;
+  photoAlt: string;
+  introHeading: string;
+  intro: string[];
+  notesHeading: string;
+  notes: LocalNote[];
+  nearby: string[];
+  faqs: LocalFaq[];
+};
+
+export const localities: Locality[] = [
+  {
+    id: 'thanisandra',
+    slug: 'appliance-repair-thanisandra',
+    name: 'Thanisandra',
+    metaTitle: 'Appliance repair in Thanisandra, Bengaluru · ₹199 inspection',
+    metaDescription:
+      'Doorstep washing machine, refrigerator and AC repair in Thanisandra, Bengaluru. ₹199 inspection credited to the repair, ₹150 off your first repair and a 365-day warranty on parts.',
+    lede: 'Doorstep repair for washing machines, refrigerators and ACs, from the apartments along Thanisandra Main Road to the lanes towards Nagawara.',
+    photo: 'technician-inspection',
+    photoAlt: 'Illustration: technician inspecting a washing machine in a Bengaluru flat',
+    introHeading: 'Repairs at your door in Thanisandra',
+    intro: [
+      'Most homes in Thanisandra are flats in apartment complexes, so a repair visit starts at the gate. When you book, share your apartment name, block and flat number. If your complex uses visitor approval, let the security desk or app know we’re coming.',
+      'We diagnose the problem in your kitchen or utility area, share the repair estimate, and start only when you say yes. The ₹199 inspection is credited to the repair if you go ahead.',
+    ],
+    notesHeading: 'What we often see in Thanisandra homes',
+    notes: [
+      {
+        icon: 'spin',
+        appliance: 'Washing machine',
+        title: 'Scale and slow draining',
+        text: 'Hard borewell or tanker water leaves scale on the drum and heater and clogs filters. We clean the filter and check the drain pump and inlet valve.',
+      },
+      {
+        icon: 'snow',
+        appliance: 'AC',
+        title: 'Weak cooling in the warm months',
+        text: 'ACs that run for long hours collect dust on filters and coils, and cooling drops. A general service cleans them and checks the gas level.',
+      },
+      {
+        icon: 'thermo',
+        appliance: 'Refrigerator',
+        title: 'Trouble after power cuts',
+        text: 'Voltage dips and frequent power cuts can trip the compressor or damage the relay. We check the relay, the thermostat and the stabiliser connection.',
+      },
+    ],
+    nearby: ['Hegde Nagar', 'Nagawara', 'Hennur', 'Kothanur', 'Rachenahalli', 'Jakkur', 'Hebbal'],
+    faqs: [
+      {
+        q: 'Do you visit apartments in Thanisandra?',
+        text: 'Yes. Share your apartment name, block and flat number when you book. If your complex needs visitor approval, let your security desk or app know we’re coming.',
+      },
+      {
+        q: 'Is the free general service available in Thanisandra?',
+        text: 'Yes. After your first booking, your next general service is free for any appliance if you book it within 6 months. Any parts or gas top-up needed are charged.',
+      },
+    ],
+  },
+  {
+    id: 'hegde-nagar',
+    slug: 'appliance-repair-hegde-nagar',
+    name: 'Hegde Nagar',
+    metaTitle: 'Appliance repair in Hegde Nagar, Bengaluru · ₹199 inspection',
+    metaDescription:
+      'Washing machine, refrigerator and AC repair at your door in Hegde Nagar, Bengaluru, for flats and independent houses. ₹199 inspection, ₹150 off your first repair, 365-day warranty on parts.',
+    lede: 'Washing machine, refrigerator and AC repair for Hegde Nagar’s flats and independent houses, and nearby in Kothanur and Sampigehalli.',
+    photo: 'about-technician',
+    photoAlt: 'Illustration: NammaRepair technician ready for a doorstep visit',
+    introHeading: 'Flats or independent houses, we come to you',
+    intro: [
+      'Hegde Nagar has newer apartment complexes alongside independent houses. For a flat, share the apartment name, block and flat number. For a house, share the street and a landmark, and tell us if the AC’s outdoor unit is on the terrace or a high wall so we can plan the visit.',
+      'Every visit starts with the ₹199 inspection: we find the fault, share the estimate, and you decide. If you go ahead, the ₹199 is credited and your first repair is ₹150 off.',
+    ],
+    notesHeading: 'Common repairs in Hegde Nagar',
+    notes: [
+      {
+        icon: 'thermo',
+        appliance: 'Refrigerator',
+        title: 'Cooling problems after a move',
+        text: 'Moving into a new flat? A fridge that was tilted or shaken in transit can cool poorly or get noisy. We check the gas, the compressor and the door seals.',
+      },
+      {
+        icon: 'drop',
+        appliance: 'Washing machine',
+        title: '“No water” errors',
+        text: 'Low or uneven pressure from overhead tanks can stop the machine filling. We check the inlet valve, the filter mesh and the water supply hose.',
+      },
+      {
+        icon: 'snow',
+        appliance: 'AC',
+        title: 'Dusty outdoor units',
+        text: 'Where there’s building work nearby, dust settles on the outdoor unit and blocks airflow. A general service cleans the condenser so the AC cools properly again.',
+      },
+    ],
+    nearby: ['Thanisandra', 'Kothanur', 'Sampigehalli', 'Jakkur', 'Kogilu', 'Yelahanka'],
+    faqs: [
+      {
+        q: 'Do you visit independent houses as well as flats in Hegde Nagar?',
+        text: 'Yes. For a flat, share the apartment name, block and flat number. For an independent house, share the street and a landmark, and tell us if the AC outdoor unit is hard to reach.',
+      },
+      {
+        q: 'Does the 365-day warranty apply in Hegde Nagar?',
+        text: 'Yes. Parts we replace carry a 365-day NammaRepair warranty wherever we visit. Keep your repair bill to claim it.',
+      },
+    ],
+  },
+];
+
+export const localityBySlug = Object.fromEntries(localities.map((l) => [l.slug, l]));
+export const localityByName = Object.fromEntries(localities.map((l) => [l.name, l]));

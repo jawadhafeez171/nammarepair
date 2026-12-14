@@ -101,17 +101,18 @@ const ITEMS: Item[] = [
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: ITEMS.map(({ q, text }) => ({
-    '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text },
-  })),
-};
-
-export function Faq() {
+/** `extra`: page-specific questions (e.g. locality pages), shown first. */
+export function Faq({ extra = [] }: { extra?: { q: string; text: string }[] }) {
+  const items: Item[] = [...extra.map(({ q, text }) => ({ q, text, a: <>{text}</> })), ...ITEMS];
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(({ q, text }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text },
+    })),
+  };
   return (
     <section className="section" aria-labelledby="faq-h">
       <div className="wrap faq">
@@ -122,7 +123,7 @@ export function Faq() {
           <p className="muted">About the ₹199 inspection, the estimate and booking a visit.</p>
         </div>
         <div className="faq__list">
-          {ITEMS.map(({ q, a }) => (
+          {items.map(({ q, a }) => (
             <details key={q} className="faq__item">
               <summary>
                 {q}

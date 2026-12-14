@@ -20,8 +20,10 @@ export function VisitForm() {
     locality: useRef<HTMLInputElement>(null),
   };
 
-  // Prefill from links like /request-a-visit/?appliance=ac&issue=noise
+  // Prefill from links like /request-a-visit/?appliance=ac&issue=noise or ?locality=Thanisandra
   useEffect(() => {
+    const loc = params.get('locality');
+    if (loc && refs.locality.current && !refs.locality.current.value) refs.locality.current.value = loc.slice(0, 100);
     const a = byId[params.get('appliance') ?? ''];
     if (!a) return;
     const i = issuesFor(a).find((x) => x.id === params.get('issue'));

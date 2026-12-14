@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { localities } from '@/lib/localities';
 import { site } from '@/config/site';
 import { appliances } from '@/lib/appliances';
 import { CallbackLink, WhatsAppLink } from './ContactLinks';
@@ -31,6 +32,11 @@ export function Footer() {
             {appliances.map((a) => (
               <li key={a.id}>
                 <Link href={`/${a.slug}/`}>{a.title}</Link>
+              </li>
+            ))}
+            {localities.map((l) => (
+              <li key={l.id}>
+                <Link href={`/${l.slug}/`}>Repairs in {l.name}</Link>
               </li>
             ))}
           </ul>
