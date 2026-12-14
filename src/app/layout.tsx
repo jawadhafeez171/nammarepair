@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans } from 'next/font/google';
+import Script from 'next/script';
 import { CallbackDialog } from '@/components/CallbackDialog';
 import { ContactBar } from '@/components/ContactBar';
 import { ContactProvider } from '@/components/ContactProvider';
@@ -42,10 +43,22 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
+// Google Tag Manager container. Tags (analytics etc.) are configured in GTM, not in this code.
+// If you add or change tags there, keep the privacy policy's analytics section accurate.
+const GTM_ID = 'GTM-NQ6K9QLF';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={instrument.variable}>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <ContactProvider>
           <a className="skip-link" href="#main">
             Skip to content
@@ -56,6 +69,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ContactBar />
           <CallbackDialog />
         </ContactProvider>
+        {/* The snippet as supplied, plus the standard gtm.start event so GTM's page-view triggers fire. */}
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+        </Script>
+        <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
       </body>
     </html>
   );

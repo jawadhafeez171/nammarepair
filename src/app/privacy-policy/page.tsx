@@ -68,10 +68,12 @@ export default function PrivacyPage() {
 
           <Item icon="shield" title="Analytics, advertising and cookies">
             <p>
-              This website does not use analytics, advertising tags, tracking pixels or cookies. Fonts and images are
-              served from our own site. Our hosting provider processes standard technical information, such as your IP
-              address and browser type, to deliver the site and keep it secure. If we add analytics or advertising tools,
-              we will update this policy first.
+              We use Google Tag Manager to run measurement tools, such as Google Analytics, that show us how visitors
+              use the site so we can improve it. These tools may set cookies and send Google information such as the
+              pages you visit, your device and browser type, and your approximate location. You can block or delete
+              cookies in your browser settings. Fonts and images are served from our own site. Our hosting provider
+              processes standard technical information, such as your IP address and browser type, to deliver the site
+              and keep it secure.
             </p>
           </Item>
 
