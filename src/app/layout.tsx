@@ -45,9 +45,9 @@ export const viewport: Viewport = {
 };
 
 // Google Tag Manager containers. Tags (analytics etc.) are configured in GTM, not in this code.
-// With two containers, don't set up the same tag in both, or it fires twice.
+// To add a container, add its ID here; don't set up the same tag in two containers, or it fires twice.
 // If you add or change tags there, keep the privacy policy's analytics section accurate.
-const GTM_IDS = ['GTM-NQ6K9QLF', 'GTM-K5NP789N'];
+const GTM_IDS = ['GTM-K5NP789N', 'GTM-NCXHS5CW'];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -75,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ContactTracker />
         </ContactProvider>
         {/* The snippet as supplied, plus the standard gtm.start event so GTM's page-view triggers fire.
-            Pushed once: both containers read the same dataLayer, so a second push would fire page views twice. */}
+            Pushed once, even with several containers: they share the dataLayer, so a second push would fire page views twice. */}
         <Script id="gtm-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
