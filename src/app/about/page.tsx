@@ -83,6 +83,15 @@ export default function AboutPage() {
                 </WhatsAppLink>
               </li>
               <li>
+                <a href={`mailto:${site.email}`}>
+                  <Icon name="mail" />
+                  <span>
+                    <strong>Email</strong>
+                    {site.email}
+                  </span>
+                </a>
+              </li>
+              <li>
                 <CallbackLink>
                   <Icon name="callback" />
                   <span>

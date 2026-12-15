@@ -87,8 +87,9 @@ export default function PrivacyPage() {
           <Item icon="dots" title="Privacy questions">
             <p>
               To ask about your information or to have it deleted, call{' '}
-              <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a> or message us on{' '}
-              <a href={waUrl('Hi NammaRepair, I have a privacy question.')}>WhatsApp</a>.
+              <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>, message us on{' '}
+              <a href={waUrl('Hi NammaRepair, I have a privacy question.')}>WhatsApp</a> or email{' '}
+              <a href={`mailto:${site.email}`}>{site.email}</a>.
             </p>
           </Item>
         </div>

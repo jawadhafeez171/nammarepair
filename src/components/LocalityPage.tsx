@@ -26,7 +26,7 @@ export function LocalityPage({ l }: { l: Locality }) {
     description: l.metaDescription,
     url: `${site.url}/${l.slug}/`,
     areaServed: { '@type': 'Place', name: `${l.name}, Bengaluru, Karnataka, India` },
-    provider: { '@type': 'Organization', name: 'NammaRepair', url: `${site.url}/`, telephone: site.phone.tel },
+    provider: { '@type': 'Organization', name: 'NammaRepair', url: `${site.url}/`, telephone: site.phone.tel, email: site.email },
   };
 
   return (

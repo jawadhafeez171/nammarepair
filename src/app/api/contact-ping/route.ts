@@ -1,11 +1,11 @@
-// Instant Telegram alert when someone taps Call or WhatsApp on the site.
+// Instant Telegram alert when someone taps Call, WhatsApp or the email address on the site.
 // Uses the same bot as callback requests (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID).
 // Set CONTACT_ALERTS=off in Vercel to stop these alerts without a code change.
 // Sends no personal details: only which button, where it was and on which page.
 
 import { site } from '@/config/site';
 
-const METHODS: Record<string, string> = { call: '📞 Call tapped', whatsapp: '💬 WhatsApp tapped' };
+const METHODS: Record<string, string> = { call: '📞 Call tapped', whatsapp: '💬 WhatsApp tapped', email: '✉️ Email tapped' };
 const LOCATIONS: Record<string, string> = {
   header: 'header',
   top_strip: 'top strip',

@@ -63,6 +63,9 @@ export function Footer() {
               <WhatsAppLink>WhatsApp</WhatsAppLink>
             </li>
             <li>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+            <li>
               <CallbackLink>Request a callback</CallbackLink>
             </li>
           </ul>

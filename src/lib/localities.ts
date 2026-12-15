@@ -120,6 +120,54 @@ export const localities: Locality[] = [
       },
     ],
   },
+  {
+    id: 'hennur',
+    slug: 'appliance-repair-hennur',
+    name: 'Hennur',
+    metaTitle: 'Appliance repair in Hennur, Bengaluru · ₹199 inspection',
+    metaDescription:
+      'AC, washing machine and refrigerator repair at your door in Hennur, Bengaluru. Estimate before any work, ₹150 off your first repair and a 365-day warranty on parts.',
+    lede: 'AC, washing machine and refrigerator repair at your door, along Hennur Main Road and across to Kalyan Nagar and HRBR Layout.',
+    photo: 'ac-alternate',
+    photoAlt: 'Split AC on a living room wall in a Bengaluru home',
+    introHeading: 'Renting or owning in Hennur, you see the cost first',
+    intro: [
+      'Many Hennur homes are rented flats. Because we share the repair estimate before any work starts, you can forward it to your landlord and decide together. Nothing is repaired until you say yes.',
+      'When you book, share your building name and flat number, or for an independent house the street and a nearby landmark. The ₹199 inspection is credited to the repair if you go ahead.',
+    ],
+    notesHeading: 'Repairs we often do in Hennur',
+    notes: [
+      {
+        icon: 'drop',
+        appliance: 'AC',
+        title: 'Water dripping from the indoor unit',
+        text: 'Usually a blocked drain pipe or a clogged filter, sometimes low gas freezing the coil. We clear the drain, clean the filter and check the gas.',
+      },
+      {
+        icon: 'sound',
+        appliance: 'Washing machine',
+        title: 'Shaking and noise during spin',
+        text: 'Common after a move: transit bolts left in, an uneven floor or worn drum bearings. We level the machine and check the drum, bearings and shock absorbers.',
+      },
+      {
+        icon: 'snow',
+        appliance: 'Refrigerator',
+        title: 'Ice building up in the freezer',
+        text: 'Frost that keeps coming back usually means a faulty defrost heater, timer or sensor. We test the defrost system and replace the part that has failed.',
+      },
+    ],
+    nearby: ['Kalyan Nagar', 'HRBR Layout', 'Kothanur', 'Thanisandra', 'Horamavu', 'Banaswadi', 'Nagawara'],
+    faqs: [
+      {
+        q: 'I rent my flat in Hennur. Can my landlord see the estimate first?',
+        text: 'Yes. We share the repair estimate before any work starts, so you can forward it to your landlord and decide together. Nothing is repaired until you say yes.',
+      },
+      {
+        q: 'Can you fix an AC that drips water indoors?',
+        text: 'Usually, yes. Water dripping from the indoor unit is most often a blocked drain pipe or a dirty filter. We find the cause during the ₹199 inspection and share the estimate before any work.',
+      },
+    ],
+  },
 ];
 
 export const localityBySlug = Object.fromEntries(localities.map((l) => [l.slug, l]));

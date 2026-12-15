@@ -6,7 +6,7 @@
 
 import { site } from '@/config/site';
 
-export type ContactMethod = 'call' | 'whatsapp';
+export type ContactMethod = 'call' | 'whatsapp' | 'email';
 
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[]; gtag?: (...args: unknown[]) => void };
 
