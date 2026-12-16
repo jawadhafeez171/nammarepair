@@ -5,6 +5,7 @@ import { VisitForm } from '@/components/VisitForm';
 import { site } from '@/config/site';
 import { waText, waUrl } from '@/lib/appliances';
 import { pageMeta } from '@/lib/meta';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const metadata = pageMeta({
   path: '/request-a-visit/',
@@ -16,6 +17,7 @@ export const metadata = pageMeta({
 export default function RequestVisitPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: 'Request a visit', href: '/request-a-visit/' }]} />
       <section className="page-hero">
         <div className="page-hero__media">
           <Photo

@@ -6,6 +6,7 @@ import { waUrl } from '@/lib/appliances';
 import { AREAS } from '@/lib/areas';
 import { localityByName } from '@/lib/localities';
 import { pageMeta } from '@/lib/meta';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const metadata = pageMeta({
   path: '/service-coverage/',
@@ -17,6 +18,7 @@ export const metadata = pageMeta({
 export default function CoveragePage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: 'Service coverage', href: '/service-coverage/' }]} />
       <section className="page-hero">
         <div className="page-hero__media">
           <Photo name="bengaluru-coverage" alt="Illustration: Bengaluru streetscape" sizes="(min-width: 860px) 50vw, 100vw" eager />

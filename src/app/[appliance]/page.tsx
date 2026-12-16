@@ -11,6 +11,7 @@ import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
 import { appliances, bySlug, issuesFor, visitHref } from '@/lib/appliances';
 import { pageMeta } from '@/lib/meta';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const dynamicParams = false;
 
@@ -32,6 +33,7 @@ export default async function AppliancePage({ params }: Props) {
 
   return (
     <>
+      <Breadcrumbs items={[{ name: a.title, href: `/${a.slug}/` }]} />
       <section className="app-hero">
         <div className="app-hero__media">
           <Photo name={a.image} alt={a.imageAlt} sizes="(min-width: 860px) 55vw, 100vw" eager />

@@ -28,9 +28,9 @@ export const localities: Locality[] = [
     id: 'thanisandra',
     slug: 'appliance-repair-thanisandra',
     name: 'Thanisandra',
-    metaTitle: 'Appliance repair in Thanisandra, Bengaluru · ₹199 inspection',
+    metaTitle: 'AC, fridge & washing machine repair in Thanisandra',
     metaDescription:
-      'Doorstep washing machine, refrigerator and AC repair in Thanisandra, Bengaluru. ₹199 inspection credited to the repair, ₹150 off your first repair and a 365-day warranty on parts.',
+      'Doorstep AC, fridge and washing machine repair in Thanisandra, Bengaluru. ₹199 inspection, ₹150 off your first repair, 365-day warranty on parts.',
     lede: 'Doorstep repair for washing machines, refrigerators and ACs, from the apartments along Thanisandra Main Road to the lanes towards Nagawara.',
     photo: 'technician-inspection',
     photoAlt: 'Illustration: technician inspecting a washing machine in a Bengaluru flat',
@@ -76,9 +76,9 @@ export const localities: Locality[] = [
     id: 'hegde-nagar',
     slug: 'appliance-repair-hegde-nagar',
     name: 'Hegde Nagar',
-    metaTitle: 'Appliance repair in Hegde Nagar, Bengaluru · ₹199 inspection',
+    metaTitle: 'AC, fridge & washing machine repair in Hegde Nagar',
     metaDescription:
-      'Washing machine, refrigerator and AC repair at your door in Hegde Nagar, Bengaluru, for flats and independent houses. ₹199 inspection, ₹150 off your first repair, 365-day warranty on parts.',
+      'AC, fridge and washing machine repair for flats and houses in Hegde Nagar, Bengaluru. ₹199 inspection, ₹150 off your first repair, 365-day warranty.',
     lede: 'Washing machine, refrigerator and AC repair for Hegde Nagar’s flats and independent houses, and nearby in Kothanur and Sampigehalli.',
     photo: 'about-technician',
     photoAlt: 'Illustration: NammaRepair technician ready for a doorstep visit',
@@ -124,9 +124,9 @@ export const localities: Locality[] = [
     id: 'hennur',
     slug: 'appliance-repair-hennur',
     name: 'Hennur',
-    metaTitle: 'Appliance repair in Hennur, Bengaluru · ₹199 inspection',
+    metaTitle: 'AC, fridge & washing machine repair in Hennur',
     metaDescription:
-      'AC, washing machine and refrigerator repair at your door in Hennur, Bengaluru. Estimate before any work, ₹150 off your first repair and a 365-day warranty on parts.',
+      'AC, fridge and washing machine repair at your door in Hennur, Bengaluru. Estimate before any work, ₹150 off your first repair, 365-day warranty on parts.',
     lede: 'AC, washing machine and refrigerator repair at your door, along Hennur Main Road and across to Kalyan Nagar and HRBR Layout.',
     photo: 'ac-alternate',
     photoAlt: 'Split AC on a living room wall in a Bengaluru home',
@@ -165,6 +165,54 @@ export const localities: Locality[] = [
       {
         q: 'Can you fix an AC that drips water indoors?',
         text: 'Usually, yes. Water dripping from the indoor unit is most often a blocked drain pipe or a dirty filter. We find the cause during the ₹199 inspection and share the estimate before any work.',
+      },
+    ],
+  },
+  {
+    id: 'kalyan-nagar',
+    slug: 'appliance-repair-kalyan-nagar',
+    name: 'Kalyan Nagar',
+    metaTitle: 'AC, fridge & washing machine repair in Kalyan Nagar',
+    metaDescription:
+      'Fridge, washing machine and AC repair at your door in Kalyan Nagar, Bengaluru. ₹199 inspection, ₹150 off your first repair, 365-day warranty on parts.',
+    lede: 'Refrigerator, washing machine and AC repair at your door in Kalyan Nagar, from HRBR Layout to the streets towards Kammanahalli and Banaswadi.',
+    photo: 'refrigerator',
+    photoAlt: 'Double-door refrigerator in a Bengaluru kitchen',
+    introHeading: 'Independent houses and builder floors, we come to you',
+    intro: [
+      'Many Kalyan Nagar homes are independent houses or builder floors, with a separate home on each floor. When you book, tell us which floor you’re on and whether there’s a lift, and share a landmark near your street so we find you quickly.',
+      'Most repairs are done where the appliance stands, so it doesn’t need to be carried downstairs. We diagnose the fault, share the estimate, and start only when you say yes.',
+    ],
+    notesHeading: 'What Kalyan Nagar homes call us for',
+    notes: [
+      {
+        icon: 'thermo',
+        appliance: 'Refrigerator',
+        title: 'Light on, but not cooling',
+        text: 'Usually a failed relay or thermostat, a blocked air vent or a gas leak. We test each one before we quote, so you pay for the actual fault.',
+      },
+      {
+        icon: 'drain',
+        appliance: 'Washing machine',
+        title: 'Water left in the drum',
+        text: 'Coins, hair clips and lint often block the drain pump or its filter. We clear the blockage and check the pump and drain hose.',
+      },
+      {
+        icon: 'snow',
+        appliance: 'AC',
+        title: 'Won’t start or trips the power',
+        text: 'Often a failed capacitor, a loose connection or a stabiliser that’s too small for the AC. We test the start-up circuit and tell you what needs replacing.',
+      },
+    ],
+    nearby: ['Hennur', 'HRBR Layout', 'HBR Layout', 'Kammanahalli', 'Banaswadi', 'Horamavu', 'Babusapalya'],
+    faqs: [
+      {
+        q: 'I live on an upper floor without a lift in Kalyan Nagar. Can you still repair my appliance?',
+        text: 'Yes. Most repairs are done where the appliance stands, so it doesn’t need to be carried downstairs. Tell us the floor when you book so we can plan the visit.',
+      },
+      {
+        q: 'My fridge light is on but it isn’t cooling. What will the visit cost?',
+        text: 'The visit and diagnosis cost ₹199. We find the cause and share the repair estimate before any work starts. If you go ahead, the ₹199 is credited and your first repair is ₹150 off.',
       },
     ],
   },

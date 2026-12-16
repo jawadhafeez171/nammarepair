@@ -323,6 +323,14 @@ p:last-child { margin-bottom: 0; }
 .ledger__row--perk { margin-top: 6px; background: var(--clay-soft); color: var(--clay-2); }
 .ledger__row--perk small { color: var(--clay-2); opacity: 0.85; }
 
+/* ---------- Breadcrumbs ---------- */
+.crumbs ol { list-style: none; margin: 0; padding: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 0.85rem; color: var(--muted); }
+.crumbs li + li::before { content: '›'; margin-right: 6px; opacity: 0.6; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--petrol); text-decoration: underline; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+.crumbs + .page-hero, .crumbs + .app-hero, .crumbs + .about-hero { margin-top: 8px; }
+
 /* ---------- Locality pages ---------- */
 .local-intro > * { max-width: 46rem; }
 .local-intro p { margin: 0 0 12px; }

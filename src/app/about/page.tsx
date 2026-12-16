@@ -4,6 +4,7 @@ import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { site } from '@/config/site';
 import { pageMeta } from '@/lib/meta';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const metadata = pageMeta({
   path: '/about/',
@@ -15,6 +16,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: 'About & contact', href: '/about/' }]} />
       <section className="about-hero">
         <div className="about-hero__media">
           <Photo

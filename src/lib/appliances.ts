@@ -29,9 +29,9 @@ export const appliances: Appliance[] = [
     image: 'washing-machine',
     imageAlt: 'Front-load washing machine in a bright laundry corner',
     title: 'Washing machine repair',
-    metaTitle: 'Washing machine repair at your doorstep in Bengaluru · ₹199 inspection',
+    metaTitle: 'Washing machine repair in Bengaluru · ₹199 visit',
     metaDescription:
-      'Doorstep washing machine repair in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead. Not draining, not spinning or leaking? Call or WhatsApp.',
+      'Washing machine not draining, spinning or leaking? Doorstep repair in Bengaluru. ₹199 inspection, credited if you go ahead, plus ₹150 off your first repair.',
     lede: 'Doorstep diagnosis and repair for front-load and top-load washing machines in Bengaluru homes.',
     issues: [
       { id: 'not-draining', label: 'Not draining', icon: 'drain' },
@@ -47,9 +47,9 @@ export const appliances: Appliance[] = [
     image: 'refrigerator',
     imageAlt: 'Stainless steel double-door refrigerator in a kitchen',
     title: 'Refrigerator repair',
-    metaTitle: 'Refrigerator repair at your doorstep in Bengaluru · ₹199 inspection',
+    metaTitle: 'Refrigerator & fridge repair in Bengaluru · ₹199',
     metaDescription:
-      'Doorstep refrigerator repair in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead. Not cooling, excess ice or leaking? Call or WhatsApp.',
+      'Fridge not cooling, icing up or leaking? Doorstep refrigerator repair in Bengaluru. ₹199 inspection, credited if you go ahead, ₹150 off your first repair.',
     lede: 'Doorstep diagnosis and repair for single-door, double-door and side-by-side refrigerators in Bengaluru homes.',
     issues: [
       { id: 'not-cooling', label: 'Not cooling', icon: 'thermo' },
@@ -65,9 +65,9 @@ export const appliances: Appliance[] = [
     image: 'ac-hero',
     imageAlt: 'Wall-mounted split AC in a living room',
     title: 'AC repair',
-    metaTitle: 'AC repair at your doorstep in Bengaluru · ₹199 inspection',
+    metaTitle: 'AC repair & service in Bengaluru · ₹199 visit',
     metaDescription:
-      'Doorstep split and window AC repair in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead. Not cooling, leaking or noisy? Call or WhatsApp.',
+      'AC not cooling, leaking or noisy? Doorstep split and window AC repair and service in Bengaluru. ₹199 inspection, credited if you go ahead.',
     lede: 'Doorstep diagnosis and repair for split and window ACs in Bengaluru homes.',
     issues: [
       { id: 'not-cooling', label: 'Not cooling', icon: 'snow' },

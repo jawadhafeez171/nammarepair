@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { site } from '@/config/site';
 import { localityByName, type Locality } from '@/lib/localities';
 import { pageMeta } from '@/lib/meta';
+import { BUSINESS_ID } from '@/lib/schema';
 import { ApplianceTiles } from './ApplianceTiles';
 import { Faq } from './Faq';
 import { HowItWorks } from './HowItWorks';
@@ -10,6 +11,7 @@ import { Icon } from './Icon';
 import { Offer } from './Offer';
 import { Perks } from './Perks';
 import { Photo } from './Photo';
+import { Breadcrumbs } from './Breadcrumbs';
 
 export function localityMeta(l: Locality): Metadata {
   return pageMeta({ path: `/${l.slug}/`, title: l.metaTitle, description: l.metaDescription });
@@ -26,11 +28,15 @@ export function LocalityPage({ l }: { l: Locality }) {
     description: l.metaDescription,
     url: `${site.url}/${l.slug}/`,
     areaServed: { '@type': 'Place', name: `${l.name}, Bengaluru, Karnataka, India` },
-    provider: { '@type': 'Organization', name: 'NammaRepair', url: `${site.url}/`, telephone: site.phone.tel, email: site.email },
+    provider: { '@id': BUSINESS_ID },
   };
 
   return (
     <>
+      <Breadcrumbs items={[
+          { name: 'Service coverage', href: '/service-coverage/' },
+          { name: l.name, href: `/${l.slug}/` },
+        ]} />
       <section className="page-hero">
         <div className="page-hero__media">
           <Photo name={l.photo} alt={l.photoAlt} sizes="(min-width: 860px) 50vw, 100vw" eager />

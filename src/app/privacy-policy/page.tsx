@@ -3,6 +3,7 @@ import { Photo } from '@/components/Photo';
 import { site } from '@/config/site';
 import { waUrl } from '@/lib/appliances';
 import { pageMeta } from '@/lib/meta';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const metadata = pageMeta({
   path: '/privacy-policy/',
@@ -28,6 +29,7 @@ function Item({ icon, title, children }: { icon: IconName; title: string; childr
 export default function PrivacyPage() {
   return (
     <>
+      <Breadcrumbs items={[{ name: 'Privacy policy', href: '/privacy-policy/' }]} />
       <section className="wrap">
         <div className="privacy-hero">
           <h1 className="h1">Privacy policy</h1>
