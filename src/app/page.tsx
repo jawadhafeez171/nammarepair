@@ -9,6 +9,7 @@ import { Photo } from '@/components/Photo';
 import { localities } from '@/lib/localities';
 import { pageMeta } from '@/lib/meta';
 import { businessJsonLd } from '@/lib/schema';
+import { site } from '@/config/site';
 
 export const metadata = pageMeta({
   path: '/',
@@ -22,7 +23,7 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   name: 'NammaRepair',
   alternateName: ['NammaRepair.com', 'Namma Repair'],
-  url: 'https://nammarepair.com/',
+  url: `${site.url}/`,
 };
 
 export default function Home() {

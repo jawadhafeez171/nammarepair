@@ -1,6 +1,6 @@
 // Business details shown across the site.
 export const site = {
-  url: 'https://nammarepair.com',
+  url: 'https://www.nammarepair.com',
   name: 'NammaRepair.com',
   phone: {
     tel: '+919742246518',
