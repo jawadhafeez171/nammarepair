@@ -45,6 +45,10 @@ export default async function AppliancePage({ params }: Props) {
           <p className="lede">{a.lede}</p>
           <Offer variant="offer--overlap" />
         </div>
+        {/* Phones only: on desktop the sticky header carries this button. */}
+        <Link className="btn app-hero__cta" href={visitHref(a.id)}>
+          Request a visit <Icon name="arrow" className="icon icon--sm" />
+        </Link>
       </section>
 
       <Perks />

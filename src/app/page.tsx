@@ -46,6 +46,10 @@ export default function Home() {
           </h1>
           <p className="lede">Independent repair service for your washing machine, refrigerator and AC.</p>
           <Offer variant="offer--hero" />
+          {/* Phones only: on desktop the sticky header carries this button. */}
+          <Link className="btn home-hero__cta" href="/request-a-visit/">
+            Request a visit <Icon name="arrow" className="icon icon--sm" />
+          </Link>
         </div>
       </section>
 

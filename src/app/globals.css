@@ -176,6 +176,7 @@ p:last-child { margin-bottom: 0; }
 .home-hero__title { max-width: 6.4em; }
 .home-hero .lede { max-width: 13em; margin-bottom: 20px; }
 .offer--hero { max-width: 320px; }
+.home-hero__cta { display: flex; width: 100%; max-width: 320px; margin-top: 12px; }
 
 /* ---------- Appliance tiles ---------- */
 .tiles { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -649,12 +650,24 @@ p:last-child { margin-bottom: 0; }
   .home-hero__title { font-size: clamp(1.9rem, 8.2vw, 2.6rem); }
   .home-hero .lede { font-size: 1rem; max-width: 14em; margin-bottom: 14px; }
   .offer--hero { padding: 10px 14px 9px; max-width: 280px; border-radius: 16px; }
+  .home-hero__cta { max-width: 280px; }
   .offer--hero .offer__amount { font-size: 2.1rem; padding-right: 12px; }
   .offer--hero .offer__label { font-size: 1.02rem; }
   .offer--hero .offer__note { margin-top: 7px !important; padding-top: 6px; font-size: 0.9rem; }
-  .app-hero__media img, .about-hero__media img { max-height: 24vh; }
+  .about-hero__media img { max-height: 24vh; }
   .page-hero__media img { max-height: 20vh; }
-  .app-hero__panel { margin-top: -24px; padding-top: 20px; }
+  /* Same hero height on all three appliance pages: the photo takes whatever the text leaves. */
+  .app-hero { display: flex; flex-direction: column; min-height: 464px; }
+  .app-hero__media { position: relative; flex: 1 0 130px; }
+  .app-hero__media img { position: absolute; inset: 0; height: 100%; max-height: none; aspect-ratio: auto; }
+  .app-hero__panel { margin-top: -24px; padding-top: 18px; }
+  .app-hero__panel .h1 { font-size: clamp(1.4rem, 7vw, 2.6rem); }
+  .app-hero__panel .lede { font-size: 1rem; margin-bottom: 14px; }
+  .app-hero__panel .offer { padding: 10px 14px 9px; border-radius: 16px; }
+  .app-hero__panel .offer__amount { font-size: 2.1rem; padding-right: 12px; }
+  .app-hero__panel .offer__label { font-size: 1.02rem; }
+  .app-hero__panel .offer__note { margin-top: 7px !important; padding-top: 6px; font-size: 0.9rem; }
+  .app-hero__cta { margin: 42px 32px 0; }
   .about-hero__panel { margin-top: -24px; padding-top: 22px; }
   .page-hero__copy { padding-top: 18px; }
 }
@@ -664,6 +677,11 @@ p:last-child { margin-bottom: 0; }
   /* Desktop: the phone bar becomes a floating stack in the bottom-right corner,
      Callback and WhatsApp pills above the round marigold Call. */
   :root { --bar-space: 0px; }
+  html { scroll-padding-top: 96px; }
+  /* The main row stays in view: the brand stripe (4px) and top strip (40px) scroll away, the 80px row sticks.
+     Tabbing into the hidden strip brings it back. */
+  .site-header { position: sticky; top: -44px; box-shadow: 0 1px 0 var(--line); }
+  .site-header:has(.topbar :focus-visible) { top: 0; }
   .contact-bar { left: auto; right: 24px; bottom: 24px; }
   .footer-in-view .contact-bar {
     transform: translateY(24px); opacity: 0; visibility: hidden;
@@ -729,6 +747,7 @@ p:last-child { margin-bottom: 0; }
 
   .home-hero { max-width: 1120px; margin: 0 auto; }
   .home-hero__media { width: 50%; }
+  .home-hero__cta { display: none; }
   .home-hero__media img { -webkit-mask-image: none; mask-image: none; border-radius: 0 0 0 var(--radius-lg); }
   .home-hero__copy { padding-block: 40px 44px; }
   .home-hero__title { max-width: 7.5em; }
@@ -753,7 +772,13 @@ p:last-child { margin-bottom: 0; }
   .app-hero__media img, .page-hero__media img, .about-hero__media img {
     border-radius: var(--radius-lg); aspect-ratio: 16 / 10; max-height: 340px;
   }
-  .app-hero__panel { margin: 0; padding: 40px 36px 36px; }
+  /* 454px panel + 24px padding = the home hero's height, on all three pages. */
+  .app-hero__panel {
+    display: flex; flex-direction: column; justify-content: center;
+    margin: 0; min-height: 454px; padding: 32px 36px 30px;
+  }
+  .app-hero__panel .h1 { font-size: clamp(2.3rem, 4.6vw, 3.3rem); }
+  .app-hero__cta { display: none; }
   .offer--overlap { margin-bottom: 0; }
   .app-hero + .section { padding-top: 64px; }
   .page-hero__copy, .about-hero__panel { padding: 0; margin: 0; background: none; }
@@ -763,7 +788,7 @@ p:last-child { margin-bottom: 0; }
 
   /* Visit and coverage: copy + form on the left, photo held in view on the right. */
   .page-hero { align-items: start; padding-top: 40px; }
-  .page-hero__media { position: sticky; top: 24px; }
+  .page-hero__media { position: sticky; top: 104px; }
   .form-card {
     max-width: 520px; margin-top: 32px; padding: 28px;
     background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg);
@@ -771,7 +796,7 @@ p:last-child { margin-bottom: 0; }
   }
 
   .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start; }
-  .faq__intro { position: sticky; top: 24px; }
+  .faq__intro { position: sticky; top: 104px; }
   .faq__list { margin-top: 0; }
   .faq__item summary { font-size: 1.12rem; min-height: 64px; }
 
