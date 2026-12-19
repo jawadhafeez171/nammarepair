@@ -37,7 +37,7 @@ export function LocalityPage({ l }: { l: Locality }) {
           { name: 'Service coverage', href: '/service-coverage/' },
           { name: l.name, href: `/${l.slug}/` },
         ]} />
-      <section className="page-hero">
+      <section className="page-hero page-hero--local">
         <div className="page-hero__media">
           <Photo name={l.photo} alt={l.photoAlt} sizes="(min-width: 860px) 50vw, 100vw" eager />
         </div>

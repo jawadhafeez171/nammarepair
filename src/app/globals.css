@@ -670,6 +670,22 @@ p:last-child { margin-bottom: 0; }
   .app-hero__cta { margin: 42px 32px 0; }
   .about-hero__panel { margin-top: -24px; padding-top: 22px; }
   .page-hero__copy { padding-top: 18px; }
+  /* Location pages: same phone hero height as the appliance pages, with the button above the contact bar.
+     The area pill repeats the heading and the number repeats the Call button, so both are desktop only. */
+  .page-hero--local { display: flex; flex-direction: column; min-height: 464px; }
+  .page-hero--local .page-hero__media { position: relative; flex: 1 0 100px; }
+  /* Cropped from the bottom, so the technician’s face stays in frame. */
+  .page-hero--local .page-hero__media img { position: absolute; inset: 0; height: 100%; max-height: none; aspect-ratio: auto; object-position: 50% 0; }
+  .page-hero--local .page-hero__copy { padding-top: 14px; }
+  .page-hero--local .h1 { font-size: clamp(1.6rem, 7.4vw, 2.4rem); text-wrap: balance; }
+  .page-hero--local .lede { font-size: 1rem; margin-bottom: 14px; }
+  .page-hero--local .city-pill, .page-hero--local .btn--ghost { display: none; }
+  .page-hero--local .offer--inline { max-width: 420px; padding: 10px 14px 9px; border-radius: 16px; }
+  .page-hero--local .offer__amount { font-size: 2.1rem; padding-right: 12px; }
+  .page-hero--local .offer__label { font-size: 1.02rem; }
+  .page-hero--local .offer__note { margin-top: 7px !important; padding-top: 6px; font-size: 0.9rem; }
+  .page-hero--local .btn-row { max-width: 420px; margin-top: 12px; }
+  .page-hero--local .btn { width: 100%; }
 }
 
 /* ---------- Wide screens: split layouts ---------- */
