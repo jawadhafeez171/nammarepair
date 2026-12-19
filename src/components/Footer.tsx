@@ -3,6 +3,7 @@ import { localities } from '@/lib/localities';
 import { site } from '@/config/site';
 import { appliances } from '@/lib/appliances';
 import { CallbackLink, WhatsAppLink } from './ContactLinks';
+import { FooterAreaLinks } from './FooterAreaLinks';
 
 const COMPANY: [string, string][] = [
   ['/request-a-visit/', 'Request a visit'],
@@ -34,11 +35,7 @@ export function Footer() {
                 <Link href={`/${a.slug}/`}>{a.title}</Link>
               </li>
             ))}
-            {localities.map((l) => (
-              <li key={l.id}>
-                <Link href={`/${l.slug}/`}>Repairs in {l.name}</Link>
-              </li>
-            ))}
+            <FooterAreaLinks links={localities.map((l) => ({ href: `/${l.slug}/`, label: `Repairs in ${l.name}` }))} />
           </ul>
         </nav>
         <nav className="site-footer__col" aria-labelledby="f-company">

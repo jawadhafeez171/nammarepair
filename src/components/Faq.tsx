@@ -70,11 +70,11 @@ const ITEMS: Item[] = [
   },
   {
     q: 'Do you come to my area?',
-    text: 'We work in Bengaluru. Share your locality or PIN code on the service coverage page and we will confirm on WhatsApp whether we can visit.',
+    text: 'Yes, we work all over Bengaluru. Share your locality or PIN code on the service coverage page and we will confirm your visit on WhatsApp.',
     a: (
       <>
-        We work in Bengaluru. Share your locality or PIN code on the{' '}
-        <Link href="/service-coverage/">service coverage page</Link> and we’ll confirm on WhatsApp whether we can visit.
+        Yes, we work all over Bengaluru. Share your locality or PIN code on the{' '}
+        <Link href="/service-coverage/">service coverage page</Link> and we’ll confirm your visit on WhatsApp.
       </>
     ),
   },

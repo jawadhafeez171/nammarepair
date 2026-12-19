@@ -6,7 +6,6 @@ import { Icon } from '@/components/Icon';
 import { Offer } from '@/components/Offer';
 import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
-import { localities } from '@/lib/localities';
 import { pageMeta } from '@/lib/meta';
 import { businessJsonLd } from '@/lib/schema';
 import { site } from '@/config/site';
@@ -69,20 +68,11 @@ export default function Home() {
       <section className="section" aria-labelledby="areas-h">
         <div className="wrap">
           <h2 id="areas-h" className="h2">
-            Doorstep repair across Bengaluru
+            We come to you, all over Bengaluru
           </h2>
-          <p className="muted">AC, fridge and washing machine repair in these areas and more.</p>
-          <ul className="chips">
-            {localities.map((l) => (
-              <li key={l.id}>
-                <Link className="chip" href={`/${l.slug}/`}>
-                  <Icon name="pin" className="icon icon--sm" /> Repairs in {l.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="local-nearby__note">
-            <Link href="/service-coverage/">See all areas we serve</Link>
+          <p className="muted">
+            Doorstep AC, fridge and washing machine repair across the city. Share your locality or PIN code when you request
+            a visit.
           </p>
         </div>
       </section>
