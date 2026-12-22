@@ -3,12 +3,15 @@ import { ApplianceTiles } from '@/components/ApplianceTiles';
 import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
-import { Offer } from '@/components/Offer';
+import { isXmas, Offer } from '@/components/Offer';
 import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
 import { pageMeta } from '@/lib/meta';
 import { businessJsonLd } from '@/lib/schema';
 import { site } from '@/config/site';
+
+// Refresh every 10 minutes so the Christmas offer card switches off on time (see components/Offer.tsx).
+export const revalidate = 600;
 
 export const metadata = pageMeta({
   path: '/',
@@ -46,7 +49,7 @@ export default function Home() {
           <p className="lede">Independent repair service for your washing machine, refrigerator and AC.</p>
           <Offer variant="offer--hero" />
           {/* Phones only: on desktop the sticky header carries this button. */}
-          <Link className="btn home-hero__cta" href="/request-a-visit/">
+          <Link className={`btn home-hero__cta${isXmas() ? ' xmas-cta' : ''}`} href="/request-a-visit/">
             Request a visit <Icon name="arrow" className="icon icon--sm" />
           </Link>
         </div>

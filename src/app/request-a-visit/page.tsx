@@ -7,6 +7,9 @@ import { waText, waUrl } from '@/lib/appliances';
 import { pageMeta } from '@/lib/meta';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 
+// Refresh every 10 minutes so the Christmas offer card switches off on time (see components/Offer.tsx).
+export const revalidate = 600;
+
 export const metadata = pageMeta({
   path: '/request-a-visit/',
   title: 'Request a doorstep repair visit in Bengaluru',
