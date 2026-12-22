@@ -1,11 +1,11 @@
 import Link from 'next/link';
+import { getImageProps } from 'next/image';
 import { ApplianceTiles } from '@/components/ApplianceTiles';
 import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
 import { isXmas, Offer, SlotsNote } from '@/components/Offer';
 import { Perks } from '@/components/Perks';
-import { Photo } from '@/components/Photo';
 import { pageMeta } from '@/lib/meta';
 import { businessJsonLd } from '@/lib/schema';
 import { site } from '@/config/site';
@@ -28,6 +28,15 @@ const websiteJsonLd = {
   url: `${site.url}/`,
 };
 
+// Phones get the wide room scene with all three appliances; desktop keeps the portrait photo.
+const { props: { srcSet: heroDesk } } = getImageProps({
+  src: '/img/homepage-hero-1120.webp', width: 1120, height: 1399, alt: '', sizes: '50vw',
+});
+const { props: heroMob } = getImageProps({
+  src: '/img/homepage-hero-mobile-1122.webp', width: 1122, height: 1402, alt: '', sizes: '150vw',
+  loading: 'eager', fetchPriority: 'high',
+});
+
 export default function Home() {
   return (
     <>
@@ -35,12 +44,10 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
       <section className="home-hero">
         <div className="home-hero__media">
-          <Photo
-            name="homepage-hero"
-            alt="Illustration: appliance technician with a tool bag"
-            sizes="(min-width: 860px) 50vw, 62vw"
-            eager
-          />
+          <picture>
+            <source media="(min-width: 860px)" srcSet={heroDesk} sizes="50vw" />
+            <img {...heroMob} alt="Illustration: technician with a tool bag beside a washing machine, refrigerator and wall AC" />
+          </picture>
         </div>
         <div className="wrap home-hero__copy">
           <p className="home-hero__place">

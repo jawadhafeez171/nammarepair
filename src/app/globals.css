@@ -975,3 +975,18 @@ main > .band:last-child { border-bottom: 0; }
   .offer.offer--xmas .offer__amount { font-size: 1.8rem; padding-right: 10px; }
   .offer.offer--xmas .offer__price { gap: 10px; }
 }
+
+/* Home hero, phones: the room scene fills the hero; a cream fade keeps the text readable. */
+.home-hero__media picture { display: block; height: 100%; }
+@media (max-width: 859px) {
+  .home-hero__media { width: 100%; }
+  /* Zoom 1.5x into the right side so the washer under the window sits above the offer card. */
+  .home-hero__media img {
+    position: absolute; right: 0; bottom: 0; width: 150%; height: 150%; max-width: none;
+    object-position: 100% 100%; -webkit-mask-image: none; mask-image: none;
+  }
+  .home-hero__media::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(250, 247, 240, 0.9) 0%, rgba(250, 247, 240, 0.7) 42%, rgba(250, 247, 240, 0) 72%);
+  }
+}
