@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
 import { ApplianceTiles } from '@/components/ApplianceTiles';
 import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
@@ -35,6 +36,8 @@ const { props: heroImg } = getImageProps({
 });
 
 export default function Home() {
+  // Start the hero image download from the <head>, before the browser reaches the <img> (it is the LCP element).
+  preload(heroImg.src, { as: 'image', imageSrcSet: heroImg.srcSet, imageSizes: heroImg.sizes, fetchPriority: 'high' });
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />

@@ -3,7 +3,6 @@ import { localities } from '@/lib/localities';
 import { site } from '@/config/site';
 import { appliances } from '@/lib/appliances';
 import { CallbackLink, WhatsAppLink } from './ContactLinks';
-import { FooterAreaLinks } from './FooterAreaLinks';
 
 const COMPANY: [string, string][] = [
   ['/request-a-visit/', 'Request a visit'],
@@ -35,7 +34,12 @@ export function Footer() {
                 <Link href={`/${a.slug}/`}>{a.title}</Link>
               </li>
             ))}
-            <FooterAreaLinks links={localities.map((l) => ({ href: `/${l.slug}/`, label: `Repairs in ${l.name}` }))} />
+            {/* Area links are in every page's HTML; CSS hides them on the home page (see .site-footer__area). */}
+            {localities.map((l) => (
+              <li key={l.slug} className="site-footer__area">
+                <Link href={`/${l.slug}/`}>Repairs in {l.name}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <nav className="site-footer__col" aria-labelledby="f-company">

@@ -75,29 +75,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CallbackDialog />
           <ContactTracker />
         </ContactProvider>
-        {/* The snippet as supplied, plus the standard gtm.start event so GTM's page-view triggers fire.
-            Pushed once, even with several containers: they share the dataLayer, so a second push would fire page views twice. */}
-        <Script id="gtm-init" strategy="afterInteractive">
+        {/* Google tags load late, so they don't slow the first seconds on phones: on the visitor's first
+            tap, scroll or keypress, or 4 seconds after the page has loaded, whichever comes first.
+            Until then gtag() calls and dataLayer events (contact_click) queue up and are sent once the tags load.
+            gtm.start is pushed once, even with several containers: they share the dataLayer, so a second push
+            would fire page views twice. */}
+        <Script id="google-tags" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+${site.gaId ? `gtag('config', '${site.gaId}');\n` : ''}(function () {
+  var done = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+  function load() {
+    if (done) return; done = true;
+    evs.forEach(function (e) { removeEventListener(e, load, true); });
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    var srcs = ${JSON.stringify(GTM_IDS)}.map(function (id) { return 'https://www.googletagmanager.com/gtm.js?id=' + id; });
+    ${site.gaId ? `srcs.push('https://www.googletagmanager.com/gtag/js?id=${site.gaId}');` : ''}
+    srcs.forEach(function (src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); });
+  }
+  evs.forEach(function (e) { addEventListener(e, load, { capture: true, passive: true, once: true }); });
+  function later() { setTimeout(load, 4000); }
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+})();`}
         </Script>
-        {GTM_IDS.map((id) => (
-          <Script key={id} src={`https://www.googletagmanager.com/gtm.js?id=${id}`} strategy="afterInteractive" />
-        ))}
-        {site.gaId && (
-          <>
-            {/* Google Analytics 4: page views, plus contact_click events sent from lib/track.ts. */}
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} strategy="afterInteractive" />
-            <Script id="ga-config" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-window.gtag = window.gtag || function(){dataLayer.push(arguments);};
-gtag('js', new Date());
-gtag('config', '${site.gaId}');`}
-            </Script>
-          </>
-        )}
       </body>
     </html>
   );

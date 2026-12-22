@@ -1004,3 +1004,6 @@ main > .band:last-child { border-bottom: 0; }
 .site-footer__small { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .site-footer__credit a { color: #fff; text-decoration: underline; text-decoration-color: rgba(182, 245, 215, 0.5); text-underline-offset: 3px; }
 .site-footer__credit a:hover { text-decoration-color: var(--mint); }
+
+/* Home page: no area links in the footer (they stay in the HTML so server and browser markup match). */
+body:has(.home-hero) .site-footer__area { display: none; }

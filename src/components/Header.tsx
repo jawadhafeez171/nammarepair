@@ -8,8 +8,13 @@ import { DESK_NAV, NAV } from '@/lib/nav';
 import { CallbackLink, WhatsAppLink } from './ContactLinks';
 import { Icon } from './Icon';
 
+// Compare paths without trailing slashes: during Vercel's background refresh the reported path can differ
+// in form from the link hrefs ("/about" vs "/about/", "/index" vs "/").
+const norm = (p: string | null) => (p ?? '').replace(/\/index$/, '').replace(/\/+$/, '') || '/';
+
 export function Header() {
   const pathname = usePathname();
+  const here = norm(pathname);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -67,7 +72,7 @@ export function Header() {
           <ul>
             {DESK_NAV.map(([href, label]) => (
               <li key={href}>
-                <Link href={href} aria-current={href === pathname ? 'page' : undefined}>
+                <Link href={href} aria-current={norm(href) === here ? 'page' : undefined}>
                   {label}
                 </Link>
               </li>
@@ -101,7 +106,7 @@ export function Header() {
         <ul className="wrap">
           {NAV.map(([href, label]) => (
             <li key={href}>
-              <Link href={href} aria-current={href === pathname ? 'page' : undefined}>
+              <Link href={href} aria-current={norm(href) === here ? 'page' : undefined}>
                 {label}
               </Link>
             </li>
