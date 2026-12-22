@@ -999,3 +999,8 @@ main > .band:last-child { border-bottom: 0; }
     mask-image: linear-gradient(to right, transparent, #000 34%);
   }
 }
+
+/* Footer credit: sits after the copyright, wraps to its own line on narrow phones. */
+.site-footer__small { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.site-footer__credit a { color: #fff; text-decoration: underline; text-decoration-color: rgba(182, 245, 215, 0.5); text-underline-offset: 3px; }
+.site-footer__credit a:hover { text-decoration-color: var(--mint); }

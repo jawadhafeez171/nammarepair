@@ -67,7 +67,15 @@ export function Footer() {
             </li>
           </ul>
         </div>
-        <p className="site-footer__small">© {new Date().getFullYear()} NammaRepair.com</p>
+        <p className="site-footer__small">
+          © {new Date().getFullYear()} NammaRepair.com
+          <span className="site-footer__credit">
+            Website by{' '}
+            <a href="https://hafeezstudio.com/" target="_blank" rel="noopener">
+              Hafeez Studio
+            </a>
+          </span>
+        </p>
       </div>
     </footer>
   );
