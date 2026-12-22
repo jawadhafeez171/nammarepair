@@ -53,8 +53,13 @@ export function VisitForm() {
 
   return (
     <form className="form" noValidate onSubmit={onSubmit}>
+      <p className="form__lead">
+        <Icon name="clock" className="icon icon--sm" /> Three quick details, about 30 seconds.
+      </p>
       <div className="field">
-        <label htmlFor="v-appliance">Appliance</label>
+        <label htmlFor="v-appliance">
+          <span className="field__num" aria-hidden="true">1</span>Appliance
+        </label>
         <select
           ref={refs.appliance}
           id="v-appliance"
@@ -81,7 +86,9 @@ export function VisitForm() {
         </p>
       </div>
       <div className="field">
-        <label htmlFor="v-issue">Issue</label>
+        <label htmlFor="v-issue">
+          <span className="field__num" aria-hidden="true">2</span>Issue
+        </label>
         <select
           ref={refs.issue}
           id="v-issue"
@@ -109,7 +116,9 @@ export function VisitForm() {
         </p>
       </div>
       <div className="field">
-        <label htmlFor="v-locality">Locality or PIN code</label>
+        <label htmlFor="v-locality">
+          <span className="field__num" aria-hidden="true">3</span>Locality or PIN code
+        </label>
         <input
           ref={refs.locality}
           id="v-locality"

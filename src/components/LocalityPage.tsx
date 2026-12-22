@@ -8,7 +8,7 @@ import { ApplianceTiles } from './ApplianceTiles';
 import { Faq } from './Faq';
 import { HowItWorks } from './HowItWorks';
 import { Icon } from './Icon';
-import { isXmas, Offer } from './Offer';
+import { isXmas, Offer, SlotsNote } from './Offer';
 import { Perks } from './Perks';
 import { Photo } from './Photo';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -50,12 +50,13 @@ export function LocalityPage({ l }: { l: Locality }) {
           <Offer variant="offer--inline" />
           <div className="btn-row">
             <Link className={`btn${isXmas() ? ' xmas-cta' : ''}`} href={visit}>
-              Request a visit <Icon name="arrow" className="icon icon--sm" />
+              Book a technician <Icon name="arrow" className="icon icon--sm" />
             </Link>
             <a className="btn btn--ghost" href={`tel:${site.phone.tel}`}>
               <Icon name="phone" className="icon icon--sm icon--filled" /> {site.phone.display}
             </a>
           </div>
+          <SlotsNote />
         </div>
       </section>
 
@@ -72,7 +73,7 @@ export function LocalityPage({ l }: { l: Locality }) {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="notes-h">
+      <section className="section band band--white" aria-labelledby="notes-h">
         <div className="wrap">
           <h2 id="notes-h" className="h2">
             {l.notesHeading}

@@ -7,25 +7,37 @@ const XMAS_END = Date.parse('2026-12-26T00:00:00+05:30');
 /** True until the Christmas offer ends; other components use it to match the offer card. */
 export const isXmas = () => Date.now() < XMAS_END;
 
+/** Christmas only: a true capacity note (visits per day are limited), shown under the hero button or card. */
+export function SlotsNote({ className = '' }: { className?: string }) {
+  if (!isXmas()) return null;
+  return (
+    <p className={`slots ${className}`}>
+      <Icon name="clock" className="icon icon--sm" /> Limited slots each day. Book now.
+    </p>
+  );
+}
+
 export function Offer({ variant = '' }: { variant?: string }) {
   if (isXmas()) {
     return (
       <div className={`offer offer--xmas ${variant}`}>
-        <svg className="offer__cap" viewBox="0 0 64 56" aria-hidden="true">
-          <path className="offer__cap-red" d="M7 41C9 22 24 6 43 7c11 1 17 9 15 21l-5-1c0-6-4-10-9-9 2 7 4 15 4 23z" />
-          <path className="offer__cap-fold" d="M44 18c2 7 4 15 4 23h-6c0-8-1-15-3-21z" />
-          <rect className="offer__cap-fur" x="3" y="37" width="49" height="12" rx="6" />
-          <circle className="offer__cap-fur" cx="56" cy="29" r="6.5" />
-        </svg>
-        <p className="offer__tag">
-          <Icon name="gift" className="icon icon--sm" /> Christmas special
+        <p className="offer__top">
+          <svg className="offer__holly" viewBox="0 0 32 24" aria-hidden="true">
+            <path d="M15 13C11 13 7 10 3 11c2-2 1-5 3-6-1 3 4 2 4 5 1-2 4-2 5 0z" fill="#2f7d32" />
+            <path d="M17 13c4 0 8-3 12-2-2-2-1-5-3-6 1 3-4 2-4 5-1-2-4-2-5 0z" fill="#3c9140" />
+            <circle cx="13" cy="15" r="3" fill="#d0142c" />
+            <circle cx="19" cy="15.5" r="3" fill="#d0142c" />
+            <circle cx="16" cy="19.5" r="3" fill="#b30f25" />
+          </svg>
+          <span className="offer__tag">
+            <Icon name="gift" className="icon icon--sm" /> Christmas special
+          </span>
+          <span className="offer__ends">Ends 25 Dec</span>
         </p>
-        <p className="offer__ends">Ends 25 Dec</p>
         <p className="offer__price">
           <span className="offer__amount">₹150 off</span>
           <span className="offer__label">your first repair</span>
         </p>
-        <p className="offer__note">₹199 inspection, credited to repair</p>
       </div>
     );
   }

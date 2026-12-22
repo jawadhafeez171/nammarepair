@@ -3,7 +3,7 @@ import { ApplianceTiles } from '@/components/ApplianceTiles';
 import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
-import { isXmas, Offer } from '@/components/Offer';
+import { isXmas, Offer, SlotsNote } from '@/components/Offer';
 import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
 import { pageMeta } from '@/lib/meta';
@@ -43,21 +43,25 @@ export default function Home() {
           />
         </div>
         <div className="wrap home-hero__copy">
+          <p className="home-hero__place">
+            <Icon name="pin" className="icon icon--sm" /> Bengaluru
+          </p>
           <h1 className="h1 home-hero__title">
-            Doorstep appliance repair, <span className="underline">Bengaluru</span>
+            Expert Appliance Repair at Your <span className="underline">Doorstep</span>
           </h1>
-          <p className="lede">Independent repair service for your washing machine, refrigerator and AC.</p>
+          <p className="lede">Get your washing machine, fridge or AC repaired at home in Bengaluru.</p>
           <Offer variant="offer--hero" />
           {/* Phones only: on desktop the sticky header carries this button. */}
           <Link className={`btn home-hero__cta${isXmas() ? ' xmas-cta' : ''}`} href="/request-a-visit/">
-            Request a visit <Icon name="arrow" className="icon icon--sm" />
+            Book a technician <Icon name="arrow" className="icon icon--sm" />
           </Link>
+          <SlotsNote />
         </div>
       </section>
 
       <Perks />
 
-      <section className="section section--tight" aria-labelledby="tiles-h">
+      <section className="section section--tight band band--white" aria-labelledby="tiles-h">
         <div className="wrap">
           <h2 id="tiles-h" className="h2">
             What needs fixing?
@@ -68,10 +72,10 @@ export default function Home() {
 
       <HowItWorks />
 
-      <section className="section" aria-labelledby="areas-h">
+      <section className="section band band--petrol" aria-labelledby="areas-h">
         <div className="wrap">
           <h2 id="areas-h" className="h2">
-            We come to you, all over Bengaluru
+            <Icon name="pin" className="icon band__icon" /> We come to you, all over <span className="band__place">Bengaluru</span>
           </h2>
           <p className="muted">
             Doorstep AC, fridge and washing machine repair across the city. Share your locality or PIN code when you request

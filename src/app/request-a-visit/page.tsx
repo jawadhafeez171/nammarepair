@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Offer } from '@/components/Offer';
+import { Offer, SlotsNote } from '@/components/Offer';
 import { Photo } from '@/components/Photo';
 import { VisitForm } from '@/components/VisitForm';
 import { site } from '@/config/site';
@@ -34,6 +34,7 @@ export default function RequestVisitPage() {
           <h1 className="h1">Request a visit</h1>
           <p className="lede">Tell us about your appliance and issue. We’ll take it from there.</p>
           <Offer variant="offer--inline" />
+          <SlotsNote />
           <div className="form-card">
             {/* The form reads ?appliance=…&issue=… on the client, so the page itself stays static. */}
             <Suspense>

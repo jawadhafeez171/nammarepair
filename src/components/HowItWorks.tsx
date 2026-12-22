@@ -176,7 +176,7 @@ export function HowItWorks({ heading = 'How the ₹199 inspection works' }: { he
 
   return (
     <section
-      className={`section how${paused ? ' is-paused' : ''}${ready ? ' is-ready' : ''}`}
+      className={`section band band--sage how${paused ? ' is-paused' : ''}${ready ? ' is-ready' : ''}`}
       aria-labelledby="how-h"
     >
       <div className="wrap">

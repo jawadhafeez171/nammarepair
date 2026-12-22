@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { site } from '@/config/site';
+import { WhatsAppLink } from './ContactLinks';
 import { Icon } from './Icon';
 
 // Every answer restates something already promised elsewhere on the site.
@@ -121,6 +123,19 @@ export function Faq({ extra = [] }: { extra?: { q: string; text: string }[] }) {
             Questions people ask
           </h2>
           <p className="muted">About the ₹199 inspection, the estimate and booking a visit.</p>
+          {/* Desktop only: on phones the contact bar does this job. */}
+          <div className="faq__help">
+            <p className="faq__help-title">Still have a question?</p>
+            <p>Ask us directly. We’re happy to help before you book.</p>
+            <div className="btn-row">
+              <a className="btn btn--small" href={`tel:${site.phone.tel}`}>
+                <Icon name="phone" className="icon icon--sm icon--filled" /> Call
+              </a>
+              <WhatsAppLink className="btn btn--small btn--ghost">
+                <Icon name="whatsapp" className="icon icon--sm" /> WhatsApp
+              </WhatsAppLink>
+            </div>
+          </div>
         </div>
         <div className="faq__list">
           {items.map(({ q, a }) => (
