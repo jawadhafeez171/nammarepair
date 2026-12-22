@@ -28,13 +28,10 @@ const websiteJsonLd = {
   url: `${site.url}/`,
 };
 
-// Phones get the wide room scene with all three appliances; desktop keeps the portrait photo.
-const { props: { srcSet: heroDesk } } = getImageProps({
-  src: '/img/homepage-hero-1120.webp', width: 1120, height: 1399, alt: '', sizes: '50vw',
-});
-const { props: heroMob } = getImageProps({
-  src: '/img/homepage-hero-mobile-1122.webp', width: 1122, height: 1402, alt: '', sizes: '150vw',
-  loading: 'eager', fetchPriority: 'high',
+// The room scene (fridge, washer under the window, AC) fills the hero on every screen.
+const { props: heroImg } = getImageProps({
+  src: '/img/homepage-hero-room-1122.webp', width: 1122, height: 1402, alt: '',
+  sizes: '(min-width: 860px) 660px, 150vw', loading: 'eager', fetchPriority: 'high',
 });
 
 export default function Home() {
@@ -44,10 +41,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
       <section className="home-hero">
         <div className="home-hero__media">
-          <picture>
-            <source media="(min-width: 860px)" srcSet={heroDesk} sizes="50vw" />
-            <img {...heroMob} alt="Illustration: technician with a tool bag beside a washing machine, refrigerator and wall AC" />
-          </picture>
+          <img {...heroImg} alt="Illustration: technician with a tool bag beside a washing machine, refrigerator and wall AC" />
         </div>
         <div className="wrap home-hero__copy">
           <p className="home-hero__place">

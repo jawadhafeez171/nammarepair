@@ -2,7 +2,6 @@ import Image from 'next/image';
 
 // Pre-sized WebP sources in public/img; next/image serves AVIF/WebP at the right width.
 const SIZES: Record<string, [number, number, string]> = {
-  'homepage-hero': [1120, 1399, '/img/homepage-hero-1120.webp'],
 };
 
 type Props = { name: string; alt: string; sizes: string; eager?: boolean; className?: string };

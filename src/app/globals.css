@@ -977,7 +977,6 @@ main > .band:last-child { border-bottom: 0; }
 }
 
 /* Home hero, phones: the room scene fills the hero; a cream fade keeps the text readable. */
-.home-hero__media picture { display: block; height: 100%; }
 @media (max-width: 859px) {
   .home-hero__media { width: 100%; }
   /* Zoom 1.5x into the right side so the washer under the window sits above the offer card. */
@@ -988,5 +987,15 @@ main > .band:last-child { border-bottom: 0; }
   .home-hero__media::after {
     content: ''; position: absolute; inset: 0;
     background: linear-gradient(to right, rgba(250, 247, 240, 0.9) 0%, rgba(250, 247, 240, 0.7) 42%, rgba(250, 247, 240, 0) 72%);
+  }
+}
+
+/* Home hero, desktop: same room scene on the right, fading into the cream behind the text. */
+@media (min-width: 860px) {
+  .home-hero__media { width: 58%; }
+  .home-hero__media img {
+    object-position: 100% 40%; border-radius: 0 0 0 var(--radius-lg);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 34%);
+    mask-image: linear-gradient(to right, transparent, #000 34%);
   }
 }
