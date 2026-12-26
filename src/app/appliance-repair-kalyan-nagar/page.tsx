@@ -1,7 +1,7 @@
 import { LocalityPage, localityMeta } from '@/components/LocalityPage';
 import { localityBySlug } from '@/lib/localities';
 
-// Refresh every 10 minutes so the Christmas offer card switches off on time (see components/Offer.tsx).
+// Refresh every 10 minutes so the seasonal offer card switches off on time (see components/Offer.tsx).
 export const revalidate = 600;
 
 const l = localityBySlug['appliance-repair-kalyan-nagar'];

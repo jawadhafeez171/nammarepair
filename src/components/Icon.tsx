@@ -1,5 +1,12 @@
 // 24×24 stroke icons. Paths are fixed strings defined here, never user input.
 const ICONS = {
+  // Appliances and hero trust points.
+  washer: '<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M4 7h16"/><circle cx="12" cy="14" r="4.5"/><path d="M7 4.8h1.5"/>',
+  fridge: '<rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M5.5 10h13M9 5.5v2M9 13v3"/>',
+  ac: '<rect x="2.5" y="5" width="19" height="7.5" rx="2"/><path d="M6 9.8h12M8 15.5c0 1.5-1 2-1 3.5M12 15.5c0 1.5-1 2-1 3.5M16 15.5c0 1.5-1 2-1 3.5"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>',
+  estimate: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  home: '<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M10 20.5v-5h4v5"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   phone:

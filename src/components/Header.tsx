@@ -5,11 +5,18 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/config/site';
 import { DESK_NAV, NAV } from '@/lib/nav';
-import { CallbackLink, WhatsAppLink } from './ContactLinks';
-import { Icon } from './Icon';
+import { WhatsAppLink } from './ContactLinks';
+import { Icon, type IconName } from './Icon';
 
 // Compare paths without trailing slashes: during Vercel's background refresh the reported path can differ
 // in form from the link hrefs ("/about" vs "/about/", "/index" vs "/").
+// Top strip (desktop): three short, true points about the service.
+const TOPBAR_POINTS: [IconName, string][] = [
+  ['home', 'Doorstep service'],
+  ['search', '₹199 inspection'],
+  ['estimate', 'Estimate first'],
+];
+
 const norm = (p: string | null) => (p ?? '').replace(/\/index$/, '').replace(/\/+$/, '') || '/';
 
 export function Header() {
@@ -38,19 +45,23 @@ export function Header() {
       {/* Desktop only: on phones the floating contact bar does this job. */}
       <div className="topbar">
         <div className="wrap topbar__inner">
-          <p className="topbar__note">
-            ₹199 inspection · ₹150 off your first repair · 365-day warranty on parts
-          </p>
+          <ul className="topbar__note">
+            {TOPBAR_POINTS.map(([icon, label]) => (
+              <li key={label}>
+                <Icon name={icon} className="icon icon--sm" /> {label}
+              </li>
+            ))}
+          </ul>
           <ul className="topbar__links">
             <li>
-              <WhatsAppLink>
-                <Icon name="whatsapp" className="icon icon--sm" /> WhatsApp
-              </WhatsAppLink>
+              <a className="topbar__pill" href={`tel:${site.phone.tel}`}>
+                <Icon name="phone" className="icon icon--sm" /> {site.phone.display}
+              </a>
             </li>
             <li>
-              <CallbackLink>
-                <Icon name="callback" className="icon icon--sm" /> Request a callback
-              </CallbackLink>
+              <WhatsAppLink className="topbar__pill topbar__pill--wa">
+                <Icon name="whatsapp" className="icon icon--sm" /> WhatsApp
+              </WhatsAppLink>
             </li>
           </ul>
         </div>
@@ -61,10 +72,11 @@ export function Header() {
           <img src="/img/logo.webp" width={36} height={36} alt="" />
           <span className="brand__text">
             <span className="brand__name">
-              <span className="brand__namma">Namma</span>Repair
+              <span className="brand__namma">Namma</span>
+              <span className="brand__repair">Repair</span>
             </span>
             <span className="brand__tagline">
-              Doorstep appliance repair · <b>Bengaluru</b>
+              Doorstep appliance repair
             </span>
           </span>
         </Link>
@@ -79,17 +91,13 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <a className="header-phone" href={`tel:${site.phone.tel}`}>
-          <span className="header-phone__text">
-            <span className="header-phone__label">
-              <Icon name="phone" className="icon icon--sm icon--filled" /> Call us
-            </span>
-            <span className="header-phone__number">{site.phone.display}</span>
-          </span>
-        </a>
-        <Link className="btn btn--small header-cta" href="/request-a-visit/">
+        <Link className="header-cta" href="/request-a-visit/">
           Request a visit
         </Link>
+        <a className="header-phone" href={`tel:${site.phone.tel}`} aria-label={`Call NammaRepair on ${site.phone.display}`}>
+          <Icon name="phone" className="icon icon--sm icon--filled" />
+          <span className="header-phone__number">{site.phone.display}</span>
+        </a>
         <button
           ref={button}
           className="menu-btn"

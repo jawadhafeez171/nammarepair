@@ -10,11 +10,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Doorstep appliance repair in Bengaluru',
     start_url: '/',
     display: 'browser',
-    background_color: '#FAF7F0',
-    theme_color: '#FAF7F0',
+    background_color: '#FFFFFF',
+    theme_color: '#FFFFFF',
     icons: [
-      { src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/img/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
+      { src: '/img/icon-512.png?v=2', sizes: '512x512', type: 'image/png' },
     ],
   };
 }

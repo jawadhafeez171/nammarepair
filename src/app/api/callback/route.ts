@@ -1,4 +1,5 @@
-// Receives callback requests from the overlay and forwards them to the team.
+// Receives callback requests (the overlay) and visit requests (the home hero form, kind: 'visit')
+// and forwards them to the team.
 // Destinations (set one or both):
 //   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID: a message from your Telegram bot.
 //   CALLBACK_WEBHOOK_URL: JSON POST to Slack, Google Chat, Discord, Apps Script, Zapier, Make, etc.
@@ -8,7 +9,7 @@ import { byId } from '@/lib/appliances';
 
 const MOBILE = /^\+91[6-9]\d{9}$/;
 
-type Body = { mobile?: unknown; appliance?: unknown; locality?: unknown; page?: unknown; website?: unknown };
+type Body = { kind?: unknown; mobile?: unknown; appliance?: unknown; locality?: unknown; page?: unknown; website?: unknown };
 
 const json = (status: number, body: object) => Response.json(body, { status });
 
@@ -32,16 +33,17 @@ export async function POST(request: Request) {
   const appliance = typeof body.appliance === 'string' && byId[body.appliance] ? byId[body.appliance].name : null;
   const locality = typeof body.locality === 'string' ? body.locality.trim().slice(0, 100) || null : null;
   const page = typeof body.page === 'string' ? body.page.slice(0, 200) : null;
+  const isVisit = body.kind === 'visit';
 
   const telegramToken = process.env.TELEGRAM_BOT_TOKEN;
   const telegramChat = process.env.TELEGRAM_CHAT_ID;
   const webhook = process.env.CALLBACK_WEBHOOK_URL;
 
   const text = [
-    `${site.name} · 📞 New callback request`,
+    isVisit ? `${site.name} · 🛠️ New visit request` : `${site.name} · 📞 New callback request`,
     `Mobile: ${mobile}`,
     `Appliance: ${appliance ?? '–'}`,
-    `Locality: ${locality ?? '–'}`,
+    ...(isVisit ? [] : [`Locality: ${locality ?? '–'}`]),
     `From page: ${page ?? '–'}`,
   ].join('\n');
 
@@ -71,7 +73,7 @@ export async function POST(request: Request) {
   if (webhook) {
     // `text` suits Slack and Google Chat, `content` suits Discord; the fields suit Sheets/Zapier.
     deliveries.push(
-      post(webhook, { text, content: text, mobile, appliance, locality, page, receivedAt: new Date().toISOString() }).catch(
+      post(webhook, { text, content: text, kind: isVisit ? 'visit' : 'callback', mobile, appliance, locality, page, receivedAt: new Date().toISOString() }).catch(
         (err) => {
           throw new Error(`Webhook ${err instanceof Error ? err.message : err}`);
         }

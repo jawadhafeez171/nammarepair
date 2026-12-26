@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { CallbackDialog } from '@/components/CallbackDialog';
 import { ContactBar } from '@/components/ContactBar';
@@ -12,9 +12,9 @@ import { OG_BASE } from '@/lib/meta';
 import './globals.css';
 
 // Downloaded at build time and served from this site: visitors make no request to Google.
-const instrument = Instrument_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'], // latin-ext carries the ₹ sign
-  variable: '--font-instrument',
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -28,11 +28,11 @@ export const metadata: Metadata = {
     'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead.',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
-      { url: '/img/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/img/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.ico?v=2', sizes: '16x16 32x32 48x48' },
+      { url: '/img/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
+      { url: '/img/favicon-32.png?v=2', sizes: '32x32', type: 'image/png' },
     ],
-    apple: '/img/apple-touch-icon.png',
+    apple: '/img/apple-touch-icon.png?v=2',
   },
   openGraph: OG_BASE,
   twitter: { card: 'summary_large_image' },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FAF7F0',
+  themeColor: '#FFFFFF',
   viewportFit: 'cover',
 };
 
@@ -52,7 +52,7 @@ const GTM_IDS = ['GTM-K5NP789N', 'GTM-NCXHS5CW'];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={instrument.variable}>
+    <html lang="en-IN" className={jakarta.variable}>
       <body>
         {GTM_IDS.map((id) => (
           <noscript key={id}>

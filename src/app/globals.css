@@ -2,30 +2,30 @@
 
 
 :root {
-  --ivory: #faf7f0;
-  --paper: #fffdf8;
-  --petrol: #073b31;
-  --petrol-2: #0c4a3e;
-  --ink: #102e2b;
-  --muted: #4b635e;
-  --mint: #b6f5d7;
-  --mint-soft: #e3f8ec;
-  --green: #1d8a5f;          /* logo “Namma” (large text only) */
-  --clay: #b5452a;           /* terracotta accent: primary buttons, numbers (5.1:1 on ivory, 5.5:1 with white) */
-  --clay-2: #9a3920;         /* hover, and clay text on clay-soft (5.9:1) */
-  --clay-soft: #fbe6dc;      /* warm card fills */
-  --marigold: #f4b400;       /* logo accent: shapes only */
-  --marigold-text: #8a5a00;  /* marigold for text on ivory (5.5:1) */
-  --marigold-soft: #ffe08a;  /* highlighter behind dark text */
-  /* Marigold rule. Text: place names only (“Bengaluru”, “in Bengaluru”). Shapes: the brand stripe,
-     the logo accent and one filled control, the floating Call button. Never on any other button or fill. */
-  --line: rgba(16, 46, 43, 0.14);
-  --line-strong: rgba(16, 46, 43, 0.38);
+  /* Palette: neutral white/grey with one red for actions and deep green for WhatsApp (variable names kept from the old palette). */
+  --ivory: #ffffff;          /* page background */
+  --paper: #ffffff;          /* cards */
+  --petrol: #4a4a4a;         /* dark surfaces: top bar, dark buttons; also links (8.6:1 with white) */
+  --petrol-2: #3a3a3a;
+  --ink: #171717;            /* headings and main text */
+  --body: #404040;           /* body copy */
+  --muted: #525252;          /* secondary text (7.8:1 on white) */
+  --mint: #fda29b;           /* soft red: focus ring and accents on dark */
+  --mint-soft: #fafafa;      /* light grey fills and section bands */
+  --green: #047857;          /* logo “Namma”, WhatsApp (5.5:1 with white) */
+  --clay: #d92d20;           /* red: primary buttons, Call, numbers (4.8:1 with white) */
+  --clay-2: #b42318;         /* hover, and red text on tinted fills */
+  --clay-soft: #fef3f2;      /* pale red tint */
+  --marigold: #d92d20;       /* brand stripe and Call pill (was marigold) */
+  --marigold-text: #d92d20;  /* place names (“Bengaluru”) */
+  --marigold-soft: #fef3f2;  /* highlighter behind dark text */
+  --line: #e5e5e5;
+  --line-strong: #949494;    /* input borders: darker than the reference's #d4d4d4 to keep 3:1 contrast */
   --error: #b42318;
   --radius: 16px;
   --radius-lg: 24px;
-  --bar-space: calc(84px + env(safe-area-inset-bottom));
-  --font: var(--font-instrument), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bar-space: calc(16px + env(safe-area-inset-bottom)); /* room below content for the floating buttons */
+  --font: var(--font-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 *,
@@ -36,7 +36,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: var(--bar-space); 
 body {
   margin: 0;
   background: var(--ivory);
-  color: var(--ink);
+  color: var(--body);
   font: 400 1.0625rem/1.55 var(--font);
   -webkit-font-smoothing: antialiased;
 }
@@ -67,11 +67,11 @@ p:last-child { margin-bottom: 0; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
 
 /* ---------- Type ---------- */
-.h1, .h2, .h3 { color: var(--petrol); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 0.4em; }
+.h1, .h2, .h3 { color: var(--ink); font-weight: 700; letter-spacing: -0.025em; margin: 0 0 0.4em; }
 .h1 { font-size: clamp(2.1rem, 9vw, 3.6rem); line-height: 1.03; }
 .h2 { font-size: clamp(1.45rem, 5.6vw, 2rem); line-height: 1.12; }
 .h3 { font-size: 1.2rem; line-height: 1.2; }
-.lede { font-size: clamp(1.06rem, 4.2vw, 1.25rem); line-height: 1.4; color: var(--ink); }
+.lede { font-size: clamp(1.06rem, 4.2vw, 1.25rem); line-height: 1.4; color: var(--body); }
 .muted { color: var(--muted); }
 .center { text-align: center; }
 .prose > * { max-width: 68ch; }
@@ -88,7 +88,7 @@ p:last-child { margin-bottom: 0; }
   border: 1.5px solid var(--clay); border-radius: 14px;
   background: var(--clay); color: #fff;
   font: 650 1.0625rem/1.2 var(--font); text-decoration: none; cursor: pointer;
-  box-shadow: 0 6px 16px rgba(154, 57, 32, 0.22);
+  box-shadow: 0 6px 16px rgba(180, 35, 24, 0.22);
   transition: background-color 0.15s;
 }
 .btn:hover { background: var(--clay-2); border-color: var(--clay-2); }
@@ -100,7 +100,7 @@ p:last-child { margin-bottom: 0; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
 /* ---------- Header ---------- */
-.site-header { position: relative; z-index: 20; background: var(--ivory); border-top: 4px solid var(--marigold); }
+.site-header { position: relative; z-index: 20; background: var(--ivory); }
 .site-header__inner { display: flex; align-items: center; gap: 12px; min-height: 68px; }
 .brand {
   margin-right: auto; display: flex; align-items: center; gap: 8px; padding: 4px 0;
@@ -122,7 +122,7 @@ p:last-child { margin-bottom: 0; }
 .site-nav {
   position: absolute; left: 0; right: 0; top: 100%;
   background: var(--ivory); border-bottom: 1px solid var(--line);
-  box-shadow: 0 16px 30px rgba(16, 46, 43, 0.12);
+  box-shadow: 0 16px 30px rgba(23, 23, 23, 0.12);
 }
 .site-nav ul { list-style: none; margin: 0; padding-block: 8px 16px; }
 .site-nav a {
@@ -140,56 +140,55 @@ p:last-child { margin-bottom: 0; }
 .offer {
   background: var(--clay-soft); color: var(--petrol);
   border-radius: 18px; padding: 14px 18px 12px;
-  box-shadow: 0 10px 24px rgba(154, 57, 32, 0.12);
+  box-shadow: 0 10px 24px rgba(180, 35, 24, 0.12);
 }
 .offer p { margin: 0; }
 .offer__price { display: flex; align-items: center; gap: 14px; }
 .offer__amount {
   font-size: clamp(2.4rem, 11vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1;
-  padding-right: 14px; border-right: 1.5px solid rgba(154, 57, 32, 0.4); color: var(--clay-2);
+  padding-right: 14px; border-right: 1.5px solid rgba(180, 35, 24, 0.4); color: var(--clay-2);
 }
 .offer__label { font-size: 1.2rem; font-weight: 650; line-height: 1.1; max-width: 7.5em; }
 .offer__note {
-  margin-top: 10px !important; padding-top: 8px; border-top: 1px solid rgba(154, 57, 32, 0.22);
+  margin-top: 10px !important; padding-top: 8px; border-top: 1px solid rgba(180, 35, 24, 0.22);
   font-size: 0.98rem; color: var(--ink);
 }
 .offer--inline { display: inline-block; margin-top: 4px; }
 
-/* Christmas special (until 25 Dec): blush coupon with a dashed red edge, holly, "Christmas special | Ends 25 Dec",
-   then "₹150 OFF | your first repair". */
-.offer.offer--xmas {
+/* Seasonal promo card (now: New Year): midnight-blue coupon with a dashed edge, gold sparkles,
+   "New Year special | Ends 1 Jan", then "₹150 OFF | your first repair". */
+.offer.offer--promo {
   margin-top: 4px; padding: 12px 16px 14px; border: 2px dashed rgba(255, 255, 255, 0.45); border-radius: 16px;
-  color: #fff; box-shadow: 0 12px 26px rgba(162, 13, 38, 0.3);
+  color: #fff; box-shadow: 0 12px 26px rgba(23, 23, 23, 0.32);
   background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.2px, transparent 1.8px) 0 0 / 26px 22px,
-    linear-gradient(135deg, #d4163a, #a20d26);
+    radial-gradient(circle, rgba(253, 162, 155, 0.28) 1.1px, transparent 1.7px) 0 0 / 26px 22px,
+    linear-gradient(135deg, #4a4a4a, #333333);
 }
-.offer--xmas .offer__top {
+.offer--promo .offer__top {
   display: flex; align-items: center; gap: 8px; margin: 0 0 6px !important;
-  font-size: 0.85rem; color: #ffe9a8; white-space: nowrap;
+  font-size: 0.85rem; color: #fda29b; white-space: nowrap;
 }
-.offer__holly { width: 26px; height: 20px; flex: none; }
-.offer__holly circle { stroke: #fff; stroke-width: 1.2; }
-.offer--xmas .offer__tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
-.offer--xmas .offer__tag .icon { width: 17px; height: 17px; }
-.offer--xmas .offer__ends {
+.offer__spark { width: 26px; height: 20px; flex: none; }
+.offer--promo .offer__tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.offer--promo .offer__tag .icon { width: 17px; height: 17px; }
+.offer--promo .offer__ends {
   margin-left: auto; padding-left: 12px; border-left: 1.5px solid rgba(255, 255, 255, 0.45);
   color: #fff; font-weight: 500;
 }
-.offer.offer--xmas .offer__price { gap: 12px; }
-.offer.offer--xmas .offer__amount {
+.offer.offer--promo .offer__price { gap: 12px; }
+.offer.offer--promo .offer__amount {
   color: #fff; font-weight: 800; text-transform: uppercase; white-space: nowrap;
   border-right: 1.5px solid rgba(255, 255, 255, 0.45);
 }
-.offer.offer--xmas .offer__label { max-width: none; color: #fff; font-weight: 600; }
-/* While the Christmas card is up, the hero button turns Christmas green. */
-.xmas-cta { background: #0d5c3f; border-color: #0d5c3f; box-shadow: 0 8px 20px rgba(13, 92, 63, 0.35); }
-.xmas-cta:hover { background: #094a32; border-color: #094a32; }
+.offer.offer--promo .offer__label { max-width: none; color: #fff; font-weight: 600; }
+/* While the promo card is up, the hero button turns deep green so it isn't outshone by the card. */
+.promo-cta { background: #047857; border-color: #047857; box-shadow: 0 8px 20px rgba(4, 120, 87, 0.35); }
+.promo-cta:hover { background: #065f46; border-color: #065f46; }
 @media (max-width: 400px) {
-  .offer--xmas .offer__top { gap: 6px; font-size: 0.74rem; }
-  .offer--xmas .offer__tag { letter-spacing: 0.02em; }
-  .offer--xmas .offer__ends { padding-left: 8px; }
-  .offer__holly { width: 22px; height: 17px; }
+  .offer--promo .offer__top { gap: 6px; font-size: 0.74rem; }
+  .offer--promo .offer__tag { letter-spacing: 0.02em; }
+  .offer--promo .offer__ends { padding-left: 8px; }
+  .offer__spark { width: 22px; height: 17px; }
 }
 
 /* ---------- Sections ---------- */
@@ -318,7 +317,7 @@ p:last-child { margin-bottom: 0; }
 .ledger {
   width: min(100%, 340px); padding: 18px 18px 16px;
   background: #fff; border: 1px solid var(--line); border-radius: 18px;
-  box-shadow: 0 16px 34px rgba(16, 46, 43, 0.12);
+  box-shadow: 0 16px 34px rgba(23, 23, 23, 0.12);
 }
 .ledger p { margin: 0; }
 .ledger__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
@@ -329,7 +328,7 @@ p:last-child { margin-bottom: 0; }
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 .is-s2 .ledger__status { background: var(--mint); }
-.is-s3 .ledger__status { background: #f3ece4; color: var(--muted); }
+.is-s3 .ledger__status { background: #fafafa; color: var(--muted); }
 .ledger__row {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 50px; padding-block: 8px; border-top: 1px dashed var(--line); font-size: 0.98rem; line-height: 1.25;
@@ -391,7 +390,7 @@ p:last-child { margin-bottom: 0; }
 .perks-section { padding-top: 16px; }
 .ticker {
   overflow: hidden; background: var(--clay-soft); color: var(--clay-2);
-  border-block: 1px solid rgba(154, 57, 32, 0.14);
+  border-block: 1px solid rgba(180, 35, 24, 0.14);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
   mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
@@ -543,10 +542,10 @@ p:last-child { margin-bottom: 0; }
 }
 .field select {
   appearance: none; -webkit-appearance: none; padding-right: 44px;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23073b31' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 20px no-repeat;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 20px no-repeat;
 }
-.field select:disabled { color: var(--muted); background-color: #f3f1ea; }
-.field input::placeholder { color: #7a8b87; }
+.field select:disabled { color: var(--muted); background-color: #fafafa; }
+.field input::placeholder { color: #6b6b6b; }
 .field input:focus,
 .field select:focus { outline: none; border-color: var(--petrol); box-shadow: 0 0 0 3px var(--mint); }
 .field [aria-invalid='true'] { border-color: var(--error); }
@@ -563,71 +562,57 @@ p:last-child { margin-bottom: 0; }
   background: var(--clay-soft); color: var(--clay-2); font-size: 0.8rem; font-weight: 700; vertical-align: 1px;
 }
 
-/* ---------- Floating contact bar ---------- */
+/* ---------- Floating contact buttons (all screens): round WhatsApp above a terracotta Call pill ---------- */
 .contact-bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
   pointer-events: none;
   transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
 }
-/* Hidden while the on-screen keyboard is likely open, so it can't cover fields or buttons. */
-.typing .contact-bar {
-  transform: translateY(110%); opacity: 0; visibility: hidden;
+/* Step aside while the on-screen keyboard is likely open, and while the footer (which repeats these) is in view. */
+.typing .contact-bar,
+.footer-in-view .contact-bar {
+  transform: translateY(24px); opacity: 0; visibility: hidden;
   transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
 }
-.contact-bar a { -webkit-tap-highlight-color: transparent; }
-/* Docked to the bottom edge like an app tab bar; the petrol runs behind the iPhone home indicator.
-   The terracotta top edge ties the bar to the accent and keeps it distinct from the petrol
-   footer and panels scrolling under it. */
-.contact-bar__inner {
-  pointer-events: auto;
-  display: grid; grid-template-columns: 1fr 84px 1fr; align-items: start;
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--petrol); border-top: 2px solid var(--clay);
-}
-.contact-bar__side {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  height: 58px; padding: 0 6px;
-  color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.1;
-}
-.contact-bar__side .icon { width: 20px; height: 20px; color: #f4a58a; transition: transform 0.12s ease; }
-/* Pressed feedback */
-.contact-bar__side { transition: background-color 0.12s ease; }
-.contact-bar__side:active { background: var(--petrol-2); }
-.contact-bar__side:active .icon { transform: scale(0.88); }
-.contact-bar__call {
-  position: relative; justify-self: center; margin-top: -18px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  width: 62px; height: 62px; border-radius: 50%;
-  background: var(--marigold); color: var(--petrol); text-decoration: none; font-size: 0.75rem; font-weight: 700;
-  box-shadow: 0 0 0 4px var(--petrol), 0 0 0 6px rgba(250, 247, 240, 0.9), 0 6px 14px rgba(7, 59, 49, 0.3);
+.contact-bar__inner { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.contact-bar a { pointer-events: auto; -webkit-tap-highlight-color: transparent; text-decoration: none; }
+.contact-bar__wa {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-right: 6px; border-radius: 50%;
+  background: #047857; color: #fff; box-shadow: 0 8px 20px rgba(4, 120, 87, 0.35);
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
-.contact-bar__call .icon { width: 22px; height: 22px; }
-.contact-bar__call:active { transform: scale(0.93); background: #e0a500; }
+.contact-bar__wa .icon { width: 28px; height: 28px; stroke-width: 1.9; }
+.contact-bar__call {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  height: 50px; padding: 0 20px 0 18px; border-radius: 999px;
+  background: var(--clay); color: #fff; font-size: 1rem; font-weight: 750; letter-spacing: 0.01em; white-space: nowrap;
+  box-shadow: 0 0 0 6px rgba(217, 45, 32, 0.16), 0 10px 22px rgba(180, 35, 24, 0.32);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.contact-bar__call .icon { width: 20px; height: 20px; }
+.contact-bar__wa:active, .contact-bar__call:active { transform: scale(0.95); }
 @media (hover: hover) {
-  .contact-bar__side:hover { background: var(--petrol-2); }
-  .contact-bar__call:hover { background: #e0a500; }
+  .contact-bar__wa:hover { background: #065f46; }
+  .contact-bar__call:hover { background: var(--clay-2); }
 }
-/* Light ripple: two soft rings drifting out from the Call button. */
-.contact-bar__call::before,
+/* Soft pulse in the halo around the Call pill. */
 .contact-bar__call::after {
-  content: ''; position: absolute; inset: 0; border-radius: 50%;
-  border: 2px solid var(--marigold); opacity: 0; pointer-events: none;
-  animation: call-ripple 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  content: ''; position: absolute; inset: -6px; border-radius: 999px; pointer-events: none;
+  border: 2px solid rgba(217, 45, 32, 0.35); opacity: 0;
+  animation: call-halo 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
 }
-.contact-bar__call::after { animation-delay: 1.4s; }
-@keyframes call-ripple {
-  0% { transform: scale(1); opacity: 0.55; }
-  70%, 100% { transform: scale(1.55); opacity: 0; }
+@keyframes call-halo {
+  0% { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(1.12, 1.35); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contact-bar__call::before, .contact-bar__call::after { animation: none; }
+  .contact-bar__call::after { animation: none; }
 }
-.contact-bar__side:focus-visible { outline-color: #f4a58a; outline-offset: -3px; }
-/* Layered ring so the Call focus shows on the bar and on the page behind it. */
-.contact-bar__call:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 4px var(--petrol), 0 0 0 7px #f4a58a, 0 0 0 9px var(--petrol);
+.contact-bar__wa:focus-visible, .contact-bar__call:focus-visible {
+  outline: 3px solid var(--petrol); outline-offset: 3px;
+}
+@media (min-width: 860px) {
+  .contact-bar { right: 24px; bottom: 24px; }
 }
 
 /* ---------- Callback dialog ---------- */
@@ -635,9 +620,9 @@ p:last-child { margin-bottom: 0; }
   width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
   padding: 0; border: 0; border-radius: var(--radius-lg);
   background: var(--ivory); color: var(--ink);
-  box-shadow: 0 24px 60px rgba(16, 46, 43, 0.3);
+  box-shadow: 0 24px 60px rgba(23, 23, 23, 0.3);
 }
-.dialog::backdrop { background: rgba(16, 46, 43, 0.55); backdrop-filter: blur(2px); }
+.dialog::backdrop { background: rgba(23, 23, 23, 0.55); backdrop-filter: blur(2px); }
 .dialog__body { position: relative; padding: 26px 22px 22px; }
 .dialog__body .h2 { padding-right: 40px; }
 .dialog__close {
@@ -737,46 +722,12 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- Wide screens: split layouts ---------- */
 @media (min-width: 860px) {
-  /* Desktop: the phone bar becomes a floating stack in the bottom-right corner,
-     Callback and WhatsApp pills above the round marigold Call. */
   :root { --bar-space: 0px; }
   html { scroll-padding-top: 96px; }
   /* The main row stays in view: the brand stripe (4px) and top strip (40px) scroll away, the 80px row sticks.
      Tabbing into the hidden strip brings it back. */
   .site-header { position: sticky; top: -44px; box-shadow: 0 1px 0 var(--line); }
   .site-header:has(.topbar :focus-visible) { top: 0; }
-  .contact-bar { left: auto; right: 24px; bottom: 24px; }
-  .footer-in-view .contact-bar {
-    transform: translateY(24px); opacity: 0; visibility: hidden;
-    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
-  }
-  .contact-bar__inner {
-    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
-    padding: 0; background: none; border: 0;
-  }
-  /* Callback and WhatsApp are round icons; their names slide out to the left on hover or keyboard focus. */
-  .contact-bar__side {
-    position: relative; flex: none; width: 48px; height: 48px; padding: 0; border-radius: 50%;
-    background: var(--paper); color: var(--petrol); font-size: 0.92rem; font-weight: 650;
-    border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(16, 46, 43, 0.16);
-  }
-  .contact-bar__side > span {
-    position: absolute; right: calc(100% + 10px); top: 50%; padding: 6px 12px; border-radius: 999px;
-    background: var(--petrol); color: #fff; white-space: nowrap; pointer-events: none;
-    opacity: 0; transform: translate(6px, -50%); transition: opacity 0.15s ease, transform 0.15s ease;
-  }
-  .contact-bar__side:hover > span, .contact-bar__side:focus-visible > span { opacity: 1; transform: translate(0, -50%); }
-  .contact-bar__side .icon { color: var(--clay); }
-  .contact-bar__side--wa { order: -1; }
-  .contact-bar__side .icon { width: 22px; height: 22px; }
-  .contact-bar__side:active, .contact-bar__side:hover { background: var(--clay-soft); }
-  .contact-bar__side:focus-visible { outline-color: var(--petrol); outline-offset: 2px; }
-  .contact-bar__call {
-    order: 1; margin: 4px 0 0; width: 64px; height: 64px;
-    box-shadow: 0 0 0 4px var(--paper), 0 10px 24px rgba(16, 46, 43, 0.28);
-  }
-  .contact-bar__call:focus-visible { box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--petrol); }
-
   .header-phone {
     display: inline-flex; align-items: center; margin-right: 4px;
     color: var(--petrol); text-decoration: none; white-space: nowrap;
@@ -863,7 +814,7 @@ p:last-child { margin-bottom: 0; }
   .form-card {
     max-width: 520px; margin-top: 32px; padding: 28px;
     background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg);
-    box-shadow: 0 12px 32px rgba(16, 46, 43, 0.06);
+    box-shadow: 0 12px 32px rgba(23, 23, 23, 0.06);
   }
 
   .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start; }
@@ -913,7 +864,7 @@ p:last-child { margin-bottom: 0; }
 }
 .dialog:focus { outline: none; }
 
-/* Christmas card: room for the tag row in every hero variant (kept last so it wins). */
+/* Promo card: room for the tag row in every hero variant (kept last so it wins). */
 @media (min-width: 860px) { .app-hero__panel { min-height: 470px; } }
 @media (max-width: 859px) { .page-hero--local .page-hero__media { flex-basis: 80px; } }
 
@@ -921,13 +872,13 @@ p:last-child { margin-bottom: 0; }
 .band { padding-bottom: 40px; }
 .band + .section { padding-top: 40px; }
 .band--white { background: #fff; border-block: 1px solid var(--line); }
-.band--sage { background: #edf4ef; }
+.band--sage { background: #fafafa; }
 .band--petrol { background: var(--petrol); color: rgba(255, 255, 255, 0.86); }
 .band--petrol .h2 { color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .band--petrol .muted { color: rgba(255, 255, 255, 0.8); }
 .band__icon { width: 28px; height: 28px; color: var(--mint); flex: none; }
 .band__place { color: var(--marigold); }
-.panel--cta { background: var(--clay-soft); border-color: rgba(154, 57, 32, 0.18); }
+.panel--cta { background: var(--clay-soft); border-color: rgba(180, 35, 24, 0.18); }
 @media (min-width: 860px) {
   .band { padding-bottom: 56px; }
   .band + .section { padding-top: 56px; }
@@ -937,7 +888,7 @@ p:last-child { margin-bottom: 0; }
 main:has(> .band:last-child) + .site-footer { margin-top: 0; }
 main > .band:last-child { border-bottom: 0; }
 
-/* ---------- Christmas: limited visit slots note ---------- */
+/* ---------- Promo: limited visit slots note ---------- */
 .slots {
   display: flex; align-items: center; gap: 7px; margin: 10px 0 0; max-width: 420px;
   font-size: 0.9rem; font-weight: 600; color: var(--petrol);
@@ -945,10 +896,10 @@ main > .band:last-child { border-bottom: 0; }
 .slots .icon { flex: none; color: var(--clay); }
 .home-hero .slots {
   width: fit-content; margin: 12px 0 0 auto; padding: 6px 12px; border-radius: 999px;
-  background: #fff; box-shadow: 0 6px 18px rgba(16, 46, 43, 0.18); white-space: nowrap;
+  background: #fff; box-shadow: 0 6px 18px rgba(23, 23, 23, 0.18); white-space: nowrap;
 }
 .app-hero__panel .slots { color: rgba(255, 255, 255, 0.92); }
-.app-hero__panel .slots .icon { color: #f4a58a; }
+.app-hero__panel .slots .icon { color: #fda29b; }
 .slots--mob { margin: 10px 32px 0; white-space: nowrap; }
 .slots--desk { display: none; }
 @media (max-width: 859px) {
@@ -965,15 +916,15 @@ main > .band:last-child { border-bottom: 0; }
   .home-hero .slots { position: absolute; right: 48px; bottom: 36px; margin: 0; font-size: 0.95rem; padding: 8px 16px; }
 }
 
-/* Christmas card: wide enough for "Christmas special | Ends 25 Dec" on one line (kept last so it wins). */
-.offer.offer--xmas { max-width: 420px; }
-.home-hero__cta.xmas-cta { max-width: 420px; }
+/* Promo card: wide enough for "New Year special | Ends 1 Jan" on one line (kept last so it wins). */
+.offer.offer--promo { max-width: 420px; }
+.home-hero__cta.promo-cta { max-width: 420px; }
 @media (max-width: 360px) {
-  .offer__holly { display: none; }
-  .offer.offer--xmas { padding-inline: 12px; }
-  .offer--xmas .offer__top { gap: 5px; }
-  .offer.offer--xmas .offer__amount { font-size: 1.8rem; padding-right: 10px; }
-  .offer.offer--xmas .offer__price { gap: 10px; }
+  .offer__spark { display: none; }
+  .offer.offer--promo { padding-inline: 12px; }
+  .offer--promo .offer__top { gap: 5px; }
+  .offer.offer--promo .offer__amount { font-size: 1.8rem; padding-right: 10px; }
+  .offer.offer--promo .offer__price { gap: 10px; }
 }
 
 /* Home hero, phones: the room scene fills the hero; a cream fade keeps the text readable. */
@@ -986,7 +937,7 @@ main > .band:last-child { border-bottom: 0; }
   }
   .home-hero__media::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to right, rgba(250, 247, 240, 0.9) 0%, rgba(250, 247, 240, 0.7) 42%, rgba(250, 247, 240, 0) 72%);
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 42%, rgba(255, 255, 255, 0) 72%);
   }
 }
 
@@ -1002,8 +953,1161 @@ main > .band:last-child { border-bottom: 0; }
 
 /* Footer credit: sits after the copyright, wraps to its own line on narrow phones. */
 .site-footer__small { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.site-footer__credit a { color: #fff; text-decoration: underline; text-decoration-color: rgba(182, 245, 215, 0.5); text-underline-offset: 3px; }
+.site-footer__credit a { color: #fff; text-decoration: underline; text-decoration-color: rgba(253, 162, 155, 0.5); text-underline-offset: 3px; }
 .site-footer__credit a:hover { text-decoration-color: var(--mint); }
 
 /* Home page: no area links in the footer (they stay in the HTML so server and browser markup match). */
 body:has(.home-hero) .site-footer__area { display: none; }
+
+/* ---------- Home hero: request-a-visit form (mobile + appliance, sent to Telegram) ---------- */
+.hero-form {
+  position: relative; display: grid; gap: 12px; max-width: 420px; margin-top: 16px; padding: 16px 16px 14px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(23, 23, 23, 0.12);
+}
+.hero-form__title { margin: 0; font-size: 1.12rem; font-weight: 750; color: var(--petrol); letter-spacing: -0.01em; }
+.hero-form__fields { display: grid; gap: 12px; }
+.hero-form .field label { font-size: 0.9rem; }
+.hero-form .btn .icon { margin-left: 2px; }
+.hero-form__fine { margin: 0; font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+.hero-form--done { gap: 8px; outline: none; }
+.hero-form--done p { margin: 0; }
+.hero-form--done .done-mark { margin: 0 0 2px; }
+@media (min-width: 360px) {
+  .hero-form__fields { grid-template-columns: 1.15fr 1fr; }
+}
+@media (min-width: 860px) {
+  .hero-form { margin-top: 20px; padding: 20px 20px 16px; }
+}
+
+/* Hero form, tight and crisp: compact fields (46px, still easy to tap), small labels, short fine print. */
+.hero-form { gap: 10px; padding: 14px 14px 12px; border-radius: 14px; }
+.hero-form__title { font-size: 1.02rem; }
+.hero-form__fields { gap: 10px; }
+.hero-form .field { gap: 4px; }
+.hero-form .field label { font-size: 0.82rem; font-weight: 650; color: var(--muted); }
+.hero-form .field input,
+.hero-form .field select { min-height: 46px; border-radius: 10px; font-size: 0.98rem; }
+.hero-form .field select { background-position: right 12px center; padding-right: 38px; }
+.hero-form .field__error { font-size: 0.82rem; }
+.hero-form .btn { min-height: 48px; border-radius: 12px; font-size: 1rem; }
+.hero-form__fine { font-size: 0.76rem; text-align: center; }
+
+/* ---------- Home hero, reference layout: eyebrow, headline with accent, appliance icons, trust points, form ---------- */
+.home-hero__eyebrow { margin: 0 0 8px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay); }
+.home-hero .home-hero__title { max-width: 11em; font-size: clamp(2rem, 8.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; }
+.home-hero__accent { color: var(--clay); }
+.home-hero .lede { max-width: 19em; margin: 10px 0 0; font-size: 1rem; }
+.home-hero__ask { margin: 16px 0 8px; font-size: 0.9rem; font-weight: 750; color: var(--ink); }
+.hero-apps { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.hero-apps a { display: grid; justify-items: center; gap: 6px; font-size: 0.84rem; font-weight: 650; color: var(--ink); text-decoration: none; }
+.hero-apps__icon {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 12px rgba(23, 23, 23, 0.08); color: var(--petrol);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.hero-apps__icon .icon { width: 26px; height: 26px; }
+.hero-apps a:hover .hero-apps__icon { border-color: var(--clay); transform: translateY(-2px); }
+.hero-apps a:focus-visible { outline: none; }
+.hero-apps a:focus-visible .hero-apps__icon { box-shadow: 0 0 0 3px var(--mint); border-color: var(--petrol); }
+.hero-points { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.86rem; font-weight: 600; }
+.hero-points li { display: inline-flex; align-items: center; gap: 6px; }
+.hero-points .icon { color: var(--clay); width: 16px; height: 16px; }
+.home-hero .offer--hero { margin-top: 16px; }
+.home-hero .hero-form { margin-top: 14px; }
+
+/* Limited slots pill, tightened. */
+.home-hero .slots { gap: 6px; padding: 5px 12px; font-size: 0.8rem; font-weight: 600; }
+.home-hero .slots .icon { width: 14px; height: 14px; }
+
+@media (min-width: 860px) {
+  .home-hero .home-hero__title { font-size: clamp(2.5rem, 4.2vw, 3.3rem); }
+  .home-hero .lede { max-width: 27em; font-size: 1.06rem; }
+  .home-hero__copy { padding-block: 36px 40px; }
+  /* Form on one row: mobile | appliance | button. */
+  .hero-form { grid-template-columns: 1.15fr 1fr auto; column-gap: 10px; align-items: end; max-width: 560px; }
+  .hero-form__title, .hero-form__fine, .hero-form .form__status { grid-column: 1 / -1; }
+  .hero-form__fields { display: contents; }
+  .hero-form .btn { padding-inline: 18px; }
+  .hero-form__fine { text-align: left; }
+  .home-hero .slots { bottom: 28px; right: 36px; padding: 6px 14px; font-size: 0.84rem; }
+}
+@media (max-width: 859px) {
+  /* The taller phone hero puts text across the busy part of the photo: a stronger fade keeps it readable. */
+  .home-hero__media::after {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 55%, rgba(255, 255, 255, 0.45) 82%, rgba(255, 255, 255, 0.1) 100%);
+  }
+  .home-hero__accent { white-space: nowrap; } /* "Appliance repair / at your doorstep" */
+  .hero-points { gap: 6px 14px; font-size: 0.84rem; }
+}
+
+/* ---------- Home hero photo: technician with fridge, washer and AC (wide image, 1914×822) ---------- */
+@media (max-width: 859px) {
+  /* Phones: a short banner above the text, framed on the appliances and the technician. */
+  .home-hero__media { position: relative; top: auto; right: auto; bottom: auto; width: 100%; height: 190px; background: #fafafa; }
+  .home-hero__media img {
+    position: static; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 84% 60%;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .home-hero__media::after { content: none; }
+  .home-hero__copy { padding-top: 18px; }
+}
+@media (min-width: 860px) {
+  /* Desktop: the hero keeps the content width (1120px) and takes the photo's wall colour; the photo sits
+     bottom-right, sized so the appliances stay clear of the text column, and its edges fade into the wall. */
+  .home-hero { background: #fafafa; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .home-hero__media { inset: 0; width: auto; }
+  .home-hero__media img {
+    position: absolute; right: 0; bottom: 0; width: min(82%, 1000px); height: auto; max-width: none;
+    object-fit: fill; border-radius: 0 0 var(--radius-lg) 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%);
+    mask-image: linear-gradient(to right, transparent, #000 16%);
+  }
+  .home-hero .hero-form { max-width: 540px; }
+}
+@media (min-width: 860px) {
+  /* Fade the photo's top and left edges into the wall colour so no seam shows. */
+  .home-hero__media img {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 22%);
+    mask-composite: intersect;
+  }
+  .home-hero { background: #fafafa; }
+}
+@media (min-width: 860px) {
+  /* Photo lifted off the bottom edge; its floor fades out so it doesn't end on a hard line. */
+  .home-hero__media img {
+    bottom: 72px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 22%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 22%, #000 90%, transparent);
+  }
+}
+@media (min-width: 860px) {
+  /* Balance the two sides: photo at the top right, the promo card beneath it, so the left column
+     (and the hero) is shorter and there's no empty band above the photo. */
+  .home-hero__media img { top: 28px; bottom: auto; }
+  .home-hero .offer--hero {
+    position: absolute; right: 40px; bottom: 36px; z-index: 1; width: 420px; margin: 0;
+  }
+  .home-hero .slots { position: static; width: fit-content; margin: 12px 0 0; }
+}
+@media (min-width: 860px) and (max-width: 1179px) {
+  /* Narrow laptops: not enough room beside the form, so the promo card stays in the left column. */
+  .home-hero .offer--hero { position: static; width: auto; max-width: 420px; margin-top: 16px; }
+}
+
+/* ---------- Home hero booking card: offer header + visit form as one card ---------- */
+.hero-offer { margin-top: 16px; max-width: 460px; border-radius: 14px; box-shadow: 0 16px 34px rgba(23, 23, 23, 0.16); }
+.hero-offer .offer.offer--promo.offer--attached {
+  max-width: none; margin: 0; padding: 10px 14px 10px; border-radius: 14px 14px 0 0; border-bottom: 0; box-shadow: none;
+}
+.hero-offer .offer--attached .offer__top { margin: 0 0 2px !important; font-size: 0.74rem; }
+.hero-offer .offer.offer--attached .offer__amount { font-size: 1.75rem; padding-right: 10px; }
+.hero-offer .offer.offer--attached .offer__label { font-size: 0.98rem; }
+.hero-offer .offer.offer--attached .offer__price { gap: 10px; }
+.hero-offer .hero-form { margin-top: 0; max-width: none; border-radius: 0 0 14px 14px; border-top: 0; box-shadow: none; }
+.hero-offer .hero-form:first-child { border-radius: 14px; border-top: 1px solid var(--line); } /* no offer running */
+.home-hero .slots { margin: 14px 0 0; }
+@media (min-width: 860px) {
+  /* Inside the card the form keeps the compact two-field layout with a full-width button. */
+  .hero-offer .hero-form { grid-template-columns: 1fr; }
+  .hero-offer .hero-form__fields { display: grid; grid-template-columns: 1.15fr 1fr; }
+  .hero-offer .hero-form__fine { text-align: center; }
+  .home-hero .slots { position: static; width: fit-content; }
+}
+@media (min-width: 1000px) and (max-width: 1199.98px) {
+  /* Small laptops: everything else on the left; the booking card on the right, over the photo, ending just
+     left of the technician so his thumbs-up sits beside the form (he starts at ~84% of the hero width). */
+  /* The photo sits at the very top (light top fade keeps the AC crisp). The card sits low on the right,
+     so it only overlaps the bottom fifth of the fridge and washer and the technician's legs.
+     Photo height is ~35% of the hero width; the min-height keeps the card's top at ~80% of it. */
+  .home-hero__copy { min-height: min(calc(28vw + 330px), 646px); }
+  .home-hero__media img {
+    top: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
+  }
+  .hero-offer { position: absolute; top: auto; bottom: 36px; right: 40px; z-index: 1; width: 400px; margin: 0; }
+}
+
+/* ---------- Wide screens (1200px+): room scene with the booking card standing between the appliances and the technician ----------
+   The scene image (1774x887, homepage-hero-room-1774.webp, from hero_bg.png with the oven painted out) fills the whole 1120px hero (560px tall).
+   In image coordinates the AC runs 35-58%, the washer 26-38% and the fridge 39-54%, with clear wall (the oven was painted out)
+   before the technician (78-98%). The 300px card stands on that wall, between the fridge and the technician's thumbs-up.
+   The washer reaches under the text column, so the title and the points row wrap early to stay on the plain wall. */
+@media (min-width: 1200px) {
+  .home-hero {
+    max-width: min(1120px, calc(100% - 48px)); background: #ebe5df;
+  }
+  /* Height follows the text column; the min-height only keeps room for the booking card (~380px + 22px below). */
+  .home-hero__copy { position: static; min-height: 560px; padding-block: 28px 28px; }
+  .home-hero .home-hero__title { max-width: 390px; font-size: clamp(2.6rem, 3.4vw, 3.1rem); }
+  .home-hero .lede { max-width: 420px; }
+  .home-hero .hero-points { max-width: 270px; }
+  .home-hero__media img {
+    top: auto; right: 0; bottom: 0; width: 100%; height: auto; border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    -webkit-mask-image: none; mask-image: none;
+  }
+  /* In the gap between the fridge and the technician (fridge top = 144px of the 560px hero).
+     Right edge at ~880px of 1120 so the technician's thumbs-up (from ~885px) stays visible. */
+  .hero-offer { position: absolute; top: 138px; bottom: auto; left: 51.8%; right: auto; z-index: 1; width: 300px; margin: 0; }
+  /* The copy is static here so the card can anchor to the hero, which puts the photo layer above the text column:
+     let clicks pass through it so the appliance links, text selection and the slots note still work. */
+  .home-hero__media { pointer-events: none; }
+  /* The photo now spans the whole hero: lift the text column above it (the card is positioned separately). */
+  .home-hero__copy > :not(.hero-offer) { position: relative; z-index: 1; }
+  .home-hero__copy > .slots { inset: auto; }
+  .hero-offer .offer.offer--attached .offer__amount { font-size: 1.45rem; padding-right: 8px; }
+  .hero-offer .offer.offer--attached .offer__label { font-size: 0.86rem; }
+  .hero-offer .offer.offer--attached .offer__price { gap: 8px; }
+  /* Narrow card: drop the decorative sparkles and tighten the top row so "Ends 1 Jan" fits. */
+  .hero-offer .offer__spark { display: none; }
+  .hero-offer .offer--attached .offer__top { gap: 6px; font-size: 0.7rem; }
+  .hero-offer .offer__tag { gap: 5px; letter-spacing: 0.02em; }
+  .hero-offer .offer__tag .icon { width: 15px; height: 15px; }
+  .hero-offer .offer__ends { padding-left: 8px; }
+}
+
+/* ---------- Desktop header: content runs end to end (the bars were already full width) ---------- */
+@media (min-width: 860px) {
+  .site-header .wrap { max-width: none; padding-inline: clamp(20px, 2.5vw, 40px); }
+}
+
+/* ---------- Header, reference style: grey strip with icon points and pills; white bar with a bold
+   two-colour name, uppercase tagline, semibold grey menu and a red Call pill ---------- */
+.brand__name { font-weight: 900; letter-spacing: -0.025em; }
+.brand__namma { color: var(--ink); }
+.brand__repair { color: var(--clay); }
+.brand__tagline { font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: #2e2e2e; font-size: 0.66rem; }
+.brand__tagline b { font-weight: 800; color: var(--clay); }
+@media (min-width: 860px) {
+  .site-header { top: -42px; border-top: 0; background: rgba(255, 255, 255, 0.96); }
+  .topbar { background: #979797; font-size: 0.875rem; } /* #6b6b6b lightened 30% toward white */
+  .topbar__inner { min-height: 42px; }
+  .topbar__note { list-style: none; padding: 0; gap: 24px; font-weight: 600; color: #fff; }
+  .topbar__note li { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .topbar__note .icon { width: 16px; height: 16px; }
+  .topbar__links { gap: 12px; align-items: center; }
+  .topbar__links a.topbar__pill {
+    gap: 6px; padding: 4px 12px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1); font-size: 0.75rem; font-weight: 600; line-height: 16px;
+  }
+  .topbar__links a.topbar__pill--wa { background: var(--green); }
+  .topbar__links a.topbar__pill:hover { text-decoration: none; background: rgba(255, 255, 255, 0.2); }
+  .topbar__links a.topbar__pill--wa:hover { background: #065f46; }
+  .topbar__links .icon { width: 14px; height: 14px; }
+
+  .site-header__inner { min-height: 75px; }
+  .brand__name { font-size: 1.5rem; }
+  .brand__tagline { font-size: 0.75rem; margin-top: 2px; }
+
+  .header-phone {
+    gap: 8px; margin: 0; padding: 10px 20px; border-radius: 9999px; background: var(--clay); color: #fff;
+    font-size: 0.875rem; font-weight: 700; box-shadow: 0 4px 14px rgba(217, 45, 32, 0.2);
+  }
+  .header-phone .icon { width: 16px; height: 16px; }
+  .header-phone__number { font-size: inherit; letter-spacing: 0; }
+  .header-phone:hover { background: var(--clay-2); }
+  .header-phone:hover .header-phone__number { text-decoration: none; }
+  .header-cta {
+    align-items: center; padding: 9px 18px; border: 1px solid var(--line-strong); border-radius: 9999px;
+    color: var(--ink); font-size: 0.875rem; font-weight: 700; text-decoration: none;
+  }
+  .header-cta:hover { border-color: var(--ink); }
+}
+@media (min-width: 1080px) {
+  .desk-nav ul { gap: 24px; }
+  .desk-nav a { padding: 8px 0; border-radius: 0; color: #404040; font-size: 0.875rem; font-weight: 600; }
+  .desk-nav a:hover { background: none; color: var(--ink); }
+  .desk-nav a[aria-current='page'] { color: var(--ink); }
+  .desk-nav a[aria-current='page']::after { left: 0; right: 0; bottom: 0; background: var(--clay); }
+  .desk-nav { margin-inline: auto; }
+  .brand { margin-right: 0; }
+}
+@media (max-width: 859px) {
+  .brand__tagline { font-size: 0.6rem; letter-spacing: 0; white-space: nowrap; }
+}
+@media (min-width: 1080px) {
+  .topbar__note { display: flex; }
+}
+@media (min-width: 1080px) and (max-width: 1279.98px) {
+  /* Not enough room for both header buttons beside the menu: keep the red Call pill. */
+  .header-cta { display: none; }
+}
+
+/* ---------- New Year card: bright sky → azure → periwinkle blues with confetti; dark text (≥4.5:1 on every stop) ---------- */
+.offer.offer--promo {
+  color: #171717; border-color: rgba(23, 23, 23, 0.22);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);
+  background:
+    radial-gradient(circle, rgba(250, 204, 21, 0.95) 1.4px, transparent 1.9px) 0 0 / 34px 26px,
+    radial-gradient(circle, rgba(236, 72, 153, 0.6) 1.2px, transparent 1.8px) 11px 9px / 41px 31px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.2px, transparent 1.8px) 23px 17px / 29px 23px,
+    linear-gradient(115deg, #7dd3fc 0%, #60a5fa 52%, #a5b4fc 100%);
+}
+.offer--promo .offer__top { color: #1e3a8a; }
+.offer--promo .offer__ends { color: #171717; font-weight: 600; border-left-color: rgba(23, 23, 23, 0.3); }
+.offer.offer--promo .offer__amount { color: #171717; border-right-color: rgba(23, 23, 23, 0.3); }
+.offer.offer--promo .offer__label { color: #171717; }
+
+/* ---------- How we work: five photo cards in a swipeable row (arrows on wider screens) ---------- */
+.how-work__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.how-work__head .muted { margin: 0; color: var(--muted); }
+.how-work__eyebrow { margin: 0 0 6px; font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--clay); }
+.how-work__nav { display: none; gap: 10px; flex: none; }
+.how-work__btn {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%;
+  background: #fff; color: var(--ink); cursor: pointer;
+}
+.how-work__btn:hover { border-color: var(--ink); }
+.how-work__prev { transform: rotate(180deg); }
+.how-work__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 16px;
+  margin: 0 -20px; padding: 4px 20px 12px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none;
+}
+.how-work__track::-webkit-scrollbar { display: none; }
+.how-work__card {
+  scroll-snap-align: start; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+}
+.how-work__img { width: 100%; height: auto; aspect-ratio: 20 / 9; object-fit: cover; }
+.how-work__body { position: relative; padding: 16px 18px 20px; }
+.how-work__num {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -34px 0 8px; position: relative;
+  border-radius: 50%; background: var(--clay); color: #fff; font-size: 0.85rem; font-weight: 800;
+  box-shadow: 0 0 0 4px #fff;
+}
+.how-work__body .h3 { margin-bottom: 6px; }
+.how-work__body p { margin: 0; font-size: 0.97rem; color: var(--body); }
+@media (min-width: 700px) {
+  .how-work__track { grid-auto-columns: calc((100% - 56px) / 2); }
+  .how-work__nav { display: flex; }
+}
+@media (min-width: 1000px) {
+  .how-work__track { grid-auto-columns: calc((100% - 72px) / 3); margin: 0; padding-inline: 0; scroll-padding-inline: 0; }
+}
+
+/* ---------- Footer, reference layout: dark CTA strip, light grey body in four columns, grey bottom bar ---------- */
+.site-footer {
+  padding: 0 0 var(--bar-space); border-top: 0; background: #f5f5f5; color: #404040; font-size: 0.875rem;
+}
+.site-footer :focus-visible { outline-color: var(--ink); }
+.site-footer__cta { background: var(--petrol); color: #fff; }
+.site-footer__cta :focus-visible { outline-color: #fff; }
+.site-footer__cta-inner { display: grid; gap: 20px; padding-block: 32px; }
+.site-footer__pill {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 4px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 9999px; background: rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.site-footer__pill .icon { width: 15px; height: 15px; }
+.site-footer__cta-title { margin: 0 0 4px; font-size: clamp(1.4rem, 5.4vw, 1.875rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+.site-footer__cta-text { margin: 0; font-size: 1rem; color: #fff; }
+.site-footer__cta-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.site-footer__btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 9999px;
+  background: #171717; color: #fff; font-size: 1rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+}
+.site-footer__btn .icon { color: #fda29b; }
+.site-footer__btn--wa { background: var(--green); }
+.site-footer__btn--wa .icon { color: #fff; }
+.site-footer__btn:hover { filter: brightness(1.15); }
+
+.site-footer__grid { gap: 30px; padding-block: 40px 36px; }
+.site-footer__brand { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; color: var(--ink); }
+.site-footer__brand img { width: 44px; height: 44px; }
+.site-footer__brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+.site-footer__brand-name { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.025em; color: var(--clay); }
+.site-footer__brand-name span { color: var(--ink); }
+.site-footer__brand-tag { margin-top: 2px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: #2e2e2e; }
+.site-footer__about > p:not(.site-footer__brand) { margin: 0 0 18px; font-size: 0.875rem; line-height: 1.65; color: #404040; }
+.site-footer__contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.8rem; color: #404040; }
+.site-footer__contact li { display: flex; align-items: center; gap: 10px; }
+.site-footer__contact .icon { width: 17px; height: 17px; color: var(--ink); }
+.site-footer__contact a { color: #2e2e2e; text-decoration: none; }
+.site-footer__contact a:hover { text-decoration: underline; }
+.site-footer__head {
+  margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink);
+}
+.site-footer__links { flex-direction: column; gap: 10px; }
+.site-footer__links a { display: inline-flex; align-items: center; gap: 6px; color: #404040; font-weight: 400; font-size: 0.875rem; }
+.site-footer__links a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--clay); }
+.site-footer__links--chev .icon { width: 15px; height: 15px; color: #737373; }
+.site-footer__chips { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.site-footer__chips a {
+  display: inline-block; padding: 4px 9px; border: 1px solid #e5e5e5; border-radius: 4px; background: #fff;
+  color: #404040; font-size: 0.75rem; text-decoration: none;
+}
+.site-footer__chips a:hover { border-color: var(--ink); color: var(--ink); }
+.site-footer__note { margin: 0; font-size: 0.75rem; color: #525252; }
+.site-footer__note a { color: var(--ink); font-weight: 600; }
+
+.site-footer__bottom { border-top: 1px solid #e5e5e5; background: rgba(229, 229, 229, 0.6); }
+.site-footer__bottom-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 20px; }
+.site-footer__bottom .site-footer__small { padding: 0; border: 0; font-size: 0.75rem; color: #404040; }
+.site-footer__credit a { color: #404040; text-decoration-color: rgba(64, 64, 64, 0.4); }
+.site-footer__credit a:hover { color: var(--ink); text-decoration-color: var(--clay); }
+.site-footer__policy { font-size: 0.75rem; color: #404040; text-decoration: none; }
+.site-footer__policy:hover { text-decoration: underline; }
+.site-footer__legal { flex-basis: 100%; margin: 4px 0 0; font-size: 0.7rem; color: #525252; text-align: center; }
+@media (min-width: 860px) {
+  .site-footer { padding-block: 0; }
+  .site-footer__cta-inner { grid-template-columns: 1fr auto; align-items: center; padding-block: 40px; }
+  .site-footer__grid { grid-template-columns: 1.9fr 1fr 1fr 1.1fr; gap: 32px; padding-block: 48px 44px; }
+  .site-footer__links { flex-direction: column; gap: 12px; }
+}
+
+/* The old footer rule ".site-footer__brand span" (soft red) is more specific than the brand classes alone. */
+.site-footer__brand .site-footer__brand-text, .site-footer__brand .site-footer__brand-name { color: var(--clay); }
+.site-footer__brand .site-footer__brand-name span { color: var(--ink); }
+.site-footer__brand .site-footer__brand-tag { color: #2e2e2e; }
+
+/* ---------- New Year card as a coupon ticket: deep-blue stub | perforation with notches | light-blue details ---------- */
+.offer.offer--promo.offer--ticket,
+.hero-offer .offer.offer--promo.offer--attached.offer--ticket {
+  --stub: 118px;
+  display: grid; grid-template-columns: var(--stub) 1fr; padding: 0; overflow: hidden;
+  border: 0; border-radius: 14px; box-shadow: none; color: #171717;
+  background:
+    radial-gradient(circle, rgba(250, 204, 21, 0.95) 1.4px, transparent 2px) 0 0 / 34px 26px,
+    radial-gradient(circle, rgba(236, 72, 153, 0.55) 1.2px, transparent 1.8px) 11px 9px / 41px 31px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.2px, transparent 1.8px) 23px 17px / 29px 23px,
+    linear-gradient(115deg, #7dd3fc 0%, #60a5fa 55%, #a5b4fc 100%);
+  /* Ticket notches on the perforation line, top and bottom. */
+  -webkit-mask:
+    radial-gradient(circle 9px at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 9px at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+/* Joined to the form below: square bottom corners and no bottom notch. */
+.hero-offer .offer.offer--promo.offer--attached.offer--ticket {
+  border-radius: 14px 14px 0 0;
+  -webkit-mask: radial-gradient(circle 9px at var(--stub) 0, transparent 98%, #000);
+  mask: radial-gradient(circle 9px at var(--stub) 0, transparent 98%, #000);
+}
+.offer--ticket p { margin: 0; }
+.ticket__stub {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 8px;
+  border-right: 2px dashed rgba(255, 255, 255, 0.75);
+  background: linear-gradient(160deg, #2563eb, #1e3a8a); color: #fff; text-align: center; line-height: 1;
+}
+.ticket__amount { font-size: 2.1rem; font-weight: 900; letter-spacing: -0.04em; }
+.ticket__off { margin-top: 4px; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.32em; text-transform: uppercase; padding-left: 0.32em; }
+.ticket__body { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 12px 16px 12px 18px; min-width: 0; }
+.ticket__tag {
+  display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #1e3a8a; white-space: nowrap;
+}
+.ticket__spark { width: 24px; height: 18px; flex: none; }
+.ticket__label { font-size: 1.25rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: #171717; }
+.ticket__ends {
+  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; margin-top: 4px !important;
+  padding: 2px 9px; border-radius: 9999px; background: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem; font-weight: 700; color: #1e3a8a;
+}
+.ticket__ends .icon { width: 13px; height: 13px; }
+/* Narrow homes for the card: phones under 400px and the 272px booking card on wide screens. */
+@media (max-width: 399px) {
+  .offer.offer--promo.offer--ticket, .hero-offer .offer.offer--promo.offer--attached.offer--ticket { --stub: 100px; }
+  .ticket__amount { font-size: 1.8rem; }
+  .ticket__label { font-size: 1.1rem; }
+}
+@media (min-width: 1200px) {
+  .hero-offer .offer.offer--promo.offer--attached.offer--ticket { --stub: 92px; }
+  .hero-offer .ticket__amount { font-size: 1.6rem; }
+  .hero-offer .ticket__off { font-size: 0.78rem; }
+  .hero-offer .ticket__body { padding: 10px 12px 10px 14px; }
+  .hero-offer .ticket__tag { font-size: 0.68rem; letter-spacing: 0.03em; gap: 4px; }
+  .hero-offer .ticket__spark { width: 18px; height: 14px; }
+  .hero-offer .ticket__label { font-size: 1rem; }
+}
+
+/* ---------- Hero booking form, v2: appliance tiles, +91 phone field with the button beside it ---------- */
+.hero-form.hero-form--v2 { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px 12px; }
+.hv__title { margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.015em; color: var(--ink); }
+.hv__label { display: block; margin: 0 0 6px; padding: 0; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.hv__apps { margin: 0; padding: 0; border: 0; min-width: 0; }
+.hv__tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hv__tile { position: relative; cursor: pointer; }
+.hv__tile input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.hv__tile-box {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 6px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+  font-size: 0.86rem; font-weight: 700; color: var(--body); transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.hv__tile-box .icon { width: 20px; height: 20px; color: var(--muted); }
+.hv__tile:hover .hv__tile-box { border-color: var(--line-strong); }
+.hv__tile input:checked + .hv__tile-box { border-color: var(--clay); background: var(--clay-soft); color: var(--clay-2); }
+.hv__tile input:checked + .hv__tile-box .icon { color: var(--clay); }
+.hv__tile input:focus-visible + .hv__tile-box { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hv__apps[aria-invalid='true'] .hv__tile-box { border-color: var(--error); }
+.hv__row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.hv__phone {
+  display: flex; align-items: center; min-width: 0; min-height: 48px;
+  border: 1.5px solid var(--line-strong); border-radius: 12px; background: #fff; overflow: hidden;
+}
+.hv__phone:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.12); }
+.hv__phone[aria-invalid='true'] { border-color: var(--error); }
+.hv__cc { align-self: stretch; display: grid; place-items: center; padding: 0 10px; border-right: 1px solid var(--line); background: #fafafa; font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+.hv__phone input { flex: 1; min-width: 0; height: 100%; padding: 0 12px; border: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--ink); }
+.hv__phone input:focus { outline: none; }
+.hv__phone input::placeholder { color: #8a8a8a; }
+.hv__submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 18px;
+  border: 0; border-radius: 9999px; background: var(--clay); color: #fff; font: inherit; font-size: 0.95rem; font-weight: 800;
+  white-space: nowrap; cursor: pointer; box-shadow: 0 6px 16px rgba(217, 45, 32, 0.25);
+}
+.hv__submit:hover { background: var(--clay-2); }
+.hv__submit:disabled { opacity: 0.7; cursor: progress; }
+.hero-form--v2 .field__error { margin: 6px 0 0; font-size: 0.8rem; }
+.hv__fine { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 5px; margin: 0; font-size: 0.74rem; color: var(--muted); text-align: center; }
+.hv__fine .icon { width: 13px; height: 13px; color: var(--green); }
+.hv__fine a { color: var(--muted); }
+
+/* ---------- Offers ticker, new palette: near-black band, white text, red icon discs and diamond separators ---------- */
+.ticker {
+  background: #171717; color: #fff; border-block: 0;
+  -webkit-mask-image: none; mask-image: none;
+}
+.ticker__item { gap: 10px; padding: 12px 0 12px 26px; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.01em; }
+.ticker__item .icon {
+  box-sizing: content-box; width: 14px; height: 14px; padding: 5px; border-radius: 50%;
+  background: var(--clay); color: #fff;
+}
+.ticker__item::after {
+  content: ''; width: 7px; height: 7px; margin-left: 26px; flex: none;
+  background: var(--clay); transform: rotate(45deg); opacity: 1;
+}
+@media (min-width: 860px) {
+  .ticker__item { padding-block: 14px; padding-left: 34px; font-size: 0.98rem; }
+  .ticker__item::after { margin-left: 34px; }
+  .ticker__item .icon { width: 15px; height: 15px; }
+}
+/* How we work carousel: the play/pause button shows on phones too (the arrows stay desktop-only). */
+.how-work__nav { display: flex; }
+.how-work__nav .how-work__btn:not(.how-work__btn--play) { display: none; }
+@media (min-width: 700px) { .how-work__nav .how-work__btn:not(.how-work__btn--play) { display: grid; } }
+.how-work__btn--play svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* Hero booking form, compact: button under the number, smaller controls, tight padding. */
+.hero-form.hero-form--v2 { gap: 9px; padding: 11px 14px 10px; }
+.hv__title { font-size: 1rem; }
+.hv__tiles { gap: 6px; }
+.hv__tile-box { min-height: 40px; gap: 5px; font-size: 0.82rem; border-radius: 10px; }
+.hv__tile-box .icon { width: 18px; height: 18px; }
+.hv__row { grid-template-columns: 1fr; gap: 7px; }
+.hv__phone { min-height: 44px; border-radius: 10px; }
+.hv__submit { min-height: 44px; width: 100%; }
+.hv__fine { font-size: 0.72rem; white-space: nowrap; }
+/* Ticket header a little shorter inside the booking card. */
+.hero-offer .ticket__body { padding-block: 8px; }
+.hero-offer .ticket__stub { padding-block: 10px; }
+.hv__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hv__note { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 600; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
+.hv__note .icon { width: 13px; height: 13px; color: var(--green); }
+
+/* ---------- Booking card stands out: lifted shadow with a thin white edge, soft glow behind it (wide screens,
+   where it sits on the photo), and a one-time fade-and-rise half a second after load ---------- */
+.hero-offer {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 8px 16px rgba(23, 23, 23, 0.1), 0 26px 52px rgba(23, 23, 23, 0.26);
+}
+@media (min-width: 1200px) {
+  .hero-offer::before {
+    content: ''; position: absolute; inset: -56px; z-index: -1; border-radius: 56px; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55) 55%, rgba(255, 255, 255, 0.18) 80%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-offer { animation: hero-card-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both; }
+}
+@keyframes hero-card-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* One soft red ripple around the Book button, once, after the card has come in. */
+@keyframes book-pulse {
+  0% { box-shadow: 0 6px 16px rgba(217, 45, 32, 0.25), 0 0 0 0 rgba(217, 45, 32, 0.5); }
+  100% { box-shadow: 0 6px 16px rgba(217, 45, 32, 0.25), 0 0 0 14px rgba(217, 45, 32, 0); }
+}
+/* A light sweep across the New Year ticket: three passes, then it stops. */
+.offer.offer--promo.offer--ticket { position: relative; }
+.offer.offer--promo.offer--ticket::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-100%);
+}
+@keyframes ticket-shine {
+  0% { transform: translateX(-100%); opacity: 1; }
+  30% { transform: translateX(100%); opacity: 1; }
+  30.01%, 100% { transform: translateX(100%); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hv__submit { animation: book-pulse 1.2s ease-out 2s 1; }
+  .offer.offer--promo.offer--ticket::after { animation: ticket-shine 4s ease-in-out 1.4s 3; }
+}
+
+/* ---------- Depth for the booking card: layered light, a raised button, recessed fields, a shadow on the floor ---------- */
+.hero-offer {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(23, 23, 23, 0.08),
+    0 6px 12px -2px rgba(23, 23, 23, 0.1),
+    0 18px 32px -6px rgba(23, 23, 23, 0.2),
+    0 40px 64px -12px rgba(23, 23, 23, 0.32);
+}
+.hero-offer .hero-form.hero-form--v2 {
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(23, 23, 23, 0.04);
+}
+.hero-offer .hv__tile-box, .hero-offer .hv__phone {
+  box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.06);
+}
+.hero-offer .hv__submit {
+  background: linear-gradient(180deg, #e5432f 0%, var(--clay) 55%, #c42619 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(180, 35, 24, 0.3), 0 8px 18px -4px rgba(217, 45, 32, 0.45);
+}
+.hero-offer .hv__submit:hover { background: linear-gradient(180deg, #d63a27 0%, var(--clay-2) 100%); }
+@keyframes book-pulse {
+  0% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -4px rgba(217, 45, 32, 0.45), 0 0 0 0 rgba(217, 45, 32, 0.5); }
+  100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px -4px rgba(217, 45, 32, 0.45), 0 0 0 14px rgba(217, 45, 32, 0); }
+}
+@media (min-width: 1200px) {
+  /* Soft contact shadow on the floor below the card, so it reads as standing in the room. */
+  .hero-offer::after {
+    content: ''; position: absolute; left: 12%; right: 12%; bottom: -30px; height: 18px; z-index: -1; pointer-events: none;
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(23, 23, 23, 0.28), transparent); filter: blur(4px);
+  }
+}
+
+/* ---------- Wide hero: readability of the text column over the room scene ---------- */
+@media (min-width: 1200px) {
+  /* Wall-coloured fade over the left of the picture, gone before the fridge (39%): the text sits on near-plain wall. */
+  .home-hero__media::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: linear-gradient(90deg,
+      rgba(234, 222, 217, 0.95) 0%, rgba(234, 222, 217, 0.88) 22%,
+      rgba(234, 222, 217, 0.45) 31%, rgba(234, 222, 217, 0) 39%);
+  }
+  /* Darker, slightly heavier copy instead of grey. */
+  .home-hero .lede { color: var(--ink); font-weight: 500; }
+  .home-hero .hero-points { color: var(--ink); font-weight: 700; }
+}
+
+/* ---------- Bigger appliance shortcuts in the hero (were 56px circles, 26px icons) ---------- */
+.hero-apps { gap: 20px; }
+.hero-apps a { gap: 7px; font-size: 0.9rem; }
+.hero-apps__icon { width: 68px; height: 68px; }
+.hero-apps__icon .icon { width: 34px; height: 34px; }
+
+/* ---------- Phone hero: shorter banner, tighter rhythm, slots note inside the card, icons across the width ---------- */
+@media (max-width: 859px) {
+  .home-hero__media { height: 160px; }
+  .home-hero__media img { object-position: 50% 22%; }
+  .home-hero__copy { padding-top: 14px; }
+  .home-hero .lede { margin-bottom: 12px; }
+  .home-hero__ask { margin: 10px 0 8px; }
+  /* Three equal columns: balanced, and each whole column is the tap target. */
+  .hero-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hero-apps li { display: flex; justify-content: center; }
+  .hero-apps a { width: 100%; }
+  .hero-points { margin-top: 12px; }
+  /* The slots note moves into the booking card (a thin strip under the ticket). */
+  .home-hero__copy > .slots { display: none; }
+  .hero-offer { margin-top: 14px; }
+  .home-hero .slots.slots--card {
+    width: auto; max-width: none; margin: 0; padding: 6px 12px; justify-content: center; border-radius: 0; box-shadow: none;
+    background: var(--clay-soft); color: var(--ink); font-size: 0.8rem; white-space: normal;
+  }
+  /* The card has its own Book button: the floating Call/WhatsApp buttons step aside while it's on screen. */
+  .card-in-view .contact-bar {
+    transform: translateY(24px); opacity: 0; visibility: hidden;
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
+  }
+}
+@media (min-width: 860px) {
+  .home-hero .slots--card { display: none; }
+}
+
+/* ---------- Phones (under 600px): text and booking card on the room picture ----------
+   homepage-hero-room-tall-1080.webp (1080x1920, built from hero_bg.png with the oven painted out): plain wall in the top
+   third for the text, the scene (AC, washer, fridge, technician) at 35-80%, plain floor below. The card's top lands at ~65% of the
+   picture's height, over the appliance feet; the hero takes the floor colour so the picture runs on seamlessly. */
+@media (max-width: 599px) {
+  .home-hero { background: rgb(219, 201, 197); }
+  .home-hero__media { position: absolute; inset: 0 0 auto 0; height: auto; width: 100%; background: none; }
+  .home-hero__media img {
+    position: static; display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1920; object-fit: cover;
+  }
+  .home-hero__media::after { content: none; }
+  .home-hero__copy { position: relative; z-index: 1; padding-top: 16px; }
+  .home-hero__text { min-height: calc(100vw * 1920 / 1080 * 0.655 - 30px); }
+  .home-hero .lede { color: var(--ink); font-weight: 500; margin-bottom: 0; }
+  .hero-offer { margin-top: 14px; }
+  .home-hero .hero-quick { margin-top: 6px; }
+}
+@media (min-width: 600px) {
+  .home-hero__text { display: contents; }
+}
+@media (min-width: 1200px) {
+  .home-hero__text > * { position: relative; z-index: 1; }
+}
+/* The quick links now follow the booking card in the page and are lifted above the photo: keep the card on top of them,
+   or their full-width box would swallow taps on the form. */
+@media (min-width: 860px) {
+  .hero-offer { z-index: 2; }
+}
+
+/* ---------- Booking card: what booking costs, right under the title ---------- */
+.hv__price { margin: -3px 0 0; font-size: 0.8rem; line-height: 1.35; color: var(--body); }
+.hv__price strong { color: var(--ink); font-weight: 800; }
+
+/* ---------- New Year ticket in the brand colours: red stub, near-black body, no confetti ---------- */
+.offer.offer--promo.offer--ticket,
+.hero-offer .offer.offer--promo.offer--attached.offer--ticket {
+  color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, #2e2e2e 0%, #171717 60%);
+}
+.ticket__stub { background: linear-gradient(160deg, #e5432f, #b42318); border-right-color: rgba(255, 255, 255, 0.6); }
+.ticket__tag { color: #fda29b; }
+.ticket__label { color: #fff; }
+.ticket__ends { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); color: #fff; }
+.offer.offer--promo.offer--ticket::after {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+}
+
+/* ---------- Phones: one way to pick an appliance (the form), the card visible at once, Book above the fold ---------- */
+@media (max-width: 859px) {
+  /* The round appliance links duplicated the form's choice and led away from it; the section below covers browsing. */
+  .home-hero__ask, .hero-apps { display: none; }
+  .home-hero .hero-points { margin-top: 14px; }
+  /* Show the card immediately; keep only the single Book pulse. */
+  .hero-offer { animation: none; }
+  .offer.offer--promo.offer--ticket::after { content: none; animation: none; }
+}
+@media (max-width: 599px) {
+  /* Short screens: lift the card over more of the scene so the Book button stays on the first screen
+     (header 68px + copy padding/gap 30px + card ~372px + 8px breathing room). */
+  /* (Superseded below: the picture moved up and the card got smaller.) */
+}
+
+/* ---------- Phones (under 600px): readable text, the scene lifted clear of the card, a compact card ---------- */
+@media (max-width: 599px) {
+  /* Picture moves up 48px so the appliances sit between the text and the card. */
+  .home-hero__media { top: -48px; }
+  /* A light veil over the wall behind the text, gone before the AC. */
+  .home-hero__media::before {
+    content: ''; position: absolute; inset: 0 0 auto 0; z-index: 1; pointer-events: none;
+    height: calc(100vw * 1920 / 1080 * 0.4);
+    background: linear-gradient(to bottom, rgba(253, 248, 246, 0.78) 0%, rgba(253, 248, 246, 0.6) 62%, rgba(253, 248, 246, 0) 100%);
+  }
+  /* Darker red for the small eyebrow and the red headline line (AA on the wall). */
+  .home-hero .home-hero__eyebrow, .home-hero .home-hero__accent { color: var(--clay-2); }
+  /* Card top just above the appliances' feet (72% of the picture, minus the 48px lift); on short screens it rises so
+     Book stays on the first screen: header 68 + copy padding/gap 30 + card ~327 + 11 breathing room. */
+  .home-hero__text {
+    min-height: min(calc(100vw * 1920 / 1080 * 0.722 - 88px), calc(100vh - 436px));
+    min-height: min(calc(100vw * 1920 / 1080 * 0.722 - 88px), calc(100svh - 436px));
+  }
+  /* Compact card: smaller ticket, slimmer slots strip, tighter form (tap targets stay 40-44px). */
+  .hero-offer .offer.offer--promo.offer--attached.offer--ticket { --stub: 84px; }
+  .hero-offer .ticket__stub { padding-block: 6px; }
+  .hero-offer .ticket__amount { font-size: 1.45rem; }
+  .hero-offer .ticket__off { margin-top: 2px; font-size: 0.66rem; }
+  .hero-offer .ticket__body { padding: 7px 12px 7px 14px; gap: 1px; }
+  .hero-offer .ticket__tag { font-size: 0.64rem; gap: 4px; }
+  .hero-offer .ticket__spark { width: 16px; height: 12px; }
+  .hero-offer .ticket__label { font-size: 0.98rem; }
+  .hero-offer .ticket__ends { margin-top: 3px !important; padding: 1px 8px; font-size: 0.68rem; }
+  .home-hero .slots.slots--card { padding: 4px 10px; font-size: 0.74rem; }
+  .hero-offer .hero-form.hero-form--v2 { gap: 7px; padding: 9px 12px 10px; }
+  .hero-offer .hv__title { font-size: 0.95rem; }
+  .hero-offer .hv__price { margin-top: -2px; font-size: 0.74rem; }
+}
+
+/* ---------- Desktop: deeper shadow and lift for the booking card ---------- */
+@media (min-width: 1200px) {
+  .hero-offer {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.95),
+      0 1px 2px rgba(23, 23, 23, 0.1),
+      0 4px 8px -2px rgba(23, 23, 23, 0.12),
+      0 14px 26px -6px rgba(23, 23, 23, 0.22),
+      0 30px 52px -10px rgba(23, 23, 23, 0.32),
+      0 56px 90px -18px rgba(60, 40, 30, 0.38);
+  }
+  .hero-offer::after {
+    left: 6%; right: 6%; bottom: -38px; height: 26px; filter: blur(6px);
+    background: radial-gradient(closest-side, rgba(23, 23, 23, 0.42), transparent);
+  }
+  .hero-offer .hv__tile-box, .hero-offer .hv__phone {
+    box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* ---------- Colourful appliance icons: one colour per appliance, the same in the hero links and the form tiles ---------- */
+.hero-apps a[href^="/washing-machine"] .hero-apps__icon { --app: #2563eb; --app-soft: #eff6ff; }
+.hero-apps a[href^="/refrigerator"] .hero-apps__icon { --app: #0d9488; --app-soft: #effcf9; }
+.hero-apps a[href^="/ac-repair"] .hero-apps__icon { --app: #ea580c; --app-soft: #fff4ec; }
+.hero-apps__icon {
+  background: radial-gradient(circle at 30% 25%, #fff 0%, var(--app-soft, #fff) 70%);
+  border-color: color-mix(in srgb, var(--app, var(--line)) 28%, #fff); color: var(--app, var(--petrol));
+  box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--app, #171717) 35%, transparent);
+}
+.hero-apps a:hover .hero-apps__icon { border-color: var(--app, var(--clay)); }
+.hv__tile input[value="washing-machine"] + .hv__tile-box .icon { color: #2563eb; }
+.hv__tile input[value="refrigerator"] + .hv__tile-box .icon { color: #0d9488; }
+.hv__tile input[value="ac"] + .hv__tile-box .icon { color: #ea580c; }
+
+/* ---------- Phones (under 600px): slim booking card, number + Book on one row ----------
+   Ticket as a slim strip, then [+91 number][Book visit], then one line: we call to confirm, what it costs.
+   The appliance is asked on the confirmation call (the form only requires it where the tiles show). */
+.hv__mini { display: none; }
+@media (max-width: 599px) {
+  .hero-offer .hv__title {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .hero-offer .hv__price, .hero-offer .hv__apps, .home-hero .slots.slots--card { display: none; }
+  .hero-offer .hero-form.hero-form--v2 { gap: 6px; padding: 10px 12px 9px; }
+  .hero-offer .hv__row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .hero-offer .hv__submit { width: auto; padding: 0 16px; }
+  .hero-offer .hv__mini {
+    display: flex; align-items: center; gap: 5px; margin: 7px 0 0; font-size: 0.74rem; line-height: 1.3; color: var(--body);
+  }
+  .hero-offer .hv__mini .icon { flex: none; width: 13px; height: 13px; color: var(--green); }
+  .hero-offer .hv__mini strong { color: var(--ink); font-weight: 800; }
+  /* Slim ticket: amount stub | tag on top, "on your first repair" and the end date on one line. */
+  .hero-offer .offer.offer--promo.offer--attached.offer--ticket { --stub: 78px; }
+  .hero-offer .ticket__stub { padding-block: 5px; }
+  .hero-offer .ticket__amount { font-size: 1.3rem; }
+  .hero-offer .ticket__off { margin-top: 1px; font-size: 0.6rem; }
+  .hero-offer .ticket__body { flex-flow: row wrap; align-items: center; column-gap: 8px; row-gap: 2px; padding: 7px 10px 7px 12px; }
+  .hero-offer .ticket__tag { flex-basis: 100%; }
+  .hero-offer .ticket__label { font-size: 0.9rem; }
+  .hero-offer .ticket__ends { margin-top: 0 !important; }
+  /* The card is short now: stand it on the floor just below the appliances' feet; on short screens it rises
+     so Book stays on the first screen (header 68 + padding/gap 30 + card ~150 + 12). */
+  .home-hero__text {
+    min-height: min(calc(100vw * 1920 / 1080 * 0.722 - 72px), calc(100vh - 260px));
+    min-height: min(calc(100vw * 1920 / 1080 * 0.722 - 72px), calc(100svh - 260px));
+  }
+}
+
+/* ---------- Phones: picture raised so the appliances and technician clear the card on real screens (browser bars
+   make the visible area shorter, which lifts the card). The veil ends just above the AC. ---------- */
+@media (max-width: 599px) {
+  /* Lift scales with width so the AC's top (38.2% of the picture) always lands at 198px, just under the paragraph:
+     top = 198px - 0.382 x picture height (picture height = 100vw x 1920/1080). About 67px at 390 wide, 46px at 360. */
+  .home-hero__media { top: calc(198px - 100vw * 0.6791); }
+  .home-hero__media::before { height: calc(100vw * 0.6791 - 10px); }
+  /* Card top 6px below the appliances' feet (72.2%): 0.34 x picture height + 198 + 6 - 30. */
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 174px), calc(100vh - 260px));
+    min-height: min(calc(100vw * 0.6044 + 174px), calc(100svh - 260px));
+  }
+}
+@media (max-width: 379px) {
+  /* Narrow phones: slimmer Book button so "Mobile number" isn't cut off. */
+  .hero-offer .hv__submit { padding: 0 14px; }
+  .hero-offer .hv__submit .icon { display: none; }
+}
+
+/* ---------- Phones: scene raised further. The text block is tighter (paragraph on two lines, less top padding),
+   and the AC's top lands at 170px, just under the paragraph. ---------- */
+@media (max-width: 599px) {
+  .home-hero__copy { padding-top: 10px; }
+  .home-hero .lede { max-width: none; font-size: 0.94rem; line-height: 1.4; }
+  .home-hero__media { top: calc(170px - 100vw * 0.6791); }
+  .home-hero__media::before { height: calc(100vw * 0.6791 - 34px); }
+  /* Card 6px below the appliances' feet: 0.34 x picture height + 170 + 6 - (10 padding + 14 gap). */
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 152px), calc(100vh - 254px));
+    min-height: min(calc(100vw * 0.6044 + 152px), calc(100svh - 254px));
+  }
+}
+@media (max-width: 379px) {
+  /* Narrow phones: the paragraph takes three lines, so the AC lands 14px lower (at 184px) to clear it. */
+  .home-hero__media { top: calc(184px - 100vw * 0.6791); }
+  .home-hero__media::before { height: calc(100vw * 0.6791 - 20px); }
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 166px), calc(100vh - 254px));
+    min-height: min(calc(100vw * 0.6044 + 166px), calc(100svh - 254px));
+  }
+}
+@media (max-width: 599px) {
+  /* Stronger veil behind the text, so the wood panel on the right fades under the paragraph's long first line. */
+  .home-hero__media::before {
+    background: linear-gradient(to bottom, rgba(253, 248, 246, 0.84) 0%, rgba(253, 248, 246, 0.8) 72%, rgba(253, 248, 246, 0) 100%);
+  }
+}
+@media (max-width: 599px) {
+  /* The wood panel on the right sits behind the end of the paragraph's first line: a narrow veil over it, down to just
+     past the paragraph (AC top + 30px), fading out at the bottom. The AC and technician are further left, so they stay clear. */
+  .home-hero__media::after {
+    content: ''; position: absolute; top: 0; right: 0; z-index: 1; pointer-events: none;
+    width: 96px; height: calc(100vw * 0.6791 + 30px);
+    background: linear-gradient(to left, rgba(253, 248, 246, 0.88) 0, rgba(253, 248, 246, 0.88) 48px, rgba(253, 248, 246, 0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  }
+}
+
+/* ---------- Phones (under 600px): "pill on the floor" ----------
+   No card box: the New Year ticket is its own tag, and the number + Book sit in one white pill standing on the floor,
+   with the small confirm/price line beneath. The done state and errors get their own light backing. */
+@media (max-width: 599px) {
+  .hero-offer { box-shadow: none; background: none; border-radius: 0; }
+  .hero-offer .hero-form.hero-form--v2 {
+    padding: 0; gap: 0; background: none; border: 0; border-radius: 0; box-shadow: none;
+  }
+  /* The ticket as a separate tag: full rounded corners and both notches. */
+  .hero-offer .offer.offer--promo.offer--attached.offer--ticket {
+    width: fit-content; max-width: 100%; margin: 0 0 10px; border-radius: 12px;
+    -webkit-mask:
+      radial-gradient(circle 8px at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 8px at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle 8px at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 8px at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  /* The pill: one white rounded bar holding the number field and the Book button. */
+  .hero-offer .hv__row {
+    align-items: center; gap: 6px; padding: 5px; border-radius: 9999px; background: #fff;
+    border: 1px solid rgba(23, 23, 23, 0.06);
+    box-shadow: 0 1px 2px rgba(23, 23, 23, 0.08), 0 10px 22px -6px rgba(23, 23, 23, 0.28), 0 26px 40px -14px rgba(60, 40, 30, 0.3);
+  }
+  .hero-offer .hv__row:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .hero-offer .hv__row:has(.hv__phone[aria-invalid='true']) { border-color: var(--error); box-shadow: 0 0 0 1px var(--error), 0 10px 22px -6px rgba(23, 23, 23, 0.28); }
+  .hero-offer .hv__phone, .hero-offer .hv__phone:focus-within, .hero-offer .hv__phone[aria-invalid='true'] {
+    min-height: 44px; border: 0; border-radius: 9999px; background: transparent; box-shadow: none;
+  }
+  .hero-offer .hv__cc { padding: 0 8px 0 12px; border-right: 1px solid var(--line); background: transparent; }
+  .hero-offer .hv__phone input { padding: 0 8px 0 10px; }
+  .hero-offer .hv__submit { min-height: 44px; }
+  /* Small line under the pill, on the floor. */
+  .hero-offer .hv__mini { justify-content: center; margin: 9px 4px 0; font-size: 0.72rem; color: #2e2e2e; text-align: center; }
+  /* Errors and status messages sit on the floor: give them a light backing for contrast. */
+  .hero-offer .field__error:not([hidden]), .hero-offer .form__status:not([hidden]) {
+    width: fit-content; margin: 8px auto 0; padding: 3px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.92);
+  }
+  /* After sending, the confirmation shows as its own white card. */
+  .hero-offer .hero-form.hero-form--done {
+    padding: 14px; background: #fff; border: 1px solid rgba(23, 23, 23, 0.06); border-radius: 16px;
+    box-shadow: 0 10px 22px -6px rgba(23, 23, 23, 0.28);
+  }
+}
+@media (max-width: 599px) {
+  /* Keep the tick next to its text when the centred line wraps. */
+  .hero-offer .hv__mini { display: block; }
+  .hero-offer .hv__mini .icon { display: inline-block; margin-right: 4px; vertical-align: -2px; }
+  .hero-offer .hv__mini span { display: inline; }
+}
+
+/* ---------- Hero text readability ----------
+   A soft wall-coloured halo behind every hero line, so letters stay crisp where they cross a busier patch of the picture. */
+.home-hero__eyebrow, .home-hero .home-hero__title, .home-hero .lede {
+  text-shadow: 0 0 1px rgba(253, 248, 246, 0.9), 0 0 10px rgba(253, 248, 246, 0.85), 0 0 22px rgba(253, 248, 246, 0.6);
+}
+@media (min-width: 1200px) {
+  /* Keep the copy on the plain wall: the headline stops short of the AC and the paragraph wraps before the fridge. */
+  .home-hero .home-hero__title { font-size: clamp(2.5rem, 3.2vw, 2.9rem); }
+  .home-hero .lede { max-width: 360px; }
+  /* A little more wall colour over the left of the picture, still clear of the fridge. */
+  .home-hero__media::after {
+    background: linear-gradient(90deg,
+      rgba(234, 222, 217, 0.97) 0%, rgba(234, 222, 217, 0.92) 24%,
+      rgba(234, 222, 217, 0.5) 32%, rgba(234, 222, 217, 0) 39%);
+  }
+}
+@media (max-width: 599px) {
+  /* Phones: the paragraph slightly larger and darker, and stopped short of the wood panel on the right. */
+  .home-hero .lede { max-width: calc(100vw - 72px); font-size: 0.97rem; color: #111; }
+  .home-hero__eyebrow { font-weight: 800; }
+}
+@media (min-width: 380px) and (max-width: 599px) {
+  /* Two lines keep the paragraph clear of the AC; the halo and the wash over the wood carry the line end. */
+  .home-hero .lede { max-width: none; font-size: 0.94rem; }
+}
+
+/* ---------- Phones: tighter hero text, so the picture and the booking pill sit ~36px higher ---------- */
+@media (max-width: 599px) {
+  .home-hero__copy { padding-top: 4px; }
+  .home-hero__eyebrow { margin-bottom: 4px; font-size: 0.72rem; line-height: 1.25; }
+  .home-hero .home-hero__title { margin-bottom: 7px; font-size: clamp(1.75rem, 7.7vw, 2.1rem); line-height: 1.03; }
+  .home-hero .lede { margin-top: 0; line-height: 1.36; }
+  .home-hero__media { top: calc(134px - 100vw * 0.6791); }
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 116px), calc(100vh - 254px));
+    min-height: min(calc(100vw * 0.6044 + 116px), calc(100svh - 254px));
+  }
+}
+@media (max-width: 379px) {
+  .home-hero__media { top: calc(148px - 100vw * 0.6791); }
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 130px), calc(100vh - 254px));
+    min-height: min(calc(100vw * 0.6044 + 130px), calc(100svh - 254px));
+  }
+}
+/* A few px of air between the paragraph and the top of the AC. */
+@media (max-width: 599px) {
+  .home-hero__media { top: calc(140px - 100vw * 0.6791); }
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 122px), calc(100vh - 254px));
+    min-height: min(calc(100vw * 0.6044 + 122px), calc(100svh - 254px));
+  }
+}
+@media (max-width: 379px) {
+  .home-hero__media { top: calc(156px - 100vw * 0.6791); }
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 138px), calc(100vh - 254px));
+    min-height: min(calc(100vw * 0.6044 + 138px), calc(100svh - 254px));
+  }
+}
+
+/* ---------- Offers ticker, slim, straight under the header ----------
+   A thin dark strip: smaller type, a small red dot for each icon, tiny diamonds between, soft fades at both edges. */
+.perks-section { padding-top: 0; }
+.ticker {
+  background: #171717; color: rgba(255, 255, 255, 0.92);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.ticker__item { gap: 7px; padding: 7px 0 7px 22px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; }
+.ticker__item .icon { width: 12px; height: 12px; padding: 0; background: none; color: #f87060; }
+.ticker__item::after { width: 4px; height: 4px; margin-left: 22px; background: rgba(255, 255, 255, 0.35); }
+.ticker__track { animation-duration: 30s; }
+@media (min-width: 860px) {
+  .ticker__item { padding-block: 8px; padding-left: 30px; font-size: 0.82rem; }
+  .ticker__item::after { margin-left: 30px; }
+  .ticker__item .icon { width: 13px; height: 13px; }
+  .ticker__track { animation-duration: 38s; }
+}
+/* Phones: the ticker now sits above the hero, so the short-screen cap on the hero text area gives up its height. */
+@media (max-width: 599px) {
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 122px), calc(100vh - 284px));
+    min-height: min(calc(100vw * 0.6044 + 122px), calc(100svh - 284px));
+  }
+}
+@media (max-width: 379px) {
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 138px), calc(100vh - 284px));
+    min-height: min(calc(100vw * 0.6044 + 138px), calc(100svh - 284px));
+  }
+}
+/* Phones: a little air between the ticker and the small red heading (picture and pill move down with it). */
+@media (max-width: 599px) {
+  .home-hero__copy { padding-top: 12px; }
+  .home-hero__media { top: calc(148px - 100vw * 0.6791); }
+}
+@media (max-width: 379px) {
+  .home-hero__media { top: calc(164px - 100vw * 0.6791); }
+}
+
+/* ---------- Phones: picture slid ~40px up behind the paragraph ----------
+   The AC's top now sits behind the paragraph's last line. The wash runs solid down past the paragraph, then fades,
+   so the text keeps its contrast and the AC shows through softly. The booking pill rises with the picture. */
+@media (max-width: 599px) {
+  .home-hero__media { top: calc(108px - 100vw * 0.6791); }
+  .home-hero__media::before {
+    height: calc(100vw * 0.6791 + 70px);
+    background: linear-gradient(to bottom, rgba(253, 248, 246, 0.86) 0%, rgba(253, 248, 246, 0.84) 62%, rgba(253, 248, 246, 0) 100%);
+  }
+  .home-hero__media::after { height: calc(100vw * 0.6791 + 80px); }
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 82px), calc(100vh - 284px));
+    min-height: min(calc(100vw * 0.6044 + 82px), calc(100svh - 284px));
+  }
+}
+@media (max-width: 379px) {
+  .home-hero__media { top: calc(124px - 100vw * 0.6791); }
+  .home-hero__media::before { height: calc(100vw * 0.6791 + 74px); }
+  .home-hero__text {
+    min-height: min(calc(100vw * 0.6044 + 98px), calc(100vh - 284px));
+    min-height: min(calc(100vw * 0.6044 + 98px), calc(100svh - 284px));
+  }
+}
+
+/* ---------- Phones: the hero ends on the number bar ----------
+   The trust points are dropped here (the ₹199 inspection is in the line under the bar), so the bar and its small
+   confirm line rest on the floor as the last thing in the hero. */
+@media (max-width: 599px) {
+  .hero-quick { display: none; }
+  .home-hero { padding-bottom: 18px; }
+  .home-hero__copy { padding-bottom: 0; }
+}
+
+/* ---------- Phones: the number bar always sits below the appliances ----------
+   No short-screen cap any more (it pulled the bar up over the washer); the hero grows instead, with a strip of floor
+   between the feet and the bar. */
+@media (max-width: 599px) {
+  .home-hero__text { min-height: calc(100vw * 0.6044 + 92px); }
+}
+@media (max-width: 379px) {
+  .home-hero__text { min-height: calc(100vw * 0.6044 + 108px); }
+}
+
+/* ---------- Phones: the three appliance choices as chips above the number bar (optional) ---------- */
+@media (max-width: 599px) {
+  .hero-offer .hv__apps { display: block; margin: 0 0 8px; }
+  .hero-offer .hv__tiles { grid-template-columns: repeat(3, auto); justify-content: center; gap: 8px; }
+  .hero-offer .hv__tile-box {
+    min-height: 38px; padding: 0 13px 0 6px; gap: 6px; border: 1px solid rgba(23, 23, 23, 0.07); border-radius: 9999px;
+    background: #fff; font-size: 0.84rem; font-weight: 700; color: var(--ink);
+    box-shadow: 0 1px 2px rgba(23, 23, 23, 0.08), 0 6px 14px -6px rgba(23, 23, 23, 0.3);
+  }
+  .hero-offer .hv__tile-box .icon {
+    box-sizing: content-box; width: 15px; height: 15px; padding: 5px; border-radius: 50%; background: #f5f5f5;
+  }
+  .hero-offer .hv__tile input[value="washing-machine"] + .hv__tile-box .icon { background: #eff6ff; }
+  .hero-offer .hv__tile input[value="refrigerator"] + .hv__tile-box .icon { background: #effcf9; }
+  .hero-offer .hv__tile input[value="ac"] + .hv__tile-box .icon { background: #fff4ec; }
+  .hero-offer .hv__tile input:checked + .hv__tile-box {
+    border-color: var(--clay); background: var(--clay-soft); color: var(--clay-2); box-shadow: 0 0 0 1px var(--clay), 0 6px 14px -6px rgba(180, 35, 24, 0.4);
+  }
+}
+@media (max-width: 379px) {
+  .hero-offer .hv__tiles { gap: 6px; }
+  .hero-offer .hv__tile-box { padding: 0 10px 0 5px; font-size: 0.8rem; }
+}
+
+/* ---------- Phones: bigger appliance chips, over the bottom of the picture, "We fix:" on the left ----------
+   The chip row is pulled up onto the picture (the card's min-height drops by the row's height), so the number bar
+   stays where it was, just under the appliances' feet. */
+.hv__lead { display: none; }
+@media (max-width: 599px) {
+  .hero-offer .hv__apps { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+  .hero-offer .hv__lead {
+    display: block; flex: none; font-size: 0.86rem; font-weight: 800; color: var(--ink);
+    text-shadow: 0 0 1px rgba(253, 248, 246, 0.9), 0 0 8px rgba(253, 248, 246, 0.95), 0 0 16px rgba(253, 248, 246, 0.8);
+  }
+  .hero-offer .hv__tiles { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 6px; }
+  .hero-offer .hv__tile-box {
+    min-height: 46px; padding: 0 12px 0 5px; gap: 7px; font-size: 0.92rem;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 1px 2px rgba(23, 23, 23, 0.1), 0 8px 18px -6px rgba(23, 23, 23, 0.38);
+  }
+  .hero-offer .hv__tile-box .icon { width: 20px; height: 20px; padding: 8px; }
+  .hero-offer .hv__apps .field__error { display: none; } /* optional on phones, so never shown */
+  .home-hero__text { min-height: calc(100vw * 0.6044 + 34px); }
+}
+@media (max-width: 379px) {
+  .hero-offer .hv__apps { gap: 6px; }
+  .hero-offer .hv__lead { font-size: 0.8rem; }
+  .hero-offer .hv__tiles { gap: 4px; }
+  .hero-offer .hv__tile-box { min-height: 42px; padding: 0 9px 0 4px; gap: 5px; font-size: 0.84rem; }
+  .hero-offer .hv__tile-box .icon { width: 17px; height: 17px; padding: 7px; }
+  .home-hero__text { min-height: calc(100vw * 0.6044 + 54px); }
+}
+@media (min-width: 380px) and (max-width: 599px) {
+  .hero-offer .hv__tiles { justify-content: flex-start; gap: 6px; }
+  .hero-offer .hv__tile-box { padding: 0 11px 0 5px; gap: 6px; font-size: 0.88rem; }
+  .hero-offer .hv__tile-box .icon { width: 18px; height: 18px; padding: 7px; }
+}
+@media (max-width: 379px) {
+  .hero-offer .hv__tiles { justify-content: flex-start; }
+}

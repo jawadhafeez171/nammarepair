@@ -9,7 +9,7 @@ const METHODS: Record<string, string> = { call: 'ðŸ“ž Call tapped', whatsapp: 'ð
 const LOCATIONS: Record<string, string> = {
   header: 'header',
   top_strip: 'top strip',
-  contact_bar: 'bottom bar / floating buttons',
+  contact_bar: 'floating buttons',
   footer: 'footer',
   callback_dialog: 'callback form',
   page_hero: 'top of page',

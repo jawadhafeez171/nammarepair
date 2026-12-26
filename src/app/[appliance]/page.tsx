@@ -6,14 +6,14 @@ import { ApplianceTiles } from '@/components/ApplianceTiles';
 import { Faq } from '@/components/Faq';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
-import { isXmas, Offer, SlotsNote } from '@/components/Offer';
+import { isPromo, Offer, SlotsNote } from '@/components/Offer';
 import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
 import { appliances, bySlug, issuesFor, visitHref } from '@/lib/appliances';
 import { pageMeta } from '@/lib/meta';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 
-// Refresh every 10 minutes so the Christmas offer card switches off on time (see components/Offer.tsx).
+// Refresh every 10 minutes so the seasonal offer card switches off on time (see components/Offer.tsx).
 export const revalidate = 600;
 
 export const dynamicParams = false;
@@ -50,7 +50,7 @@ export default async function AppliancePage({ params }: Props) {
           <SlotsNote className="slots--desk" />
         </div>
         {/* Phones only: on desktop the sticky header carries this button. */}
-        <Link className={`btn app-hero__cta${isXmas() ? ' xmas-cta' : ''}`} href={visitHref(a.id)}>
+        <Link className={`btn app-hero__cta${isPromo() ? ' promo-cta' : ''}`} href={visitHref(a.id)}>
           Book a technician <Icon name="arrow" className="icon icon--sm" />
         </Link>
         <SlotsNote className="slots--mob" />

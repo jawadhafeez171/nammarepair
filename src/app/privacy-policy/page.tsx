@@ -44,10 +44,10 @@ export default function PrivacyPage() {
             callback, message us on WhatsApp or call us. Last updated {site.privacyUpdated}.
           </p>
 
-          <Item icon="callback" title="Callback requests">
+          <Item icon="callback" title="Callback and visit requests">
             <p>
-              When you request a callback we collect your mobile number and, if you choose to share them, your appliance
-              and locality. Our website sends these details to our team as a Telegram message, so they are also processed
+              When you request a callback or a visit we collect your mobile number and, if you choose to share them, your
+              appliance and locality. Our website sends these details to our team as a Telegram message, so they are also processed
               by Telegram. We use them only to call you back and arrange your repair.
             </p>
           </Item>
