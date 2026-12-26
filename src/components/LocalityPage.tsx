@@ -8,7 +8,7 @@ import { ApplianceTiles } from './ApplianceTiles';
 import { Faq } from './Faq';
 import { HowItWorks } from './HowItWorks';
 import { Icon } from './Icon';
-import { isPromo, Offer, SlotsNote } from './Offer';
+import { Offer } from './Offer';
 import { Perks } from './Perks';
 import { Photo } from './Photo';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -49,14 +49,13 @@ export function LocalityPage({ l }: { l: Locality }) {
           </p>
           <Offer variant="offer--inline" />
           <div className="btn-row">
-            <Link className={`btn${isPromo() ? ' promo-cta' : ''}`} href={visit}>
+            <Link className="btn" href={visit}>
               Book a technician <Icon name="arrow" className="icon icon--sm" />
             </Link>
             <a className="btn btn--ghost" href={`tel:${site.phone.tel}`}>
               <Icon name="phone" className="icon icon--sm icon--filled" /> {site.phone.display}
             </a>
           </div>
-          <SlotsNote />
         </div>
       </section>
 

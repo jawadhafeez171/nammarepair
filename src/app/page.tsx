@@ -6,14 +6,10 @@ import { HowItWorks } from '@/components/HowItWorks';
 import { HowWeWork } from '@/components/HowWeWork';
 import { Icon, type IconName } from '@/components/Icon';
 import { HeroVisitForm } from '@/components/HeroVisitForm';
-import { SlotsNote } from '@/components/Offer';
 import { Perks } from '@/components/Perks';
 import { pageMeta } from '@/lib/meta';
 import { businessJsonLd } from '@/lib/schema';
 import { site } from '@/config/site';
-
-// Refresh every 10 minutes so the seasonal offer card switches off on time (see components/Offer.tsx).
-export const revalidate = 600;
 
 export const metadata = pageMeta({
   path: '/',
@@ -102,8 +98,6 @@ export default function Home() {
           </div>
           {/* The booking card: the visit form. */}
           <div className="hero-offer">
-            {/* Phones: the slots note rides in the card (the one below is hidden there) to save a row. */}
-            <SlotsNote className="slots--card" />
             <HeroVisitForm />
           </div>
           {/* Quick links and trust points: under the booking card on phones, in the text column on wide screens. */}
@@ -131,7 +125,6 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <SlotsNote />
         </div>
       </section>
 

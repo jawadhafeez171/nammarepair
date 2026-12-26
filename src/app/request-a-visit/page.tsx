@@ -1,14 +1,11 @@
 import { Suspense } from 'react';
-import { Offer, SlotsNote } from '@/components/Offer';
+import { Offer } from '@/components/Offer';
 import { Photo } from '@/components/Photo';
 import { VisitForm } from '@/components/VisitForm';
 import { site } from '@/config/site';
 import { waText, waUrl } from '@/lib/appliances';
 import { pageMeta } from '@/lib/meta';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-
-// Refresh every 10 minutes so the seasonal offer card switches off on time (see components/Offer.tsx).
-export const revalidate = 600;
 
 export const metadata = pageMeta({
   path: '/request-a-visit/',
@@ -34,7 +31,6 @@ export default function RequestVisitPage() {
           <h1 className="h1">Request a visit</h1>
           <p className="lede">Tell us about your appliance and issue. We’ll take it from there.</p>
           <Offer variant="offer--inline" />
-          <SlotsNote />
           <div className="form-card">
             {/* The form reads ?appliance=…&issue=… on the client, so the page itself stays static. */}
             <Suspense>

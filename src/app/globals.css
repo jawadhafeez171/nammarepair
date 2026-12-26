@@ -182,8 +182,6 @@ p:last-child { margin-bottom: 0; }
 }
 .offer.offer--promo .offer__label { max-width: none; color: #fff; font-weight: 600; }
 /* While the promo card is up, the hero button turns deep green so it isn't outshone by the card. */
-.promo-cta { background: #047857; border-color: #047857; box-shadow: 0 8px 20px rgba(4, 120, 87, 0.35); }
-.promo-cta:hover { background: #065f46; border-color: #065f46; }
 @media (max-width: 400px) {
   .offer--promo .offer__top { gap: 6px; font-size: 0.74rem; }
   .offer--promo .offer__tag { letter-spacing: 0.02em; }
@@ -918,7 +916,6 @@ main > .band:last-child { border-bottom: 0; }
 
 /* Promo card: wide enough for "New Year special | Ends 1 Jan" on one line (kept last so it wins). */
 .offer.offer--promo { max-width: 420px; }
-.home-hero__cta.promo-cta { max-width: 420px; }
 @media (max-width: 360px) {
   .offer__spark { display: none; }
   .offer.offer--promo { padding-inline: 12px; }
