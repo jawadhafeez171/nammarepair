@@ -39,32 +39,6 @@ export function ContactBar() {
     };
   }, []);
 
-  // On phones the home page's booking card has its own Book button: step aside only while that button is fully on
-  // screen, and come back once the request is sent (the button is gone then). CSS limits this to phones.
-  useEffect(() => {
-    const card = document.querySelector('.hero-offer');
-    if (!card) return;
-    const root = document.documentElement;
-    let watched: Element | null = null;
-    const io = new IntersectionObserver(([e]) => root.classList.toggle('card-in-view', e.isIntersecting), { threshold: 0.9 });
-    const sync = () => {
-      const btn = card.querySelector('.hv__submit');
-      if (btn === watched) return;
-      if (watched) io.unobserve(watched);
-      watched = btn;
-      if (btn) io.observe(btn);
-      else root.classList.remove('card-in-view');
-    };
-    sync();
-    const mo = new MutationObserver(sync);
-    mo.observe(card, { childList: true, subtree: true });
-    return () => {
-      io.disconnect();
-      mo.disconnect();
-      root.classList.remove('card-in-view');
-    };
-  }, []);
-
   // Floating stack, bottom right: round WhatsApp above a Call pill that shows the number.
   return (
     <nav className="contact-bar" aria-label="Contact us">

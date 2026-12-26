@@ -97,7 +97,7 @@ export default function Home() {
               Appliance repair <span className="home-hero__accent">at your doorstep</span>
             </h1>
             <p className="lede">
-              Our technician comes to your home and repairs it on the spot. No need to carry it anywhere.
+              Our technician comes to your home and repairs it on the spot.
             </p>
           </div>
           {/* The booking card: the visit form. */}

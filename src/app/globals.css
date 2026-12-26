@@ -1623,11 +1623,6 @@ body:has(.home-hero) .site-footer__area { display: none; }
     width: auto; max-width: none; margin: 0; padding: 6px 12px; justify-content: center; border-radius: 0; box-shadow: none;
     background: var(--clay-soft); color: var(--ink); font-size: 0.8rem; white-space: normal;
   }
-  /* The card has its own Book button: the floating Call/WhatsApp buttons step aside while it's on screen. */
-  .card-in-view .contact-bar {
-    transform: translateY(24px); opacity: 0; visibility: hidden;
-    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s 0.2s;
-  }
 }
 @media (min-width: 860px) {
   .home-hero .slots--card { display: none; }
