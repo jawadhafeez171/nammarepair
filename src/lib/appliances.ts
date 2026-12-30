@@ -31,20 +31,22 @@ export const appliances: Appliance[] = [
     image: 'washing-machine',
     imageAlt: 'Front-load washing machine in a bright laundry corner',
     title: 'Washing machine repair',
-    metaTitle: 'Washing machine repair & service in Bangalore · ₹199 visit',
+    metaTitle: 'Washing machine repair, service & cleaning in Bangalore',
     metaDescription:
-      'Washing machine not working or not spinning? Washing machine repair and servicing at home in Bangalore. ₹199 inspection, credited if you go ahead.',
-    lede: 'Washing machine repair and servicing at your home in Bengaluru, for front-load and top-load machines.',
+      'Washing machine not working or not spinning? Repair, servicing and automatic washing machine cleaning at home in Bangalore. ₹199 repair inspection.',
+    lede: 'Washing machine repair, servicing and cleaning at your home in Bengaluru, for front-load and top-load machines.',
     issues: [
       { id: 'not-draining', label: 'Not draining', icon: 'drain' },
       { id: 'not-spinning', label: 'Not spinning', icon: 'spin' },
       { id: 'leaking', label: 'Water leaking', icon: 'drop' },
+      { id: 'service', label: 'Service or cleaning', icon: 'check' },
     ],
     about: {
       heading: 'Washing machine repair at home in Bangalore',
       paragraphs: [
         'Washing machine not working, not spinning, not draining or leaking? Our technician comes to your home, finds the fault and shares an estimate before any work starts. Most repairs are done on the spot, in the same visit.',
-        'We repair and service front-load and top-load washing machines. Book a washing machine service on its own, or after a repair: your next general service is free if you book it within 6 months.',
+        'We repair and service front-load and top-load washing machines. Book a washing machine service on its own, no repair needed. After a repair, your next general service is free if you book it within 6 months.',
+        'We also offer an automatic washing machine cleaning service at home, for fully automatic front-load and top-load machines. Book it on its own, whenever your machine needs a clean.',
         'Looking for washing machine repair near you? We cover several areas of Bangalore. Check your area and we’ll confirm whether we can visit.',
       ],
     },
