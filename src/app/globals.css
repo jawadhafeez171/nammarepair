@@ -2137,3 +2137,8 @@ body:has(.home-hero) .site-footer__area { display: none; }
   .page-form .hv__submit { padding: 0 10px; }
   .page-form .hv__phone input { padding: 0 4px 0 7px; }
 }
+
+/* Area pages: the services list above the appliance tiles. */
+.local-services { max-width: 46rem; margin: 0 0 10px; padding-left: 1.1em; display: grid; gap: 8px; }
+.local-services a { font-weight: 700; color: var(--ink); }
+.local-services + .muted { max-width: 46rem; margin: 0 0 18px; }

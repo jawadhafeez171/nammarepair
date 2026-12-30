@@ -96,8 +96,26 @@ export function LocalityPage({ l }: { l: Locality }) {
       <section className="section" aria-labelledby="tiles-h">
         <div className="wrap">
           <h2 id="tiles-h" className="h2">
-            What needs fixing?
+            Repair, service and cleaning in {l.name}
           </h2>
+          {/* What we do here, in the words people search with; the tiles below lead to each appliance's page. */}
+          <ul className="local-services">
+            <li>
+              <Link href="/washing-machine-repair/">Washing machine repair</Link>, servicing and automatic washing machine
+              cleaning in {l.name}, for front-load and top-load machines that are not working, not spinning or not draining.
+            </li>
+            <li>
+              <Link href="/refrigerator-repair/">Refrigerator repair</Link> and servicing in {l.name}, for fridges that are
+              not cooling, icing up or leaking.
+            </li>
+            <li>
+              <Link href="/ac-repair/">AC repair</Link>, AC servicing and AC cleaning in {l.name}, for split and window ACs.
+            </li>
+          </ul>
+          <p className="muted">
+            Looking for appliance repair near you in {l.name}? Our technician comes to your home, and most repairs are done
+            on the spot.
+          </p>
           <ApplianceTiles />
         </div>
       </section>
