@@ -59,15 +59,24 @@ export const appliances: Appliance[] = [
     image: 'refrigerator',
     imageAlt: 'Stainless steel double-door refrigerator in a kitchen',
     title: 'Refrigerator repair',
-    metaTitle: 'Refrigerator & fridge repair in Bengaluru · ₹199',
+    metaTitle: 'Refrigerator repair & service in Bangalore · ₹199 visit',
     metaDescription:
-      'Fridge not cooling, icing up or leaking? Doorstep refrigerator repair in Bengaluru. ₹199 inspection, credited if you go ahead, ₹150 off your first repair.',
-    lede: 'Doorstep diagnosis and repair for single-door, double-door and side-by-side refrigerators in Bengaluru homes.',
+      'Fridge not cooling or not working? Refrigerator repair and servicing at home in Bangalore. ₹199 inspection, credited if you go ahead.',
+    lede: 'Refrigerator repair and servicing at your home in Bengaluru, for single-door, double-door and side-by-side fridges.',
     issues: [
       { id: 'not-cooling', label: 'Not cooling', icon: 'thermo' },
       { id: 'excess-ice', label: 'Excess ice', icon: 'snow' },
       { id: 'leaking', label: 'Water leaking', icon: 'drop' },
+      { id: 'service', label: 'Service', icon: 'check' },
     ],
+    about: {
+      heading: 'Refrigerator repair at home in Bangalore',
+      paragraphs: [
+        'Fridge not cooling, not working, icing up or leaking? Our technician comes to your home, finds the fault and shares an estimate before any work starts. Most repairs are done on the spot, in the same visit.',
+        'We repair and service single-door, double-door and side-by-side refrigerators. Book a refrigerator service on its own, no repair needed. After a repair, your next general service is free if you book it within 6 months. Any parts or gas top-up needed are charged.',
+        'Looking for fridge repair near you? We cover several areas of Bangalore. Check your area and we’ll confirm whether we can visit.',
+      ],
+    },
   },
   {
     id: 'ac',
@@ -77,15 +86,24 @@ export const appliances: Appliance[] = [
     image: 'ac-hero',
     imageAlt: 'Wall-mounted split AC in a living room',
     title: 'AC repair',
-    metaTitle: 'AC repair & service in Bengaluru · ₹199 visit',
+    metaTitle: 'AC repair & service in Bangalore · ₹199 visit',
     metaDescription:
-      'AC not cooling, leaking or noisy? Doorstep split and window AC repair and service in Bengaluru. ₹199 inspection, credited if you go ahead.',
-    lede: 'Doorstep diagnosis and repair for split and window ACs in Bengaluru homes.',
+      'AC not cooling or not working? Split and window AC repair and servicing at home in Bangalore. ₹199 inspection, credited if you go ahead.',
+    lede: 'AC repair and servicing at your home in Bengaluru, for split and window ACs.',
     issues: [
       { id: 'not-cooling', label: 'Not cooling', icon: 'snow' },
       { id: 'leaking', label: 'Water leaking', icon: 'drop' },
       { id: 'noise', label: 'Unusual noise', icon: 'sound' },
+      { id: 'service', label: 'AC service', icon: 'check' },
     ],
+    about: {
+      heading: 'AC repair and service at home in Bangalore',
+      paragraphs: [
+        'AC not cooling, not working, leaking water or making a noise? Our technician comes to your home, finds the fault and shares an estimate before any work starts. Most repairs are done on the spot, in the same visit.',
+        'We repair and service split and window ACs. Book an AC service on its own, no repair needed. After a repair, your next general service is free if you book it within 6 months. Any parts or gas top-up needed are charged.',
+        'Looking for AC repair near you? We cover several areas of Bangalore. Check your area and we’ll confirm whether we can visit.',
+      ],
+    },
   },
 ];
 
