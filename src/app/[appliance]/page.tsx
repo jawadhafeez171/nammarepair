@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ApplianceTiles } from '@/components/ApplianceTiles';
 import { Faq } from '@/components/Faq';
+import { HeroVisitForm } from '@/components/HeroVisitForm';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Icon } from '@/components/Icon';
-import { Offer } from '@/components/Offer';
 import { Perks } from '@/components/Perks';
 import { Photo } from '@/components/Photo';
 import { appliances, bySlug, issuesFor, visitHref } from '@/lib/appliances';
@@ -43,12 +43,11 @@ export default async function AppliancePage({ params }: Props) {
             {a.title} <span className="app-hero__city">in Bengaluru</span>
           </h1>
           <p className="lede">{a.lede}</p>
-          <Offer variant="offer--overlap" />
+          {/* Book straight from the top of the page: the appliance is already known, so only the number is asked. */}
+          <div className="page-form">
+            <HeroVisitForm appliance={a.id} location="appliance_hero" />
+          </div>
         </div>
-        {/* Phones only: on desktop the sticky header carries this button. */}
-        <Link className="btn app-hero__cta" href={visitHref(a.id)}>
-          Book a technician <Icon name="arrow" className="icon icon--sm" />
-        </Link>
       </section>
 
       <Perks />
@@ -71,6 +70,22 @@ export default async function AppliancePage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      {a.about && (
+        <section className="section" aria-labelledby="about-h">
+          <div className="wrap local-intro">
+            <h2 id="about-h" className="h2">
+              {a.about.heading}
+            </h2>
+            {a.about.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p>
+              <Link href="/service-coverage/">Check your area</Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       <HowItWorks />
 

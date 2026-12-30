@@ -16,9 +16,18 @@ const APP_SHORT: Record<string, string> = { 'washing-machine': 'Washer', refrige
 
 const FAILED = 'We couldn’t send your request. Please try again, or call us or message us on WhatsApp.';
 
-/** Home hero form: mobile number + appliance, sent to the team's Telegram through /api/callback.
- *  On phones the appliance tiles are hidden (number + Book only); the appliance is then asked on the confirmation call. */
-export function HeroVisitForm() {
+type Props = {
+  /** Appliance pages: the appliance is known, so the choice is skipped and this id is sent. */
+  appliance?: string;
+  /** Area pages: sent with the request so the team sees where it came from. */
+  locality?: string;
+  /** Where the form sits, for the analytics event. */
+  location?: string;
+};
+
+/** Visit form: mobile number (+ appliance), sent to the team's Telegram through /api/callback.
+ *  Used in the home hero and at the top of the appliance and area pages. On phones the appliance is optional. */
+export function HeroVisitForm({ appliance: fixedAppliance, locality, location = 'home_hero' }: Props = {}) {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState('');
@@ -36,7 +45,7 @@ export function HeroVisitForm() {
     setFailure('');
     const form = new FormData(e.currentTarget);
     const number = normaliseMobile(String(form.get('mobile') ?? ''));
-    const appliance = String(form.get('appliance') ?? '');
+    const appliance = fixedAppliance ?? String(form.get('appliance') ?? '');
     // Wide screens require an appliance; on phones the chips are an optional extra, so the number alone books.
     const askAppliance =
       !!applianceRef.current &&
@@ -57,6 +66,7 @@ export function HeroVisitForm() {
           kind: 'visit',
           mobile: `+91${number}`,
           appliance,
+          ...(locality ? { locality } : {}),
           page: window.location.pathname,
           website: form.get('website') || '', // honeypot: real people leave this empty
         }),
@@ -74,10 +84,10 @@ export function HeroVisitForm() {
     // Lead event for GTM / Analytics (no personal details).
     const w = window as DataLayerWindow;
     w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event: 'visit_request', appliance: appliance || 'not_given', form_location: 'home_hero' });
-    w.gtag?.('event', 'visit_request', { appliance: appliance || 'not_given', form_location: 'home_hero' });
+    w.dataLayer.push({ event: 'visit_request', appliance: appliance || 'not_given', form_location: location });
+    w.gtag?.('event', 'visit_request', { appliance: appliance || 'not_given', form_location: location });
 
-    setSent({ to: `+91 ${number!.slice(0, 5)} ${number!.slice(5)}`, appliance: byId[appliance]?.name.toLowerCase() ?? '' });
+    setSent({ to: `+91 ${number!.slice(0, 5)} ${number!.slice(5)}`, appliance: appliance === 'ac' ? 'AC' : (byId[appliance]?.name.toLowerCase() ?? '') });
     setStatus('done');
   }
 
@@ -110,37 +120,39 @@ export function HeroVisitForm() {
       <p className="hv__price">
         <strong>₹199 inspection</strong>, credited if you go ahead · Estimate before any work
       </p>
-      <fieldset
-        className="hv__apps"
-        aria-describedby="hv-appliance-err"
-        aria-invalid={errors.appliance || undefined}
-      >
-        <legend className="visually-hidden">What needs fixing?</legend>
-        {/* Phones only: a short visible lead-in before the chips. */}
-        <span className="hv__lead" aria-hidden="true">
-          We fix:
-        </span>
-        <div className="hv__tiles">
-          {appliances.map((a, i) => (
-            <label key={a.id} className="hv__tile">
-              <input
-                ref={i === 0 ? applianceRef : undefined}
-                type="radio"
-                name="appliance"
-                value={a.id}
-                onChange={() => errors.appliance && setErrors((x) => ({ ...x, appliance: false }))}
-              />
-              <span className="hv__tile-box">
-                <Icon name={APP_ICON[a.id] ?? 'dots'} className="icon" />
-                <span>{APP_SHORT[a.id] ?? a.name}</span>
-              </span>
-            </label>
-          ))}
-        </div>
-        <p className="field__error" id="hv-appliance-err" hidden={!errors.appliance}>
-          Choose your appliance.
-        </p>
-      </fieldset>
+      {!fixedAppliance && (
+        <fieldset
+          className="hv__apps"
+          aria-describedby="hv-appliance-err"
+          aria-invalid={errors.appliance || undefined}
+        >
+          <legend className="visually-hidden">What needs fixing?</legend>
+          {/* Phones only: a short visible lead-in before the chips. */}
+          <span className="hv__lead" aria-hidden="true">
+            We fix:
+          </span>
+          <div className="hv__tiles">
+            {appliances.map((a, i) => (
+              <label key={a.id} className="hv__tile">
+                <input
+                  ref={i === 0 ? applianceRef : undefined}
+                  type="radio"
+                  name="appliance"
+                  value={a.id}
+                  onChange={() => errors.appliance && setErrors((x) => ({ ...x, appliance: false }))}
+                />
+                <span className="hv__tile-box">
+                  <Icon name={APP_ICON[a.id] ?? 'dots'} className="icon" />
+                  <span>{APP_SHORT[a.id] ?? a.name}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          <p className="field__error" id="hv-appliance-err" hidden={!errors.appliance}>
+            Choose your appliance.
+          </p>
+        </fieldset>
+      )}
       <div className="hv__mobile">
         <label className="visually-hidden" htmlFor="hv-mobile">
           Your mobile number

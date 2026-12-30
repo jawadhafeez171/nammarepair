@@ -16,6 +16,8 @@ export type Appliance = {
   metaDescription: string;
   lede: string;
   issues: Issue[];
+  /** Optional extra section on the appliance page: plain answers to what people search for. */
+  about?: { heading: string; paragraphs: string[] };
 };
 
 export const OTHER_ISSUE: Issue = { id: 'other', label: 'Other issue', icon: 'dots' };
@@ -29,15 +31,23 @@ export const appliances: Appliance[] = [
     image: 'washing-machine',
     imageAlt: 'Front-load washing machine in a bright laundry corner',
     title: 'Washing machine repair',
-    metaTitle: 'Washing machine repair in Bengaluru · ₹199 visit',
+    metaTitle: 'Washing machine repair & service in Bangalore · ₹199 visit',
     metaDescription:
-      'Washing machine not draining, spinning or leaking? Doorstep repair in Bengaluru. ₹199 inspection, credited if you go ahead, plus ₹150 off your first repair.',
-    lede: 'Doorstep diagnosis and repair for front-load and top-load washing machines in Bengaluru homes.',
+      'Washing machine not working or not spinning? Washing machine repair and servicing at home in Bangalore. ₹199 inspection, credited if you go ahead.',
+    lede: 'Washing machine repair and servicing at your home in Bengaluru, for front-load and top-load machines.',
     issues: [
       { id: 'not-draining', label: 'Not draining', icon: 'drain' },
       { id: 'not-spinning', label: 'Not spinning', icon: 'spin' },
       { id: 'leaking', label: 'Water leaking', icon: 'drop' },
     ],
+    about: {
+      heading: 'Washing machine repair at home in Bangalore',
+      paragraphs: [
+        'Washing machine not working, not spinning, not draining or leaking? Our technician comes to your home, finds the fault and shares an estimate before any work starts. Most repairs are done on the spot, in the same visit.',
+        'We repair and service front-load and top-load washing machines. Book a washing machine service on its own, or after a repair: your next general service is free if you book it within 6 months.',
+        'Looking for washing machine repair near you? We cover several areas of Bangalore. Check your area and we’ll confirm whether we can visit.',
+      ],
+    },
   },
   {
     id: 'refrigerator',

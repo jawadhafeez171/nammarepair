@@ -1,4 +1,4 @@
-// Receives callback requests (the overlay) and visit requests (the home hero form, kind: 'visit')
+// Receives callback requests (the overlay) and visit requests (the visit form on the home, appliance and area pages, kind: 'visit')
 // and forwards them to the team.
 // Destinations (set one or both):
 //   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID: a message from your Telegram bot.
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     isVisit ? `${site.name} · 🛠️ New visit request` : `${site.name} · 📞 New callback request`,
     `Mobile: ${mobile}`,
     `Appliance: ${appliance ?? '–'}`,
-    ...(isVisit ? [] : [`Locality: ${locality ?? '–'}`]),
+    ...(isVisit && !locality ? [] : [`Locality: ${locality ?? '–'}`]),
     `From page: ${page ?? '–'}`,
   ].join('\n');
 

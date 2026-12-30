@@ -2103,3 +2103,37 @@ body:has(.home-hero) .site-footer__area { display: none; }
 @media (max-width: 379px) {
   .hero-offer .hv__tiles { justify-content: flex-start; }
 }
+
+/* ---------- Visit form at the top of the appliance and area pages ---------- */
+.page-form { max-width: 420px; }
+.page-form .hero-form { margin-top: 0; box-shadow: 0 1px 2px rgba(23, 23, 23, 0.08), 0 14px 30px -10px rgba(23, 23, 23, 0.35); }
+.page-form .hv__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.page-form .hv__submit { width: auto; padding: 0 16px; }
+.page-form__call { margin: 12px 0 0; font-size: 0.9rem; color: var(--body); }
+.page-form__call a { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--ink); }
+@media (max-width: 379px) {
+  .page-form .hv__submit { padding: 0 12px; }
+  .page-form .hv__submit .icon { display: none; }
+}
+@media (max-width: 859px) {
+  /* Area pages: keep a usable strip of the photo above the form. */
+  .page-hero--local .page-hero__media { flex-basis: 130px; }
+}
+@media (max-width: 439px) {
+  /* Narrow phones: a slimmer Book button so the number field keeps its placeholder. */
+  .page-form .hv__submit { padding: 0 14px; }
+  .page-form .hv__submit .icon { display: none; }
+  .page-form .hv__cc { padding: 0 8px; }
+}
+@media (max-width: 439px) {
+  .page-form .hero-form { padding-inline: 12px; }
+  .page-form .hv__submit { padding: 0 12px; }
+  .page-form .hv__phone input { padding: 0 6px 0 8px; }
+}
+@media (max-width: 379px) {
+  /* Narrowest phones: tighter spacing (not smaller text, which would make iPhones zoom in on tap). */
+  .page-form .hv__row { gap: 6px; }
+  .page-form .hv__cc { padding: 0 6px; }
+  .page-form .hv__submit { padding: 0 10px; }
+  .page-form .hv__phone input { padding: 0 4px 0 7px; }
+}

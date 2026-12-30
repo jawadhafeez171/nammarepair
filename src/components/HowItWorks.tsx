@@ -129,13 +129,28 @@ export function HowItWorks({ heading = 'How the ₹199 inspection works' }: { he
   const [offscreen, setOffscreen] = useState(false);
   const [ready, setReady] = useState(false); // autoplay starts only once React can advance it
   const [announce, setAnnounce] = useState('');
+  // The cartoon scenes are drawn only once the section comes near the screen: they are heavy inline drawings and sit
+  // far down the page, so leaving them out of the first render speeds up the page's first paint.
+  const [near, setNear] = useState(false);
 
   useEffect(() => {
     setReady(true);
     // Play only while the bill itself is mostly in view.
     const io = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting), { threshold: 0.5 });
     if (stage.current) io.observe(stage.current);
-    return () => io.disconnect();
+    const nearIo = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        nearIo.disconnect();
+      },
+      { rootMargin: '800px 0px' }
+    );
+    if (stage.current) nearIo.observe(stage.current);
+    return () => {
+      io.disconnect();
+      nearIo.disconnect();
+    };
   }, []);
 
   // The two outcomes both start from the estimate: going from "go ahead" to "don't",
@@ -190,7 +205,7 @@ export function HowItWorks({ heading = 'How the ₹199 inspection works' }: { he
               <div className="how__photos">
                 {STEPS.map((s, i) => (
                   <div key={s.pill} className={`how__photo${i === current ? ' is-active' : ''}`}>
-                    <Scene index={i} />
+                    {near && <Scene index={i} />}
                   </div>
                 ))}
                 <span key={cycle} className="how__progress" onAnimationEnd={() => go(current + 1)} />

@@ -6,9 +6,9 @@ import { pageMeta } from '@/lib/meta';
 import { BUSINESS_ID } from '@/lib/schema';
 import { ApplianceTiles } from './ApplianceTiles';
 import { Faq } from './Faq';
+import { HeroVisitForm } from './HeroVisitForm';
 import { HowItWorks } from './HowItWorks';
 import { Icon } from './Icon';
-import { Offer } from './Offer';
 import { Perks } from './Perks';
 import { Photo } from './Photo';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -47,15 +47,16 @@ export function LocalityPage({ l }: { l: Locality }) {
           <p className="city-pill">
             <Icon name="pin" /> {l.name}, Bengaluru
           </p>
-          <Offer variant="offer--inline" />
-          <div className="btn-row">
-            <Link className="btn" href={visit}>
-              Book a technician <Icon name="arrow" className="icon icon--sm" />
-            </Link>
-            <a className="btn btn--ghost" href={`tel:${site.phone.tel}`}>
-              <Icon name="phone" className="icon icon--sm icon--filled" /> {site.phone.display}
-            </a>
+          {/* Book straight from the top of the page; the area is sent with the request. */}
+          <div className="page-form">
+            <HeroVisitForm locality={l.name} location="locality_hero" />
           </div>
+          <p className="page-form__call">
+            Prefer to talk?{' '}
+            <a href={`tel:${site.phone.tel}`}>
+              <Icon name="phone" className="icon icon--sm icon--filled" /> Call {site.phone.display}
+            </a>
+          </p>
         </div>
       </section>
 
