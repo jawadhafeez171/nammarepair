@@ -86,21 +86,22 @@ export const appliances: Appliance[] = [
     image: 'ac-hero',
     imageAlt: 'Wall-mounted split AC in a living room',
     title: 'AC repair',
-    metaTitle: 'AC repair & service in Bangalore · ₹199 visit',
+    metaTitle: 'AC repair, service & cleaning in Bangalore · ₹199 visit',
     metaDescription:
-      'AC not cooling or not working? Split and window AC repair and servicing at home in Bangalore. ₹199 inspection, credited if you go ahead.',
-    lede: 'AC repair and servicing at your home in Bengaluru, for split and window ACs.',
+      'AC not cooling or not working? Split and window AC repair, servicing and AC cleaning at home in Bangalore. ₹199 repair inspection.',
+    lede: 'AC repair, servicing and cleaning at your home in Bengaluru, for split and window ACs.',
     issues: [
       { id: 'not-cooling', label: 'Not cooling', icon: 'snow' },
       { id: 'leaking', label: 'Water leaking', icon: 'drop' },
       { id: 'noise', label: 'Unusual noise', icon: 'sound' },
-      { id: 'service', label: 'AC service', icon: 'check' },
+      { id: 'service', label: 'Service or cleaning', icon: 'check' },
     ],
     about: {
-      heading: 'AC repair and service at home in Bangalore',
+      heading: 'AC repair, service and cleaning at home in Bangalore',
       paragraphs: [
         'AC not cooling, not working, leaking water or making a noise? Our technician comes to your home, finds the fault and shares an estimate before any work starts. Most repairs are done on the spot, in the same visit.',
         'We repair and service split and window ACs. Book an AC service on its own, no repair needed. After a repair, your next general service is free if you book it within 6 months. Any parts or gas top-up needed are charged.',
+        'We also offer an AC cleaning service at home, for split and window ACs. Book it on its own, whenever your AC needs a clean.',
         'Looking for AC repair near you? We cover several areas of Bangalore. Check your area and we’ll confirm whether we can visit.',
       ],
     },
