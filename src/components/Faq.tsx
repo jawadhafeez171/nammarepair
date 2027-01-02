@@ -10,9 +10,9 @@ type Item = { q: string; a: React.ReactNode; text: string };
 
 const ITEMS: Item[] = [
   {
-    q: 'What does the ₹199 inspection cover?',
-    text: 'The ₹199 covers the doorstep visit and the diagnosis of your appliance.',
-    a: <>The ₹199 covers the doorstep visit and the diagnosis of your appliance.</>,
+    q: 'What does the ₹299 inspection cover?',
+    text: 'The ₹299 covers the doorstep visit and the diagnosis of your appliance.',
+    a: <>The ₹299 covers the doorstep visit and the diagnosis of your appliance.</>,
   },
   {
     q: 'Will I know the repair cost before any work starts?',
@@ -20,22 +20,22 @@ const ITEMS: Item[] = [
     a: <>Yes. We share the repair estimate first, and no work starts until you decide.</>,
   },
   {
-    q: 'Do I pay the ₹199 on top of the repair?',
-    text: 'No. If you go ahead with the repair, the ₹199 is deducted from your repair bill.',
-    a: <>No. If you go ahead with the repair, the ₹199 is deducted from your repair bill.</>,
+    q: 'Do I pay the ₹299 on top of the repair?',
+    text: 'No. If you go ahead with the repair, the ₹299 is deducted from your repair bill.',
+    a: <>No. If you go ahead with the repair, the ₹299 is deducted from your repair bill.</>,
   },
   {
     q: 'What if I decide not to repair?',
-    text: 'You pay only the ₹199 inspection.',
-    a: <>You pay only the ₹199 inspection.</>,
+    text: 'You pay only the ₹299 inspection.',
+    a: <>You pay only the ₹299 inspection.</>,
   },
   {
     q: 'How does the ₹150 discount work?',
-    text: 'On your first booking with us, we take ₹150 off the repair bill. It applies to the repair, not the ₹199 inspection, and it is in addition to the ₹199 credit.',
+    text: 'On your first booking with us, we take ₹150 off the repair bill. It applies to the repair, not the ₹299 inspection, and it is in addition to the ₹299 credit.',
     a: (
       <>
-        On your first booking with us, we take ₹150 off the repair bill. It applies to the repair, not the ₹199
-        inspection, and it’s in addition to the ₹199 credit.
+        On your first booking with us, we take ₹150 off the repair bill. It applies to the repair, not the ₹299
+        inspection, and it’s in addition to the ₹299 credit.
       </>
     ),
   },
@@ -122,7 +122,7 @@ export function Faq({ extra = [] }: { extra?: { q: string; text: string }[] }) {
           <h2 id="faq-h" className="h2">
             Questions people ask
           </h2>
-          <p className="muted">About the ₹199 inspection, the estimate and booking a visit.</p>
+          <p className="muted">About the ₹299 inspection, the estimate and booking a visit.</p>
           {/* Desktop only: on phones the contact bar does this job. */}
           <div className="faq__help">
             <p className="faq__help-title">Still have a question?</p>

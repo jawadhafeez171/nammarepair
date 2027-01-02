@@ -1,6 +1,6 @@
 'use client';
 
-// "How the ₹199 inspection works": one bill that fills in as the steps play.
+// "How the ₹299 inspection works": one bill that fills in as the steps play.
 // Steps 1–2 happen in order; then the visitor decides, so the last two are a fork, not a sequence.
 // A single progress bar under the bill drives autoplay: when its CSS animation ends we move on,
 // so pausing that one bar (button, off-screen, or after a tap) pauses everything.
@@ -13,34 +13,34 @@ type Step = { title: string; text: string; pill: string; summary: string; };
 const STEPS: Step[] = [
   {
     title: 'We visit and diagnose.',
-    text: '₹199 covers the doorstep visit and the diagnosis.',
+    text: '₹299 covers the doorstep visit and the diagnosis.',
     pill: 'Visit',
-    summary: 'Bill so far: doorstep inspection ₹199. You pay ₹199.',
+    summary: 'Bill so far: doorstep inspection ₹299. You pay ₹299.',
   },
   {
     title: 'You get the estimate first.',
     text: 'We share the repair estimate before any work starts.',
     pill: 'Estimate',
-    summary: 'Bill: doorstep inspection ₹199, repair estimate as quoted. ₹199 so far, and you decide.',
+    summary: 'Bill: doorstep inspection ₹299, repair estimate as quoted. ₹299 so far, and you decide.',
   },
   {
     title: 'If you go ahead',
-    text: 'The ₹199 is credited, and your first repair is ₹150 off.',
+    text: 'The ₹299 is credited, and your first repair is ₹150 off.',
     pill: 'Go ahead',
-    summary: 'If you go ahead: inspection ₹199, inspection credit minus ₹199, and on your first booking minus ₹150 more. You pay the repair only, less ₹150.',
+    summary: 'If you go ahead: inspection ₹299, inspection credit minus ₹299, and on your first booking minus ₹150 more. You pay the repair only, less ₹150.',
   },
   {
     title: 'If you don’t',
-    text: 'You pay only the ₹199 inspection.',
+    text: 'You pay only the ₹299 inspection.',
     pill: 'Don’t repair',
-    summary: 'If you don’t go ahead: inspection ₹199, repair declined. You pay ₹199.',
+    summary: 'If you don’t go ahead: inspection ₹299, repair declined. You pay ₹299.',
   },
 ];
 
 // What the bill shows at each step.
 const STATUS = ['Visit & diagnosis', 'Estimate shared', 'Going ahead', 'Not repairing'];
 const ESTIMATE = ['', 'As quoted', 'As quoted', 'Declined'];
-const TOTAL = ['₹199', '₹199 so far', 'Repair − ₹150', '₹199'];
+const TOTAL = ['₹299', '₹299 so far', 'Repair − ₹150', '₹299'];
 
 /** Crossfades from the previous value to the new one, so the figure is never blank. */
 function Swap({ value }: { value: string }) {
@@ -78,7 +78,7 @@ function Bill({ step }: { step: number }) {
         <span>
           Doorstep inspection<small>Visit + diagnosis</small>
         </span>
-        <span>₹199</span>
+        <span>₹299</span>
       </div>
 
       <div className="ledger__slot ledger__slot--est">
@@ -99,7 +99,7 @@ function Bill({ step }: { step: number }) {
         <div>
           <div className="ledger__row ledger__row--credit">
             <span>Inspection credit</span>
-            <span>−₹199</span>
+            <span>−₹299</span>
           </div>
           <div className="ledger__row ledger__row--credit ledger__row--perk">
             <span>
@@ -120,7 +120,7 @@ function Bill({ step }: { step: number }) {
   );
 }
 
-export function HowItWorks({ heading = 'How the ₹199 inspection works' }: { heading?: string }) {
+export function HowItWorks({ heading = 'How the ₹299 inspection works' }: { heading?: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [bill, setBill] = useState(0); // what the bill shows; lags `current` on the fork

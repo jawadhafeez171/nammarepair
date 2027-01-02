@@ -14,7 +14,7 @@ import { site } from '@/config/site';
 export const metadata = pageMeta({
   path: '/',
   description:
-    'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead.',
+    'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹299 inspection, credited toward the repair if you go ahead.',
 });
 
 // Tells Google the site's name, so results show "NammaRepair" above the title instead of the domain.
@@ -58,7 +58,7 @@ const HERO_APPS: [string, IconName, string][] = [
   ['/ac-repair/', 'ac', 'AC'],
 ];
 const HERO_POINTS: [IconName, string][] = [
-  ['search', '₹199 inspection'],
+  ['search', '₹299 inspection'],
   ['estimate', 'Estimate first'],
   ['home', 'Repair at home'],
 ];

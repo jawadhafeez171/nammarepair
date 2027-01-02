@@ -30,14 +30,14 @@ export const localities: Locality[] = [
     name: 'Thanisandra',
     metaTitle: 'Washing machine, fridge & AC repair in Thanisandra, Bangalore',
     metaDescription:
-      'Washing machine, refrigerator and AC repair, servicing and cleaning at home in Thanisandra, Bangalore. ₹199 repair inspection, 365-day warranty on parts.',
+      'Washing machine, refrigerator and AC repair, servicing and cleaning at home in Thanisandra, Bangalore. ₹299 repair inspection, 365-day warranty on parts.',
     lede: 'Doorstep repair for washing machines, refrigerators and ACs, from the apartments along Thanisandra Main Road to the lanes towards Nagawara.',
     photo: 'technician-inspection',
     photoAlt: 'Illustration: technician inspecting a washing machine in a Bengaluru flat',
     introHeading: 'Repairs at your door in Thanisandra',
     intro: [
       'Most homes in Thanisandra are flats in apartment complexes, so a repair visit starts at the gate. When you book, share your apartment name, block and flat number. If your complex uses visitor approval, let the security desk or app know we’re coming.',
-      'We diagnose the problem in your kitchen or utility area, share the repair estimate, and start only when you say yes. The ₹199 inspection is credited to the repair if you go ahead.',
+      'We diagnose the problem in your kitchen or utility area, share the repair estimate, and start only when you say yes. The ₹299 inspection is credited to the repair if you go ahead.',
     ],
     notesHeading: 'What we often see in Thanisandra homes',
     notes: [
@@ -78,14 +78,14 @@ export const localities: Locality[] = [
     name: 'Hegde Nagar',
     metaTitle: 'Washing machine, fridge & AC repair in Hegde Nagar, Bangalore',
     metaDescription:
-      'Washing machine, fridge and AC repair, servicing and cleaning for flats and houses in Hegde Nagar, Bangalore. ₹199 repair inspection, ₹150 off your first repair.',
+      'Washing machine, fridge and AC repair, servicing and cleaning for flats and houses in Hegde Nagar, Bangalore. ₹299 repair inspection, ₹150 off your first repair.',
     lede: 'Washing machine, refrigerator and AC repair for Hegde Nagar’s flats and independent houses, and nearby in Kothanur and Sampigehalli.',
     photo: 'about-technician',
     photoAlt: 'Illustration: NammaRepair technician ready for a doorstep visit',
     introHeading: 'Flats or independent houses, we come to you',
     intro: [
       'Hegde Nagar has newer apartment complexes alongside independent houses. For a flat, share the apartment name, block and flat number. For a house, share the street and a landmark, and tell us if the AC’s outdoor unit is on the terrace or a high wall so we can plan the visit.',
-      'Every visit starts with the ₹199 inspection: we find the fault, share the estimate, and you decide. If you go ahead, the ₹199 is credited and your first repair is ₹150 off.',
+      'Every visit starts with the ₹299 inspection: we find the fault, share the estimate, and you decide. If you go ahead, the ₹299 is credited and your first repair is ₹150 off.',
     ],
     notesHeading: 'Common repairs in Hegde Nagar',
     notes: [
@@ -133,7 +133,7 @@ export const localities: Locality[] = [
     introHeading: 'Renting or owning in Hennur, you see the cost first',
     intro: [
       'Many Hennur homes are rented flats. Because we share the repair estimate before any work starts, you can forward it to your landlord and decide together. Nothing is repaired until you say yes.',
-      'When you book, share your building name and flat number, or for an independent house the street and a nearby landmark. The ₹199 inspection is credited to the repair if you go ahead.',
+      'When you book, share your building name and flat number, or for an independent house the street and a nearby landmark. The ₹299 inspection is credited to the repair if you go ahead.',
     ],
     notesHeading: 'Repairs we often do in Hennur',
     notes: [
@@ -164,7 +164,7 @@ export const localities: Locality[] = [
       },
       {
         q: 'Can you fix an AC that drips water indoors?',
-        text: 'Usually, yes. Water dripping from the indoor unit is most often a blocked drain pipe or a dirty filter. We find the cause during the ₹199 inspection and share the estimate before any work.',
+        text: 'Usually, yes. Water dripping from the indoor unit is most often a blocked drain pipe or a dirty filter. We find the cause during the ₹299 inspection and share the estimate before any work.',
       },
     ],
   },
@@ -174,7 +174,7 @@ export const localities: Locality[] = [
     name: 'Kalyan Nagar',
     metaTitle: 'Fridge, washing machine & AC repair in Kalyan Nagar, Bangalore',
     metaDescription:
-      'Fridge, washing machine and AC repair, servicing and cleaning at home in Kalyan Nagar, Bangalore. ₹199 repair inspection, 365-day warranty on parts.',
+      'Fridge, washing machine and AC repair, servicing and cleaning at home in Kalyan Nagar, Bangalore. ₹299 repair inspection, 365-day warranty on parts.',
     lede: 'Refrigerator, washing machine and AC repair at your door in Kalyan Nagar, from HRBR Layout to the streets towards Kammanahalli and Banaswadi.',
     photo: 'refrigerator',
     photoAlt: 'Double-door refrigerator in a Bengaluru kitchen',
@@ -212,7 +212,7 @@ export const localities: Locality[] = [
       },
       {
         q: 'My fridge light is on but it isn’t cooling. What will the visit cost?',
-        text: 'The visit and diagnosis cost ₹199. We find the cause and share the repair estimate before any work starts. If you go ahead, the ₹199 is credited and your first repair is ₹150 off.',
+        text: 'The visit and diagnosis cost ₹299. We find the cause and share the repair estimate before any work starts. If you go ahead, the ₹299 is credited and your first repair is ₹150 off.',
       },
     ],
   },

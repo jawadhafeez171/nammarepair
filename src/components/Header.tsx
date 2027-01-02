@@ -13,7 +13,7 @@ import { Icon, type IconName } from './Icon';
 // Top strip (desktop): three short, true points about the service.
 const TOPBAR_POINTS: [IconName, string][] = [
   ['home', 'Doorstep service'],
-  ['search', '₹199 inspection'],
+  ['search', '₹299 inspection'],
   ['estimate', 'Estimate first'],
 ];
 

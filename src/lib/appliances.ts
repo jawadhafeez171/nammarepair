@@ -33,7 +33,7 @@ export const appliances: Appliance[] = [
     title: 'Washing machine repair',
     metaTitle: 'Washing machine repair, service & cleaning in Bangalore',
     metaDescription:
-      'Washing machine not working or not spinning? Repair, servicing and automatic washing machine cleaning at home in Bangalore. ₹199 repair inspection.',
+      'Washing machine not working or not spinning? Repair, servicing and automatic washing machine cleaning at home in Bangalore. ₹299 repair inspection.',
     lede: 'Washing machine repair, servicing and cleaning at your home in Bengaluru, for front-load and top-load machines.',
     issues: [
       { id: 'not-draining', label: 'Not draining', icon: 'drain' },
@@ -59,9 +59,9 @@ export const appliances: Appliance[] = [
     image: 'refrigerator',
     imageAlt: 'Stainless steel double-door refrigerator in a kitchen',
     title: 'Refrigerator repair',
-    metaTitle: 'Refrigerator repair & service in Bangalore · ₹199 visit',
+    metaTitle: 'Refrigerator repair & service in Bangalore · ₹299 visit',
     metaDescription:
-      'Fridge not cooling or not working? Refrigerator repair and servicing at home in Bangalore. ₹199 inspection, credited if you go ahead.',
+      'Fridge not cooling or not working? Refrigerator repair and servicing at home in Bangalore. ₹299 inspection, credited if you go ahead.',
     lede: 'Refrigerator repair and servicing at your home in Bengaluru, for single-door, double-door and side-by-side fridges.',
     issues: [
       { id: 'not-cooling', label: 'Not cooling', icon: 'thermo' },
@@ -86,9 +86,9 @@ export const appliances: Appliance[] = [
     image: 'ac-hero',
     imageAlt: 'Wall-mounted split AC in a living room',
     title: 'AC repair',
-    metaTitle: 'AC repair, service & cleaning in Bangalore · ₹199 visit',
+    metaTitle: 'AC repair, service & cleaning in Bangalore · ₹299 visit',
     metaDescription:
-      'AC not cooling or not working? Split and window AC repair, servicing and AC cleaning at home in Bangalore. ₹199 repair inspection.',
+      'AC not cooling or not working? Split and window AC repair, servicing and AC cleaning at home in Bangalore. ₹299 repair inspection.',
     lede: 'AC repair, servicing and cleaning at your home in Bengaluru, for split and window ACs.',
     issues: [
       { id: 'not-cooling', label: 'Not cooling', icon: 'snow' },

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 
-// Five steps of a NammaRepair visit. Every claim here is one the site already makes (₹199 inspection,
+// Five steps of a NammaRepair visit. Every claim here is one the site already makes (₹299 inspection,
 // estimate before work, most repairs on the spot, 365-day warranty on parts).
 const STEPS: [title: string, text: string, alt: string][] = [
   [
@@ -14,7 +14,7 @@ const STEPS: [title: string, text: string, alt: string][] = [
   ],
   [
     'We come and check',
-    'A technician visits your home and diagnoses the fault. The ₹199 inspection covers the visit and the diagnosis.',
+    'A technician visits your home and diagnoses the fault. The ₹299 inspection covers the visit and the diagnosis.',
     'Illustration: a technician with a torch inspecting a front-load washing machine',
   ],
   [

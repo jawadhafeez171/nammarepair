@@ -1,4 +1,4 @@
-// Cartoon scenes for "How the ₹199 inspection works": one per step, same technician throughout.
+// Cartoon scenes for "How the ₹299 inspection works": one per step, same technician throughout.
 // Drawn in the site palette: petrol uniform, mint cap, ivory rooms. No marigold (it's reserved).
 // Everything important sits above y≈290 because the bill card overlaps the bottom of the scene.
 
@@ -222,7 +222,7 @@ function SceneVisit() {
           <circle cx={112} cy={-210} r={18} fill={C.mintSoft} fillOpacity={0.7} stroke={C.ink} strokeWidth={5} />
         </g>
       </Tech>
-      <Tag x={498} y={156} w={118} text="₹199 visit" />
+      <Tag x={498} y={156} w={118} text="₹299 visit" />
     </Room>
   );
 }
@@ -262,7 +262,7 @@ function SceneEstimate() {
   );
 }
 
-/* 3. Going ahead: machine fixed, the ₹199 credited. */
+/* 3. Going ahead: machine fixed, the ₹299 credited. */
 function SceneGoAhead() {
   return (
     <Room>
@@ -286,7 +286,7 @@ function SceneGoAhead() {
       <g transform="translate(196 30)"><g className="scene-pop">
         <rect width={104} height={64} rx={10} fill={C.paper} stroke={C.ink} strokeWidth={3} />
         <text x={52} y={28} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.green} fontFamily="inherit">
-          −₹199
+          −₹299
         </text>
         <text x={52} y={50} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.muted} fontFamily="inherit">
           credited
@@ -296,7 +296,7 @@ function SceneGoAhead() {
   );
 }
 
-/* 4. Not repairing: pay the ₹199 and part as friends. */
+/* 4. Not repairing: pay the ₹299 and part as friends. */
 function SceneDecline() {
   return (
     <Room door="right">
@@ -306,11 +306,11 @@ function SceneDecline() {
         left={[[-26, -156], [-34, -120], [-36, -92]]}
         right={[[26, -156], [46, -132], [66, -140]]}
       />
-      {/* the ₹199 note changing hands */}
+      {/* the ₹299 note changing hands */}
       <g transform="translate(300 146) rotate(-8)"><g className="scene-bob">
         <rect width={64} height={36} rx={6} fill={C.mint} stroke={C.petrol} strokeWidth={2.5} />
         <text x={32} y={24} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.petrol} fontFamily="inherit">
-          ₹199
+          ₹299
         </text>
       </g></g>
       <Tech x={420} left={[[-28, -160], [-52, -140], [-62, -150]]} right={[[28, -160], [52, -190], [62, -226]]} />

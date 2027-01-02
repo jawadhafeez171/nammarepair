@@ -52,8 +52,8 @@ export default function AboutPage() {
             manufacturer’s warranty, check with the brand first, as a third-party repair may affect the warranty.
           </p>
           <p>
-            Every visit starts with a ₹199 doorstep inspection. We share the repair estimate before starting any work. If
-            you go ahead, the ₹199 is deducted from your repair bill. If you don’t, you pay only the ₹199.
+            Every visit starts with a ₹299 doorstep inspection. We share the repair estimate before starting any work. If
+            you go ahead, the ₹299 is deducted from your repair bill. If you don’t, you pay only the ₹299.
           </p>
         </div>
       </section>

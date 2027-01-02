@@ -2025,7 +2025,7 @@ body:has(.home-hero) .site-footer__area { display: none; }
 }
 
 /* ---------- Phones: the hero ends on the number bar ----------
-   The trust points are dropped here (the ₹199 inspection is in the line under the bar), so the bar and its small
+   The trust points are dropped here (the ₹299 inspection is in the line under the bar), so the bar and its small
    confirm line rest on the floor as the last thing in the hero. */
 @media (max-width: 599px) {
   .hero-quick { display: none; }

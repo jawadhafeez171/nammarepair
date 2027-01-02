@@ -10,7 +10,7 @@ export const OG_BASE = {
       url: '/img/og-image.jpg',
       width: 1200,
       height: 630,
-      alt: 'NammaRepair: washing machine, fridge and AC repair in Bengaluru. ₹199 doorstep inspection, credited toward repair.',
+      alt: 'NammaRepair: washing machine, fridge and AC repair in Bengaluru. ₹299 doorstep inspection, credited toward repair.',
     },
   ],
 } satisfies Metadata['openGraph'];

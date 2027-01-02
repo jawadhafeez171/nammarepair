@@ -21,11 +21,11 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Doorstep appliance repair in Bengaluru · ₹199 | NammaRepair',
+    default: 'Doorstep appliance repair in Bengaluru · ₹299 | NammaRepair',
     template: '%s | NammaRepair',
   },
   description:
-    'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead.',
+    'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹299 inspection, credited toward the repair if you go ahead.',
   icons: {
     icon: [
       { url: '/favicon.ico?v=2', sizes: '16x16 32x32 48x48' },

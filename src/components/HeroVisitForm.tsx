@@ -118,7 +118,7 @@ export function HeroVisitForm({ appliance: fixedAppliance, locality, location = 
       </p>
       {/* What booking costs, next to the decision (same wording as the site description). */}
       <p className="hv__price">
-        <strong>₹199 inspection</strong>, credited if you go ahead · Estimate before any work
+        <strong>₹299 inspection</strong>, credited if you go ahead · Estimate before any work
       </p>
       {!fixedAppliance && (
         <fieldset
@@ -187,7 +187,7 @@ export function HeroVisitForm({ appliance: fixedAppliance, locality, location = 
         <p className="hv__mini">
           <Icon name="check" className="icon" />
           <span>
-            We call to confirm · <strong>₹199 inspection</strong>, credited if you go ahead
+            We call to confirm · <strong>₹299 inspection</strong>, credited if you go ahead
           </span>
         </p>
       </div>

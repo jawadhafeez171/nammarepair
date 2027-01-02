@@ -13,13 +13,13 @@ export const businessJsonLd = {
   name: 'NammaRepair',
   alternateName: 'NammaRepair.com',
   description:
-    'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹199 inspection, credited toward the repair if you go ahead.',
+    'Independent doorstep repair for washing machines, refrigerators and ACs in Bengaluru. ₹299 inspection, credited toward the repair if you go ahead.',
   url: `${site.url}/`,
   telephone: site.phone.tel,
   email: site.email,
   logo: `${site.url}/img/icon-512.png`,
   image: `${site.url}/img/og-image.jpg`,
-  priceRange: '₹199 inspection',
+  priceRange: '₹299 inspection',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Bengaluru',

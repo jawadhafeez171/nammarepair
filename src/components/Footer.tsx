@@ -24,7 +24,7 @@ export function Footer() {
               <Icon name="home" className="icon icon--sm" /> Doorstep appliance repair in Bengaluru
             </p>
             <p className="site-footer__cta-title">Appliance repair, right at your home</p>
-            <p className="site-footer__cta-text">₹199 inspection • Estimate before any work • Most repairs done on the spot</p>
+            <p className="site-footer__cta-text">₹299 inspection • Estimate before any work • Most repairs done on the spot</p>
           </div>
           <div className="site-footer__cta-btns">
             <a className="site-footer__btn" href={`tel:${site.phone.tel}`}>
@@ -50,7 +50,7 @@ export function Footer() {
             </span>
           </p>
           <p>
-            Independent doorstep repair for washing machines, refrigerators and ACs across Bengaluru, with a ₹199
+            Independent doorstep repair for washing machines, refrigerators and ACs across Bengaluru, with a ₹299
             inspection and an estimate before any work.
           </p>
           <ul className="site-footer__contact">

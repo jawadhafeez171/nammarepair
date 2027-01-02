@@ -25,7 +25,7 @@ The callback form is an overlay. The site has eight pages. Replace the microwave
 - Homepage headline: **Doorstep appliance repair in Bengaluru**. Follow it with the inspection offer and three appliance tiles.
 - Each appliance page should work as a standalone search ad landing page. Show the appliance, Bengaluru service context, pricing, common issues, and the contact bar. Tapping a symptom opens Request a Visit with the appliance and issue selected.
 - Washing machine issues include not draining, not spinning, and leaking. Refrigerator issues include not cooling, excess ice, and leaking. AC issues include not cooling, leaking, and unusual noise. Provide an “Other issue” choice.
-- Offer copy: **₹199 doorstep inspection · Visit fee credited toward repair.** Explain that ₹199 covers the visit and diagnosis. If the customer approves the repair, deduct ₹199 from the repair bill. If they decline, the inspection costs ₹199. Share the repair estimate before starting work.
+- Offer copy: **₹299 doorstep inspection · Visit fee credited toward repair.** Explain that ₹299 covers the visit and diagnosis. If the customer approves the repair, deduct ₹299 from the repair bill. If they decline, the inspection costs ₹299. Share the repair estimate before starting work.
 
 ## Contact and booking
 
